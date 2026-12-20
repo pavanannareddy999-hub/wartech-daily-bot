@@ -81,6 +81,16 @@
    "link": "https://en.wikipedia.org/wiki/M777_howitzer",
    "category": "Rockets & Artillery",
    "country": "UK/USA"
+  },
+  "compare-f-16-j-20-1797762714": {
+   "t": 1797762714.893518,
+   "status": "posted",
+   "kind": "compare",
+   "title": "Chengdu J-20 vs F-16 Fighting Falcon",
+   "headline": "Chengdu J-20 vs F-16 Fighting Falcon",
+   "link": "https://en.wikipedia.org/wiki/Chengdu_J-20",
+   "category": "Fighter & Combat Jets",
+   "country": ""
   }
  },
  "recent": [
@@ -104,5 +114,8 @@
   "mq-9",
   "typhoon",
   "m777"
+ ],
+ "compares": [
+  "f-16|j-20"
  ]
 }
