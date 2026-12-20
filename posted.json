@@ -11,12 +11,28 @@
    "system": "uh 60l black hawk",
    "category": "Helicopters",
    "country": "United States, Argentina"
+  },
+  "431c9da9ff6251ca": {
+   "t": 1797750468.7858205,
+   "status": "posted",
+   "kind": "news",
+   "source": "Defence Blog",
+   "title": "British firm arms its pedal-electric quad with rocket launcher",
+   "link": "https://defence-blog.com/british-firm-arms-its-pedal-electric-quad-with-rocket-launcher/",
+   "headline": "MotiveXQ Unveils Black Bat CUAS Rocket Launcher Vehicle",
+   "system": "motivexq black bat lightweight cuas 2 75in rocket launcher ugv mgv",
+   "category": "Air Defense",
+   "country": "United Kingdom"
   }
  },
  "recent": [
   {
    "s": "uh 60l black hawk",
    "t": 1797749826.0911117
+  },
+  {
+   "s": "motivexq black bat lightweight cuas 2 75in rocket launcher ugv mgv",
+   "t": 1797750468.7858205
   }
  ]
 }
