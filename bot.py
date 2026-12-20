@@ -276,16 +276,19 @@ def norm(s):
 
 
 def query_in_text(q, text):
-    """A query is only allowed if the article itself names it."""
-    nq = norm(q)
-    return bool(nq) and f" {nq} " in f" {norm(text)} "
+    """A query is only allowed if the article itself names it (all its words appear in the article)."""
+    qt = norm(q).split()
+    if not qt:
+        return False
+    words = set(norm(text).split())
+    return all(t in words for t in qt)
 
 
 def parse_commons(data, query, limit):
     """Keep only free-licensed photos whose file title matches the query."""
     pages = (data.get("query") or {}).get("pages") or {}
     qt = norm(query).split()
-    need = max(1, -(-len(qt) * 6 // 10))  # at least 60% of query words must be in the title
+    need = max(1, -(-len(qt) * 5 // 10))  # at least 50% of query words must be in the title
     out = []
     for p in sorted(pages.values(), key=lambda p: p.get("index", 999)):
         info = (p.get("imageinfo") or [{}])[0]
@@ -315,7 +318,18 @@ def parse_commons(data, query, limit):
 
 
 def gather_images(review, text):
-    qs = [q for q in (review.get("image_queries") or [])[:4] if isinstance(q, str) and query_in_text(q, text)]
+    raw = [q for q in (review.get("image_queries") or [])[:4] if isinstance(q, str)]
+    qs = []
+    for q in raw:
+        if not query_in_text(q, text):
+            print(f"[images] query not in article, dropped: '{q}'")
+            continue
+        qs.append(q)
+        fam = re.sub(r"(\d)[A-Za-z]\b", r"\1", q)  # UH-60L -> UH-60 (same family)
+        if fam != q:
+            qs.append(fam)
+    if not qs:
+        print(f"[images] no usable queries from {raw}")
     return commons_search(qs)
 
 
@@ -345,7 +359,7 @@ def commons_search(queries):
 def credits_line(imgs):
     esc = html.escape
     parts = [f'<a href="{esc(i["page"], quote=True)}">{esc(i["artist"])}</a> ({esc(i["license"])})' for i in imgs]
-    return "📷 Wikimedia Commons: " + "; ".join(parts)
+    return "📷 Illustrative photos, Wikimedia Commons: " + "; ".join(parts)
 
 
 # ---------------------------------------------------------------- formatting
