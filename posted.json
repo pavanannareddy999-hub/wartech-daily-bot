@@ -117,6 +117,16 @@
    "link": "https://en.wikipedia.org/wiki/AK-47",
    "category": "Small Arms",
    "country": ""
+  },
+  "profile-leopard-2-1797768241": {
+   "t": 1797768241.0764463,
+   "status": "posted",
+   "kind": "profile",
+   "title": "Leopard 2: Third Generation German Main Battle Tank",
+   "headline": "Leopard 2: Third Generation German Main Battle Tank",
+   "link": "https://en.wikipedia.org/wiki/Leopard_2",
+   "category": "Armored Vehicles",
+   "country": "Germany"
   }
  },
  "recent": [
@@ -143,7 +153,8 @@
  "profiles": [
   "mq-9",
   "typhoon",
-  "m777"
+  "m777",
+  "leopard-2"
  ],
  "compares": [
   "f-16|j-20",
