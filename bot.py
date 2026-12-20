@@ -38,7 +38,8 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 STATE_FILE = os.path.join(ROOT, "posted.json")
 FEEDS_FILE = os.path.join(ROOT, "feeds.json")
 
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL") or "gemini-3.8-flash"
+GEMINI_FALLBACKS = ["gemini-3.6-flash", "gemini-flash-latest"]  # tried in order if the model 404s (retired)
 POST_PROBABILITY = float(os.getenv("POST_PROBABILITY", "0.3"))  # ~5 posts/day over 17 active hours
 ACTIVE_HOURS_IST = (7, 23)  # run only between 07:00 and 23:00 IST
 MAX_AGE_HOURS = 48
@@ -216,20 +217,29 @@ def gemini_review(c, text):
 
 def gemini_json(prompt):
     key = os.environ["GEMINI_API_KEY"]
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
     body = {
         "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0, "responseMimeType": "application/json"},
+        # no temperature: newer Gemini models deprecate it; the prompt plus number-grounding keep output strict
+        "generationConfig": {"responseMimeType": "application/json"},
     }
-    for attempt in range(3):
-        r = requests.post(url, headers={"x-goog-api-key": key}, json=body, timeout=60)
-        if r.status_code in (429, 500, 503):
-            time.sleep(5 * (attempt + 1))
-            continue
-        r.raise_for_status()
-        raw = r.json()["candidates"][0]["content"]["parts"][0]["text"]
-        return json.loads(raw)
-    raise RuntimeError("Gemini unavailable")
+    models = [GEMINI_MODEL] + [m for m in GEMINI_FALLBACKS if m != GEMINI_MODEL]
+    last = None
+    for model in models:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+        for attempt in range(3):
+            r = requests.post(url, headers={"x-goog-api-key": key}, json=body, timeout=60)
+            if r.status_code in (429, 500, 503):
+                time.sleep(5 * (attempt + 1))
+                continue
+            if r.status_code == 404:
+                last = f"model {model} not found"
+                print(f"[gemini] {last}, trying next")
+                break
+            if not r.ok:
+                raise RuntimeError(f"Gemini {r.status_code} on {model}: {r.text[:300]}")
+            raw = r.json()["candidates"][0]["content"]["parts"][0]["text"]
+            return json.loads(raw)
+    raise RuntimeError(last or "Gemini unavailable")
 
 
 # ---------------------------------------------------------------- grounding

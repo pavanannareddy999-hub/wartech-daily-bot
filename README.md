@@ -92,7 +92,7 @@ The bot never adds affiliate or shop links. Keep it that way: weapon and ammunit
 ## Tuning
 - `POST_PROBABILITY` (default 0.3) with hourly runs over 17 active hours gives about 5 posts a day.
 - `feeds.json`: add or remove sources. Dead feeds are skipped automatically.
-- `GEMINI_MODEL` env var changes the model (default `gemini-2.5-flash`).
+- `GEMINI_MODEL` env var changes the model (default `gemini-3.8-flash`, with automatic fallback if a model is retired).
 
 ## Local test
     pip install -r requirements.txt
