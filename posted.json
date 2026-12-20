@@ -45,6 +45,16 @@
    "link": "https://en.wikipedia.org/wiki/General_Atomics_MQ-9_Reaper",
    "category": "Drones & UAVs",
    "country": "USA"
+  },
+  "profile-typhoon-1797757269": {
+   "t": 1797757269.2659082,
+   "status": "posted",
+   "kind": "profile",
+   "title": "Eurofighter Typhoon: Supersonic Multirole Fighter",
+   "headline": "Eurofighter Typhoon: Supersonic Multirole Fighter",
+   "link": "https://en.wikipedia.org/wiki/Eurofighter_Typhoon",
+   "category": "Fighter & Combat Jets",
+   "country": "Europe"
   }
  },
  "recent": [
@@ -65,6 +75,7 @@
   "dragunov"
  ],
  "profiles": [
-  "mq-9"
+  "mq-9",
+  "typhoon"
  ]
 }
