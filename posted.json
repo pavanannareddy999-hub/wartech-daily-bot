@@ -107,6 +107,16 @@
    "system": "lrsam",
    "category": "Air Defense",
    "country": "India"
+  },
+  "compare-ak-47-mp5-1797766301": {
+   "t": 1797766301.1258154,
+   "status": "posted",
+   "kind": "compare",
+   "title": "AK-47 vs Heckler & Koch MP5",
+   "headline": "AK-47 vs Heckler & Koch MP5",
+   "link": "https://en.wikipedia.org/wiki/AK-47",
+   "category": "Small Arms",
+   "country": ""
   }
  },
  "recent": [
@@ -136,6 +146,7 @@
   "m777"
  ],
  "compares": [
-  "f-16|j-20"
+  "f-16|j-20",
+  "ak-47|mp5"
  ]
 }
