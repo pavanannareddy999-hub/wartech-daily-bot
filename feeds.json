@@ -1,0 +1,15 @@
+[
+  {"name": "The War Zone", "url": "https://www.twz.com/feed"},
+  {"name": "Breaking Defense", "url": "https://breakingdefense.com/feed/"},
+  {"name": "Defense News", "url": "https://www.defensenews.com/arc/outboundfeeds/rss/?outputType=xml"},
+  {"name": "Naval News", "url": "https://www.navalnews.com/feed/"},
+  {"name": "Defence Blog", "url": "https://defence-blog.com/feed/"},
+  {"name": "The Defense Post", "url": "https://thedefensepost.com/feed/"},
+  {"name": "Army Technology", "url": "https://www.army-technology.com/feed/"},
+  {"name": "Airforce Technology", "url": "https://www.airforce-technology.com/feed/"},
+  {"name": "Naval Technology", "url": "https://www.naval-technology.com/feed/"},
+  {"name": "Military Aerospace Electronics", "url": "https://www.militaryaerospace.com/rss"},
+  {"name": "Overt Defense", "url": "https://www.overtdefense.com/feed/"},
+  {"name": "idrw (India)", "url": "https://idrw.org/feed/"},
+  {"name": "Asia Times Defense", "url": "https://asiatimes.com/category/defense/feed/"}
+]

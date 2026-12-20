@@ -1,0 +1,820 @@
+#!/usr/bin/env python3
+"""War-tech Telegram channel bot.
+
+Posts worldwide news about weapons technology and systems only (guns, rockets,
+missiles, jets, drones, naval and air-defense systems). Politics, casualties
+and battlefield reporting are filtered out.
+
+Accuracy rules:
+  * Gemini may only use facts present in the fetched article text.
+  * Every number in the post must also appear in the article text, or the item
+    is skipped.
+  * Anything the article presents as unconfirmed is labelled "claimed".
+  * Every post carries the source link.
+
+Usage:
+  python bot.py              # normal run (random gate + active hours)
+  python bot.py --force      # ignore the random gate and active hours
+  python bot.py --dry-run    # print the post instead of sending it
+  python bot.py --selftest   # offline tests of the grounding and formatting
+"""
+import argparse
+import datetime as dt
+import hashlib
+import html
+import json
+import os
+import random
+import re
+import sys
+import time
+from urllib.parse import urlparse
+
+import feedparser
+import requests
+from bs4 import BeautifulSoup
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+STATE_FILE = os.path.join(ROOT, "posted.json")
+FEEDS_FILE = os.path.join(ROOT, "feeds.json")
+
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+POST_PROBABILITY = float(os.getenv("POST_PROBABILITY", "0.3"))  # ~5 posts/day over 17 active hours
+ACTIVE_HOURS_IST = (7, 23)  # run only between 07:00 and 23:00 IST
+MAX_AGE_HOURS = 48
+MAX_GEMINI_TRIES = 8
+MAX_IMAGES = int(os.getenv("MAX_IMAGES", "6"))  # Telegram albums allow up to 10
+COMMONS_API = "https://commons.wikimedia.org/w/api.php"
+RECENT_SYSTEM_HOURS = 72  # do not post the same weapon system twice within 3 days
+FEED_FAILS = []
+DISCLAIMER = "ℹ️ <i>Educational purposes only</i>"  # last line of every post
+ALL_TITLES = []  # every recent headline seen in the feeds, used to find corroborating outlets
+STOP_WORDS = set("with from that this will have been over after into their about more than says said "
+                 "were what when which would could also amid near while".split())
+UA = {"User-Agent": "Mozilla/5.0 (compatible; WarTechBot/1.0)"}
+
+KEYWORDS = re.compile(
+    r"missile|rocket|artillery|howitzer|fighter|jet\b|aircraft|bomber|drone|\buav\b|\bucav\b|"
+    r"radar|air.?defen[cs]e|hypersonic|torpedo|submarine|destroyer|frigate|corvette|warship|"
+    r"carrier|\btank\b|armou?red|\bifv\b|rifle|pistol|carbine|machine.?gun|munition|loitering|"
+    r"interceptor|\bf-?(?:16|22|35|47)\b|\bsu-?\d+|\bj-?(?:20|35)\b|rafale|tejas|brahmos|himars|"
+    r"patriot|s-?400|electronic warfare|laser weapon|railgun|stealth|cruise|ballistic|warhead|"
+    r"anti-ship|anti-tank|\bsam\b|ammunition|gun\b|helicopter|\bcuas\b|c-uas|counter-drone",
+    re.I,
+)
+
+CATEGORY_EMOJI = {
+    "Missiles": "🚀",
+    "Rockets & Artillery": "💥",
+    "Fighter & Combat Jets": "✈️",
+    "Drones & UAVs": "🛸",
+    "Naval Systems": "⚓",
+    "Armored Vehicles": "🛡️",
+    "Small Arms": "🔫",
+    "Air Defense": "📡",
+    "Hypersonic & Space": "🌌",
+    "Electronic Warfare": "📶",
+    "Helicopters": "🚁",
+    "Other": "🎯",
+}
+
+PROMPT = """You are the editor of a Telegram channel about WEAPONS TECHNOLOGY AND SYSTEMS worldwide
+(guns, rockets, missiles, jets, drones, naval, armored vehicles, air defense, electronic warfare).
+
+Decide whether the ARTICLE below is mainly about a weapon system or military technology
+(its development, testing, capabilities, procurement, deployment of a system, upgrade, specs).
+Mark relevant=false if it is mainly about politics, diplomacy, casualties, battlefield events,
+sanctions, budgets without a specific system, opinion, or anything else.
+
+STRICT FACT RULES:
+- Use ONLY facts stated in the ARTICLE text. Never add outside knowledge, never guess.
+- Do not invent or round numbers. Copy figures exactly as written in the article.
+- If the article calls something a claim, rumour, report, or unconfirmed, set confirmed=false.
+- Neutral tone. No glorification, no opinions, no taking sides.
+- specs: up to 4 items, each "Label: value", only if explicitly stated in the article.
+- system: the main weapon/system name exactly as written in the article (e.g. "AK-203"), or "".
+- image_queries: up to 4 names of the specific weapon, its variants, or its components
+  (e.g. rifle model, cartridge type, missile name) that are EXPLICITLY NAMED in the article.
+  Never generic words like "rifle" or "missile" alone.
+- Set relevant=false if the article is mainly instructions for building, modifying, 3D-printing
+  or illegally converting weapons or ammunition.
+
+Return JSON only, with exactly these keys:
+{{"relevant": bool,
+  "category": one of {categories},
+  "country": "country or countries of the system's origin/operator, or empty string",
+  "headline": "max 90 characters",
+  "summary": "2-3 sentences, max 60 words",
+  "specs": ["Label: value", ...],
+  "system": "string",
+  "image_queries": ["string", ...],
+  "confirmed": bool}}
+
+TITLE: {title}
+ARTICLE:
+{text}
+"""
+
+
+# ---------------------------------------------------------------- state
+def load_state():
+    if os.path.exists(STATE_FILE):
+        try:
+            with open(STATE_FILE, encoding="utf-8") as f:
+                return json.load(f)
+        except Exception:
+            pass
+    return {"items": {}}
+
+
+def save_state(state):
+    items = state["items"]
+    if len(items) > 3000:
+        newest = sorted(items.items(), key=lambda kv: kv[1]["t"], reverse=True)[:3000]
+        state["items"] = dict(newest)
+    with open(STATE_FILE, "w", encoding="utf-8") as f:
+        json.dump(state, f, indent=1)
+
+
+def item_id(link):
+    return hashlib.sha1(link.encode()).hexdigest()[:16]
+
+
+# ---------------------------------------------------------------- fetching
+def entry_time(e):
+    t = e.get("published_parsed") or e.get("updated_parsed")
+    if not t:
+        return None
+    return dt.datetime(*t[:6], tzinfo=dt.timezone.utc)
+
+
+def fetch_candidates(state):
+    with open(FEEDS_FILE, encoding="utf-8") as f:
+        feeds = json.load(f)
+    now = dt.datetime.now(dt.timezone.utc)
+    out = []
+    for feed in feeds:
+        try:
+            r = requests.get(feed["url"], headers=UA, timeout=20)
+            r.raise_for_status()
+            parsed = feedparser.parse(r.content)
+        except Exception as ex:
+            print(f"[feed fail] {feed['name']}: {ex}")
+            FEED_FAILS.append(feed["name"])
+            continue
+        n = 0
+        for e in parsed.entries:
+            link = e.get("link")
+            title = (e.get("title") or "").strip()
+            if not link or not title:
+                continue
+            ts = entry_time(e)
+            if ts and (now - ts).total_seconds() > MAX_AGE_HOURS * 3600:
+                continue
+            ALL_TITLES.append({"title": title, "source": feed["name"]})
+            if item_id(link) in state["items"]:
+                continue
+            blob = title + " " + (e.get("summary") or "")
+            if not KEYWORDS.search(blob) or BUILD_PAT.search(blob):
+                continue
+            out.append({
+                "source": feed["name"], "title": title, "link": link,
+                "summary": BeautifulSoup(e.get("summary") or "", "html.parser").get_text(" "),
+                "ts": ts or now,
+            })
+            n += 1
+        print(f"[feed ok] {feed['name']}: {n} candidates")
+    if len(FEED_FAILS) * 2 >= len(feeds):
+        alert("feeds", f"{len(FEED_FAILS)} of {len(feeds)} feeds failed: {', '.join(FEED_FAILS)}")
+    # newest first, but shuffle within 6h buckets so one outlet does not dominate
+    random.shuffle(out)
+    out.sort(key=lambda c: int(c["ts"].timestamp() // (6 * 3600)), reverse=True)
+    return out
+
+
+def article_text(c):
+    try:
+        r = requests.get(c["link"], headers=UA, timeout=25)
+        r.raise_for_status()
+        soup = BeautifulSoup(r.text, "html.parser")
+        for t in soup(["script", "style", "nav", "footer", "aside", "form"]):
+            t.decompose()
+        paras = [p.get_text(" ", strip=True) for p in soup.find_all("p")]
+        text = "\n".join(p for p in paras if len(p) > 40)
+    except Exception as ex:
+        print(f"[article fail] {c['link']}: {ex}")
+        text = ""
+    if len(text) < 600:
+        text = (text + "\n" + c["summary"]).strip()
+    return text[:7000]
+
+
+# ---------------------------------------------------------------- gemini
+def gemini_review(c, text):
+    return gemini_json(PROMPT.format(categories=json.dumps(list(CATEGORY_EMOJI)), title=c["title"], text=text))
+
+
+def gemini_json(prompt):
+    key = os.environ["GEMINI_API_KEY"]
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
+    body = {
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {"temperature": 0, "responseMimeType": "application/json"},
+    }
+    for attempt in range(3):
+        r = requests.post(url, headers={"x-goog-api-key": key}, json=body, timeout=60)
+        if r.status_code in (429, 500, 503):
+            time.sleep(5 * (attempt + 1))
+            continue
+        r.raise_for_status()
+        raw = r.json()["candidates"][0]["content"]["parts"][0]["text"]
+        return json.loads(raw)
+    raise RuntimeError("Gemini unavailable")
+
+
+# ---------------------------------------------------------------- grounding
+def numbers_in(s):
+    return set(re.findall(r"\d+(?:\.\d+)?", s.replace(",", "")))
+
+
+def grounded(review, source_text):
+    """Every number in headline/summary/specs must appear in the article text."""
+    src = numbers_in(source_text)
+    review["specs"] = [s for s in review.get("specs", [])
+                       if isinstance(s, str) and numbers_in(s) <= src]
+    for field in ("headline", "summary"):
+        if not numbers_in(review.get(field, "")) <= src:
+            return False
+    return True
+
+
+# ---------------------------------------------------------------- images
+OK_LICENSE = re.compile(r"(CC BY(-SA)?\b(?!-N)|CC0|Public domain|PD\b)", re.I)
+BAD_TITLE = re.compile(r"logo|flag|\bmap\b|stamp|coat of arms|patch|insignia|poster|screenshot|cartoon", re.I)
+# Safety: never use photos of casualties, wreckage or aftermath; prefer neutral museum/test/parade shots.
+SENSITIVE = re.compile(
+    r"\b(dead|death|died|killed|casualt\w*|wounded|injur\w*|victims?|corpses?|bodies|funeral|massacre|"
+    r"atrocit\w*|execution|aftermath|wreck\w*|burning|burnt|blood\w*|prisoners?|captured|hostages?|"
+    r"bombing of|rubble|destroyed|crash\w*|damage\w*)\b", re.I)
+NEUTRAL = re.compile(
+    r"parade|museum|exhibit\w*|display|test\w*|exercise|launch\w*|training|ceremony|demonstrat\w*|"
+    r"airshow|show|static|factory|unveil\w*", re.I)
+
+
+def norm(s):
+    return re.sub(r"[^a-z0-9]+", " ", (s or "").lower()).strip()
+
+
+def query_in_text(q, text):
+    """A query is only allowed if the article itself names it."""
+    nq = norm(q)
+    return bool(nq) and f" {nq} " in f" {norm(text)} "
+
+
+def parse_commons(data, query, limit):
+    """Keep only free-licensed photos whose file title matches the query."""
+    pages = (data.get("query") or {}).get("pages") or {}
+    qt = norm(query).split()
+    need = max(1, -(-len(qt) * 6 // 10))  # at least 60% of query words must be in the title
+    out = []
+    for p in sorted(pages.values(), key=lambda p: p.get("index", 999)):
+        info = (p.get("imageinfo") or [{}])[0]
+        title = p.get("title", "")
+        meta = info.get("extmetadata") or {}
+        lic = (meta.get("LicenseShortName") or {}).get("value", "")
+        if not info.get("thumburl") or not OK_LICENSE.match(lic):
+            continue
+        if info.get("mime") not in ("image/jpeg", "image/png"):
+            continue
+        if (meta.get("Restrictions") or {}).get("value"):
+            continue
+        if info.get("width", 0) < 600 or BAD_TITLE.search(title):
+            continue
+        desc = BeautifulSoup((meta.get("ImageDescription") or {}).get("value", ""), "html.parser").get_text(" ", strip=True)
+        blob = f"{title} {desc} {(meta.get('Categories') or {}).get('value', '')}"
+        if SENSITIVE.search(blob):
+            continue
+        tt = set(norm(title).split())
+        if sum(1 for t in qt if t in tt) < need:
+            continue
+        artist = BeautifulSoup((meta.get("Artist") or {}).get("value", ""), "html.parser").get_text(" ", strip=True)[:40] or "Unknown"
+        out.append({"url": info["thumburl"], "page": info.get("descriptionurl", ""), "artist": artist,
+                    "license": lic, "score": len(NEUTRAL.findall(blob))})
+    out.sort(key=lambda im: -im["score"])  # stable: neutral shots first, search order otherwise
+    return out[:limit]
+
+
+def gather_images(review, text):
+    qs = [q for q in (review.get("image_queries") or [])[:4] if isinstance(q, str) and query_in_text(q, text)]
+    return commons_search(qs)
+
+
+def commons_search(queries):
+    imgs, seen = [], set()
+    for q in queries:
+        try:
+            r = requests.get(COMMONS_API, headers=UA, timeout=20, params={
+                "action": "query", "generator": "search", "gsrsearch": q + " filetype:bitmap",
+                "gsrnamespace": 6, "gsrlimit": 12, "prop": "imageinfo",
+                "iiprop": "url|mime|size|extmetadata", "iiurlwidth": 1280, "format": "json"})
+            r.raise_for_status()
+            found = parse_commons(r.json(), q, 2)
+        except Exception as ex:
+            print(f"[commons fail] {q}: {ex}")
+            continue
+        print(f"[images] '{q}': {len(found)} usable")
+        for im in found:
+            if im["url"] not in seen:
+                seen.add(im["url"])
+                imgs.append(im)
+        if len(imgs) >= MAX_IMAGES:
+            break
+    return imgs[:MAX_IMAGES]
+
+
+def credits_line(imgs):
+    esc = html.escape
+    parts = [f'<a href="{esc(i["page"], quote=True)}">{esc(i["artist"])}</a> ({esc(i["license"])})' for i in imgs]
+    return "📷 Wikimedia Commons: " + "; ".join(parts)
+
+
+# ---------------------------------------------------------------- formatting
+def head_html(review):
+    cat = review.get("category") if review.get("category") in CATEGORY_EMOJI else "Other"
+    head = f"{CATEGORY_EMOJI[cat]} <b>{html.escape(review['headline'].strip())}</b>"
+    if not review.get("confirmed", True):
+        head = "⚠️ <i>Claimed / unconfirmed</i>\n" + head
+    return head
+
+
+def format_post(review, c, also=None):
+    cat = review.get("category") if review.get("category") in CATEGORY_EMOJI else "Other"
+    esc = html.escape
+    lines = [head_html(review), ""]
+    lines.append(esc(review["summary"].strip()))
+    if review.get("specs"):
+        lines.append("")
+        lines += [f"▪️ {esc(s)}" for s in review["specs"][:4]]
+    tags = ["#" + re.sub(r"[^A-Za-z0-9]", "", cat)]
+    country = re.sub(r"[^A-Za-z0-9]", "", (review.get("country") or "").split(",")[0])
+    if country:
+        tags.append("#" + country)
+    lines.append("")
+    lines.append(" ".join(tags))
+    if also:
+        lines.append("🗞 Also reported by: " + esc(", ".join(also[:3])))
+    domain = urlparse(c["link"]).netloc.replace("www.", "")
+    lines.append(f'🔗 <a href="{esc(c["link"], quote=True)}">Source: {esc(c["source"])} ({esc(domain)})</a>')
+    lines.append(DISCLAIMER)
+    return "\n".join(lines)[:4000]
+
+
+def target_chat():
+    """Staging is the default. Posts go to the public channel only when CHANNEL_MODE=live."""
+    if (os.getenv("CHANNEL_MODE") or "staging").lower() == "live":
+        return os.environ["TELEGRAM_CHAT_ID"]
+    staging = os.getenv("TELEGRAM_STAGING_CHAT_ID")
+    if not staging:
+        raise RuntimeError("CHANNEL_MODE is staging but TELEGRAM_STAGING_CHAT_ID is not set. "
+                           "Set it, or set CHANNEL_MODE=live to post to the public channel.")
+    return staging
+
+
+def tg(method, payload):
+    token = os.environ["TELEGRAM_BOT_TOKEN"]
+    r = requests.post(f"https://api.telegram.org/bot{token}/{method}", json=payload, timeout=60)
+    if not r.ok:
+        raise RuntimeError(f"Telegram {method} error {r.status_code}: {r.text[:300]}")
+    return r.json()
+
+
+def record(state, kind, key, headline, link, category, country=""):
+    """History entry for non-news posts (profiles, comparisons, terms); feeds the archive site and stats."""
+    state["items"][f"{kind}-{key}-{int(time.time())}"] = {
+        "t": time.time(), "status": "posted", "kind": kind, "title": headline, "headline": headline,
+        "link": link, "category": category, "country": country}
+
+
+def title_tokens(t):
+    out = set()
+    for w in norm(t).split():
+        if any(ch.isdigit() for ch in w) and len(w) >= 2:
+            out.add(w)  # model names like f35, su57, ak203
+        elif len(w) >= 4 and w not in STOP_WORDS:
+            out.add(w)
+    return out
+
+
+def corroborating(c, titles):
+    """Other outlets whose recent headline covers the same story."""
+    ta = title_tokens(c["title"])
+    found = set()
+    for o in titles:
+        if o["source"] == c["source"]:
+            continue
+        shared = ta & title_tokens(o["title"])
+        distinctive = any(any(ch.isdigit() for ch in w) for w in shared)
+        if len(shared) >= 4 or (distinctive and len(shared) >= 2):
+            found.add(o["source"])
+    return sorted(found)
+
+
+def alert(key, msg):
+    """Private failure alert to the owner (TELEGRAM_ALERT_CHAT_ID). One alert per key every 6 hours."""
+    print(f"[ALERT:{key}] {msg}")
+    chat = os.getenv("TELEGRAM_ALERT_CHAT_ID")
+    if not chat:
+        return
+    state = load_state()
+    last = state.setdefault("alerts", {})
+    if time.time() - last.get(key, 0) < 6 * 3600:
+        return
+    try:
+        tg("sendMessage", {"chat_id": chat, "text": f"⚠️ War-tech bot: {msg}"[:4000]})
+        last[key] = time.time()
+        save_state(state)
+    except Exception as ex:
+        print(f"[alert send failed] {ex}")
+
+
+def tg_upload_photo(chat, png, caption):
+    token = os.environ["TELEGRAM_BOT_TOKEN"]
+    r = requests.post(f"https://api.telegram.org/bot{token}/sendPhoto", timeout=60,
+                      data={"chat_id": chat, "caption": caption, "parse_mode": "HTML"},
+                      files={"photo": ("card.png", png, "image/png")})
+    if not r.ok:
+        raise RuntimeError(f"Telegram sendPhoto upload error {r.status_code}: {r.text[:300]}")
+
+
+def make_card(headline, category, specs):
+    try:
+        import extras
+        return extras.render_card(headline, category, specs)
+    except Exception as ex:
+        print(f"[card failed] {ex}")
+        return None
+
+
+def publish(post, head, imgs, card=None):
+    """Photos if we have free ones, else the generated spec card, else text only."""
+    if imgs or not card:
+        return publish_album(post, head, imgs)
+    chat = target_chat()
+    single = len(post) <= 1024
+    try:
+        tg_upload_photo(chat, card, post if single else head)
+    except Exception as ex:
+        print(f"[card upload failed, falling back to text] {ex}")
+        return publish_album(post, head, [])
+    if not single:
+        tg("sendMessage", {"chat_id": chat, "text": post[:4096], "parse_mode": "HTML", "disable_web_page_preview": True})
+
+
+def publish_album(post, head, imgs):
+    """Photo album (gun + components) with the post as caption; text-only if images fail."""
+    chat = target_chat()
+    album_ok = False
+    full = post
+    if imgs:
+        full = post + "\n\n" + credits_line(imgs)
+        single = len(full) <= 1024  # Telegram caption limit
+        caption = full if single else head
+        try:
+            if len(imgs) == 1:
+                tg("sendPhoto", {"chat_id": chat, "photo": imgs[0]["url"], "caption": caption, "parse_mode": "HTML"})
+            else:
+                media = [{"type": "photo", "media": i["url"]} for i in imgs]
+                media[0].update({"caption": caption, "parse_mode": "HTML"})
+                tg("sendMediaGroup", {"chat_id": chat, "media": media})
+            album_ok = True
+        except Exception as ex:
+            print(f"[album failed, falling back to text] {ex}")
+        if album_ok and single:
+            return
+    if album_ok:  # long post: details and credits follow the album
+        tg("sendMessage", {"chat_id": chat, "text": full[:4096], "parse_mode": "HTML", "disable_web_page_preview": True})
+    else:
+        tg("sendMessage", {"chat_id": chat, "text": post, "parse_mode": "HTML"})
+
+
+# ---------------------------------------------------------------- weekly profile
+# Educational-only guardrail: skip anything about building, converting or reloading weapons/ammo.
+BUILD_PAT = re.compile(
+    r"3d[- ]?print|ghost gun|homemade|\bdiy\b|how to (build|make|convert)|auto sear|"
+    r"full[- ]auto conversion|handload|reloading|silencer kit|80% lower", re.I)
+WIKI_API = "https://en.wikipedia.org/w/api.php"
+SYSTEMS_FILE = os.path.join(ROOT, "systems.json")
+
+PROFILE_PROMPT = """You write the weekly "Weapon Profile" for a Telegram channel about weapons technology
+(news and education only).
+
+STRICT RULES:
+- Use ONLY the SOURCE below (Wikipedia text and infobox wikitext). Never add outside knowledge.
+- Copy numbers exactly as written in the source. Do not convert, round or calculate.
+- No instructions for building, modifying, maintaining or reloading weapons or ammunition.
+- Neutral tone. No glorification, no opinions.
+
+Return JSON only, with exactly these keys:
+{{"headline": "max 80 characters: system name plus a short descriptor",
+  "intro": "3-4 sentences, max 90 words",
+  "specs": ["Label: value", ...],
+  "history": "1-2 sentences, max 45 words, origin and service, only from the source",
+  "country": "country of origin, or empty string"}}
+specs: up to 8 items, only values stated in the source.
+
+SYSTEM: {name}
+SOURCE:
+{text}
+"""
+
+
+def load_systems():
+    with open(SYSTEMS_FILE, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def wiki_source(title):
+    base = {"action": "query", "redirects": 1, "titles": title, "format": "json", "formatversion": 2}
+    r1 = requests.get(WIKI_API, headers=UA, timeout=25, params={
+        **base, "prop": "extracts|info", "explaintext": 1, "exsectionformat": "plain", "inprop": "url"})
+    r1.raise_for_status()
+    page = r1.json()["query"]["pages"][0]
+    extract, url = page.get("extract", ""), page.get("fullurl", "")
+    r2 = requests.get(WIKI_API, headers=UA, timeout=25, params={
+        **base, "prop": "revisions", "rvprop": "content", "rvslots": "main"})
+    r2.raise_for_status()
+    wt = r2.json()["query"]["pages"][0]["revisions"][0]["slots"]["main"]["content"]
+    i = wt.find("{{Infobox")
+    infobox = wt[i:i + 4500] if i >= 0 else ""
+    return url, extract[:8000] + "\n\nINFOBOX (wikitext):\n" + infobox
+
+
+def grounded_profile(p, src_text):
+    src = numbers_in(src_text)
+    p["specs"] = [s for s in p.get("specs", []) if isinstance(s, str) and numbers_in(s) <= src]
+    if not p.get("headline") or not p.get("intro"):
+        return False
+    return all(numbers_in(p.get(k, "") or "") <= src for k in ("headline", "intro", "history"))
+
+
+def format_profile(p, s, url):
+    esc = html.escape
+    emoji = CATEGORY_EMOJI.get(s["category"], "🎯")
+    head = f"📘 <b>WEAPON PROFILE</b>\n{emoji} <b>{esc(p['headline'].strip())}</b>"
+    lines = [head, "", esc(p["intro"].strip())]
+    if p.get("specs"):
+        lines += [""] + [f"▪️ {esc(x)}" for x in p["specs"][:8]]
+    if p.get("history"):
+        lines += ["", "📜 " + esc(p["history"].strip())]
+    tags = ["#WeaponProfile", "#" + re.sub(r"[^A-Za-z0-9]", "", s["category"])]
+    country = re.sub(r"[^A-Za-z0-9]", "", (s.get("country") or p.get("country") or "").split(",")[0].split("/")[0])
+    if country:
+        tags.append("#" + country)
+    lines += ["", " ".join(tags), f'🔗 <a href="{esc(url, quote=True)}">Source: Wikipedia (CC BY-SA 4.0)</a>', DISCLAIMER]
+    return "\n".join(lines)[:4000], head
+
+
+def run_profile(dry, only=None):
+    state = load_state()
+    systems = load_systems()
+    used = set(state.get("profiles", []))
+    pool = [s for s in systems if s["id"] not in used]
+    if not pool:  # every system covered once: start a new cycle
+        state["profiles"], pool = [], list(systems)
+    if only:
+        pool = [s for s in systems if s["id"] == only]
+    random.shuffle(pool)
+    for s in pool[:5]:
+        try:
+            url, src = wiki_source(s["title"])
+            if len(src) < 800:
+                print(f"[wiki too short] {s['title']}")
+                continue
+            p = gemini_json(PROFILE_PROMPT.format(name=s["name"], text=src))
+        except Exception as ex:
+            print(f"[profile fail] {s['title']}: {ex}")
+            continue
+        if not grounded_profile(p, src):
+            print(f"[ungrounded profile] {s['title']}")
+            continue
+        post, head = format_profile(p, s, url)
+        imgs = commons_search(s["image_queries"])
+        if dry:
+            print("----- DRY RUN (profile) -----\n" + post)
+            if imgs:
+                print("\n" + credits_line(imgs))
+                print("\n".join(i["url"] for i in imgs))
+            print("-----------------------------")
+        else:
+            card = None if imgs else make_card(p["headline"], s["category"], p.get("specs", []))
+            publish(post, head, imgs, card)
+            print(f"Posted profile: {s['name']} ({len(imgs)} images)")
+            state.setdefault("profiles", []).append(s["id"])
+            record(state, "profile", s["id"], p["headline"], url, s["category"], s.get("country", ""))
+        break
+    else:
+        print("No profile could be produced.")
+    if not dry:
+        save_state(state)
+
+
+# ---------------------------------------------------------------- main
+def in_active_hours():
+    ist = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30)))
+    return ACTIVE_HOURS_IST[0] <= ist.hour < ACTIVE_HOURS_IST[1]
+
+
+def run(force, dry):
+    if not force:
+        if not in_active_hours():
+            print("Outside active hours, skipping.")
+            return
+        if random.random() > POST_PROBABILITY:
+            print("Random gate: not posting this hour.")
+            return
+    state = load_state()
+    cands = fetch_candidates(state)
+    print(f"{len(cands)} candidates total")
+    tries = 0
+    for c in cands:
+        if tries >= MAX_GEMINI_TRIES:
+            break
+        tries += 1
+        iid = item_id(c["link"])
+        now = time.time()
+        text = article_text(c)
+        if len(text) < 300:
+            state["items"][iid] = {"t": now, "status": "skipped-short"}
+            continue
+        try:
+            review = gemini_review(c, text)
+        except Exception as ex:
+            print(f"[gemini fail] {ex}")
+            alert("gemini", f"Gemini call failed (quota or key problem?): {ex}")
+            continue
+        if not review.get("relevant") or not review.get("headline") or not review.get("summary"):
+            state["items"][iid] = {"t": now, "status": "skipped-irrelevant"}
+            continue
+        if not grounded(review, text):
+            print(f"[ungrounded numbers] skipped: {c['title']}")
+            state["items"][iid] = {"t": now, "status": "skipped-ungrounded"}
+            continue
+        sysname = norm(review.get("system") or "")
+        recent = state.setdefault("recent", [])
+        recent[:] = [r for r in recent if now - r["t"] < RECENT_SYSTEM_HOURS * 3600]
+        if sysname and any(r["s"] == sysname for r in recent):
+            print(f"[same system posted recently] skipped: {c['title']}")
+            state["items"][iid] = {"t": now, "status": "skipped-duplicate-system"}
+            continue
+        # Two-source rule. TWO_SOURCE_RULE=claims (default): unconfirmed claims need a second outlet.
+        # "all": every post needs a second outlet. "off": no check.
+        rule = (os.getenv("TWO_SOURCE_RULE") or "claims").lower()
+        also = corroborating(c, ALL_TITLES)
+        if not also and (rule == "all" or (rule == "claims" and not review.get("confirmed", True))):
+            print(f"[needs a second source] skipped: {c['title']}")
+            state["items"][iid] = {"t": now, "status": "skipped-uncorroborated"}
+            continue
+        post = format_post(review, c, also)
+        imgs = gather_images(review, text)
+        if dry:
+            print("----- DRY RUN -----\n" + post)
+            if imgs:
+                print("\n" + credits_line(imgs))
+                print("\n".join(i["url"] for i in imgs))
+            print("-------------------")
+        else:
+            card = None if imgs else make_card(review["headline"], review.get("category", "Other"), review.get("specs", []))
+            publish(post, head_html(review), imgs, card)
+            print(f"Posted: {c['title']} ({len(imgs)} images)")
+        if sysname:
+            recent.append({"s": sysname, "t": now})
+        state["items"][iid] = {"t": now, "status": "dry" if dry else "posted", "kind": "news", "source": c["source"],
+                               "title": c["title"], "link": c["link"],
+                               "headline": review["headline"], "system": sysname,
+                               "category": review.get("category", "Other"), "country": review.get("country", "")}
+        break
+    else:
+        print("No suitable item found.")
+    if not dry:
+        save_state(state)
+
+
+def selftest():
+    src = "The missile has a range of 1,500 km and flies at Mach 5. Tested in 2025."
+    ok = {"headline": "X missile tested", "summary": "Range is 1500 km at Mach 5.", "specs": ["Range: 1500 km", "Weight: 900 kg"]}
+    assert grounded(ok, src) and ok["specs"] == ["Range: 1500 km"], ok
+    bad = {"headline": "X", "summary": "Range is 2000 km.", "specs": []}
+    assert not grounded(bad, src)
+    c = {"link": "https://www.example.com/a?b=1&c=2", "source": "Example <News>"}
+    post = format_post({"headline": "A & B <jet>", "summary": "Test.", "specs": ["Speed: Mach 2"],
+                        "category": "Fighter & Combat Jets", "country": "India, France", "confirmed": False}, c)
+    assert "&amp;" in post and "&lt;jet&gt;" in post and "#India" in post and "Claimed" in post, post
+    assert KEYWORDS.search("India tests BrahMos missile") and not KEYWORDS.search("Senate passes budget bill")
+    assert query_in_text("AK-47", "The AK 47 rifle fires 7.62 rounds") and not query_in_text("M16", "The AK 47 rifle")
+
+    def mk(i, title, lic, w=2000):
+        return str(i), {"index": i, "title": title, "imageinfo": [{
+            "thumburl": f"https://upload.wikimedia.org/{i}.jpg", "descriptionurl": f"https://commons.wikimedia.org/wiki/{i}",
+            "mime": "image/jpeg", "width": w,
+            "extmetadata": {"LicenseShortName": {"value": lic}, "Artist": {"value": "<a href='#'>Jane Doe</a>"}}}]}
+    fake = {"query": {"pages": dict([mk(1, "File:AK-47 rifle.jpg", "CC BY-SA 4.0"), mk(2, "File:AK-47 NC.jpg", "CC BY-NC 2.0"),
+                                      mk(3, "File:Random tank.jpg", "CC0"), mk(4, "File:AK-47 small.jpg", "Public domain", 300),
+                                      mk(5, "File:AK-47 flag.jpg", "CC BY 2.0"), mk(6, "File:AK-47 left.jpg", "Public domain")])}}
+    got = parse_commons(fake, "AK-47", 5)
+    assert [g["url"][-5:] for g in got] == ["1.jpg", "6.jpg"], got
+    assert got[0]["artist"] == "Jane Doe"
+
+    # staging is the default target
+    for k in ("CHANNEL_MODE", "TELEGRAM_STAGING_CHAT_ID", "TELEGRAM_CHAT_ID"):
+        os.environ.pop(k, None)
+    try:
+        target_chat()
+        raise AssertionError("staging without a staging chat must refuse")
+    except RuntimeError:
+        pass
+    os.environ["TELEGRAM_STAGING_CHAT_ID"], os.environ["TELEGRAM_CHAT_ID"] = "@stage", "@live"
+    assert target_chat() == "@stage"
+    os.environ["CHANNEL_MODE"] = "live"
+    assert target_chat() == "@live"
+
+    # educational-only filter
+    assert BUILD_PAT.search("How to 3D print a receiver") and not BUILD_PAT.search("India tests BrahMos missile")
+
+    # weekly profile data and grounding
+    systems = load_systems()
+    assert len({s["id"] for s in systems}) == len(systems)
+    assert all(s["category"] in CATEGORY_EMOJI and s["image_queries"] and s["title"] for s in systems)
+    prof = {"headline": "AK-47 rifle", "intro": "Adopted in 1949.", "history": "Designed in 1947.",
+            "specs": ["Weight: 4.3 kg", "Range: 9999 m"]}
+    assert grounded_profile(prof, "AK-47 adopted 1949, designed 1947, weight 4.3 kg") and prof["specs"] == ["Weight: 4.3 kg"]
+    assert not grounded_profile({"headline": "X", "intro": "Built in 1960.", "specs": []}, "adopted 1949")
+    ppost, phead = format_profile(prof, systems[0], "https://en.wikipedia.org/wiki/AK-47")
+    assert "WEAPON PROFILE" in ppost and "Wikipedia" in ppost and "#Russia" in ppost and "Educational purposes only" in ppost
+    assert post.rstrip().endswith("Educational purposes only</i>"), post
+    print(credits_line(got))
+    print(post)
+    # image safety: no casualty/aftermath photos, neutral shots ranked first
+    p4 = dict([mk(4, "File:AK-47 view.jpg", "CC0")])
+    p4["4"]["imageinfo"][0]["extmetadata"]["ImageDescription"] = {"value": "aftermath of a massacre"}
+    pages = dict([mk(1, "File:AK-47 at museum.jpg", "CC0"), mk(2, "File:AK-47 victims.jpg", "CC0"), mk(3, "File:AK-47 plain.jpg", "CC0")])
+    pages.update(p4)
+    got2 = parse_commons({"query": {"pages": pages}}, "AK-47", 5)
+    assert [g["url"][-5:] for g in got2] == ["1.jpg", "3.jpg"], got2
+
+    # two-source rule
+    allt = [{"title": "India tests BrahMos extended range missile", "source": "A"},
+            {"title": "BrahMos extended range missile tested by India", "source": "B"},
+            {"title": "Senate passes budget bill after debate", "source": "C"}]
+    assert corroborating(allt[0], allt) == ["B"] and corroborating(allt[2], allt) == []
+    assert "Also reported by: B" in format_post({"headline": "H", "summary": "S", "category": "Missiles"}, {"link": "https://x.test/a", "source": "A"}, ["B"])
+
+    import extras
+    extras.selftest()
+    import site_build
+    site_build.selftest()
+    print("selftest OK")
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--force", action="store_true")
+    ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--profile", action="store_true", help="post the weekly weapon profile")
+    ap.add_argument("--system", help="with --profile: profile this system id from systems.json")
+    ap.add_argument("--compare", action="store_true", help="post a two-system comparison")
+    ap.add_argument("--quiz", action="store_true", help="post a quiz poll")
+    ap.add_argument("--digest", action="store_true", help="post the weekly digest")
+    ap.add_argument("--glossary", action="store_true", help="post a tech term explainer")
+    ap.add_argument("--stats", action="store_true", help="send the weekly stats report to your private alert chat")
+    ap.add_argument("--audit", type=int, metavar="N", help="print N random recent posts to check against sources")
+    a = ap.parse_args()
+    try:
+        if a.selftest:
+            selftest()
+        elif a.audit:
+            import extras
+            extras.run_audit(a.audit)
+        elif a.profile:
+            run_profile(a.dry_run, a.system)
+        elif a.compare:
+            import extras
+            extras.run_compare(a.dry_run)
+        elif a.quiz:
+            import extras
+            extras.run_quiz(a.dry_run)
+        elif a.digest:
+            import extras
+            extras.run_digest(a.dry_run)
+        elif a.glossary:
+            import extras
+            extras.run_glossary(a.dry_run)
+        elif a.stats:
+            import extras
+            extras.run_stats(a.dry_run)
+        else:
+            run(a.force, a.dry_run)
+    except Exception as ex:
+        if not (a.selftest or a.dry_run or a.audit):
+            alert("crash", f"run crashed: {type(ex).__name__}: {ex}")
+        raise
