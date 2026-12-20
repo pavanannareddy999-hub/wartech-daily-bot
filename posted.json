@@ -137,6 +137,18 @@
    "link": "https://en.wikipedia.org/wiki/Afterburner",
    "category": "Tech Term",
    "country": ""
+  },
+  "4bf07e5277775cb4": {
+   "t": 1797772190.3920736,
+   "status": "posted",
+   "kind": "news",
+   "source": "Naval News",
+   "title": "Indian Navy Commissions ASW Shallow Water Craft INS Amini and Diving Support Craft",
+   "link": "https://www.navalnews.com/naval-news/2026/12/indian-navy-commissions-asw-shallow-water-craft-ins-amini-and-diving-support-craft/",
+   "headline": "Indian Navy Commissions ASW SWC INS Amini and Diving Support Craft DSC A22",
+   "system": "ins amini",
+   "category": "Naval Systems",
+   "country": "India"
   }
  },
  "recent": [
@@ -155,6 +167,10 @@
   {
    "s": "lrsam",
    "t": 1797764893.0595713
+  },
+  {
+   "s": "ins amini",
+   "t": 1797772190.3920736
   }
  ],
  "quizzes": [
