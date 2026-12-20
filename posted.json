@@ -149,6 +149,16 @@
    "system": "ins amini",
    "category": "Naval Systems",
    "country": "India"
+  },
+  "profile-iskander-1797773586": {
+   "t": 1797773586.1545067,
+   "status": "posted",
+   "kind": "profile",
+   "title": "9K720 Iskander: Russian Mobile Short-Range Ballistic Missile System",
+   "headline": "9K720 Iskander: Russian Mobile Short-Range Ballistic Missile System",
+   "link": "https://en.wikipedia.org/wiki/9K720_Iskander",
+   "category": "Missiles",
+   "country": "Russia"
   }
  },
  "recent": [
@@ -180,7 +190,8 @@
   "mq-9",
   "typhoon",
   "m777",
-  "leopard-2"
+  "leopard-2",
+  "iskander"
  ],
  "compares": [
   "f-16|j-20",
