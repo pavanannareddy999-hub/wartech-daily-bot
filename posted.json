@@ -1,3 +1,22 @@
 {
- "items": {}
+ "items": {
+  "764e7ed22087e314": {
+   "t": 1797749826.0911117,
+   "status": "posted",
+   "kind": "news",
+   "source": "The Defense Post",
+   "title": "Argentine Army Presents First Two Black Hawk Helicopters From US",
+   "link": "https://thedefensepost.com/2026/12/19/argentine-army-presents-first-two-black-hawk-helicopters-from-us/",
+   "headline": "Argentine Army Unveils First Two UH-60L Black Hawk Helicopters",
+   "system": "uh 60l black hawk",
+   "category": "Helicopters",
+   "country": "United States, Argentina"
+  }
+ },
+ "recent": [
+  {
+   "s": "uh 60l black hawk",
+   "t": 1797749826.0911117
+  }
+ ]
 }
