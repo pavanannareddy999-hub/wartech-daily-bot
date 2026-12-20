@@ -35,6 +35,16 @@
    "system": "lch prachand",
    "category": "Helicopters",
    "country": "India"
+  },
+  "profile-mq-9-1797755675": {
+   "t": 1797755675.095264,
+   "status": "posted",
+   "kind": "profile",
+   "title": "MQ-9 Reaper: Medium-Altitude Long-Endurance Unmanned Aerial Vehicle",
+   "headline": "MQ-9 Reaper: Medium-Altitude Long-Endurance Unmanned Aerial Vehicle",
+   "link": "https://en.wikipedia.org/wiki/General_Atomics_MQ-9_Reaper",
+   "category": "Drones & UAVs",
+   "country": "USA"
   }
  },
  "recent": [
@@ -53,5 +63,8 @@
  ],
  "quizzes": [
   "dragunov"
+ ],
+ "profiles": [
+  "mq-9"
  ]
 }
