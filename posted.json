@@ -91,6 +91,22 @@
    "link": "https://en.wikipedia.org/wiki/Chengdu_J-20",
    "category": "Fighter & Combat Jets",
    "country": ""
+  },
+  "28aa110cfbb41683": {
+   "t": 1797764854.2363892,
+   "status": "skipped-uncorroborated"
+  },
+  "a80ae5a0de36d384": {
+   "t": 1797764893.0595713,
+   "status": "posted",
+   "kind": "news",
+   "source": "idrw (India)",
+   "title": "DRDO Floats Tender for 30 LRSAM Warhead Package Boxes",
+   "link": "https://idrw.org/drdo-arde-lrsam-warhead-package-box-tender/",
+   "headline": "DRDO Floats Tender for 30 LRSAM Warhead Package Boxes",
+   "system": "lrsam",
+   "category": "Air Defense",
+   "country": "India"
   }
  },
  "recent": [
@@ -105,6 +121,10 @@
   {
    "s": "lch prachand",
    "t": 1797750727.7577658
+  },
+  {
+   "s": "lrsam",
+   "t": 1797764893.0595713
   }
  ],
  "quizzes": [
