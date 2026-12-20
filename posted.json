@@ -127,6 +127,16 @@
    "link": "https://en.wikipedia.org/wiki/Leopard_2",
    "category": "Armored Vehicles",
    "country": "Germany"
+  },
+  "term-afterburner-1797771702": {
+   "t": 1797771702.0549855,
+   "status": "posted",
+   "kind": "term",
+   "title": "Afterburner",
+   "headline": "Afterburner",
+   "link": "https://en.wikipedia.org/wiki/Afterburner",
+   "category": "Tech Term",
+   "country": ""
   }
  },
  "recent": [
@@ -159,5 +169,8 @@
  "compares": [
   "f-16|j-20",
   "ak-47|mp5"
+ ],
+ "terms": [
+  "afterburner"
  ]
 }
