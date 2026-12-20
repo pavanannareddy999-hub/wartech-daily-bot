@@ -23,6 +23,18 @@
    "system": "motivexq black bat lightweight cuas 2 75in rocket launcher ugv mgv",
    "category": "Air Defense",
    "country": "United Kingdom"
+  },
+  "39593b01298b363c": {
+   "t": 1797750727.7577658,
+   "status": "posted",
+   "kind": "news",
+   "source": "idrw (India)",
+   "title": "LCH Prachand May Get New Role as Drone Hunter and UAV Carrier",
+   "link": "https://idrw.org/lch-prachand-may-get-new-role-as-drone-hunter-and-uav-carrier/",
+   "headline": "Indian Army Expands LCH Prachand Roles for Drone Launching and C-UAS",
+   "system": "lch prachand",
+   "category": "Helicopters",
+   "country": "India"
   }
  },
  "recent": [
@@ -33,6 +45,10 @@
   {
    "s": "motivexq black bat lightweight cuas 2 75in rocket launcher ugv mgv",
    "t": 1797750468.7858205
+  },
+  {
+   "s": "lch prachand",
+   "t": 1797750727.7577658
   }
  ]
 }
