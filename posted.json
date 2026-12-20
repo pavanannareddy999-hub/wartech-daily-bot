@@ -71,6 +71,16 @@
   "a2920d32fc84f22c": {
    "t": 1797759669.8640606,
    "status": "skipped-irrelevant"
+  },
+  "profile-m777-1797760962": {
+   "t": 1797760962.27548,
+   "status": "posted",
+   "kind": "profile",
+   "title": "M777 howitzer: British towed 155 mm artillery piece",
+   "headline": "M777 howitzer: British towed 155 mm artillery piece",
+   "link": "https://en.wikipedia.org/wiki/M777_howitzer",
+   "category": "Rockets & Artillery",
+   "country": "UK/USA"
   }
  },
  "recent": [
@@ -92,6 +102,7 @@
  ],
  "profiles": [
   "mq-9",
-  "typhoon"
+  "typhoon",
+  "m777"
  ]
 }
