@@ -656,15 +656,47 @@ def in_active_hours():
     return ACTIVE_HOURS_IST[0] <= ist.hour < ACTIVE_HOURS_IST[1]
 
 
+IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
+DAILY_TARGET = int(os.getenv("DAILY_TARGET", "5"))   # average news posts per day
+DAILY_MAX = DAILY_TARGET + 2                         # never more than this many news posts in one IST day
+MIN_NEWS_GAP_MIN = 40                                # minutes between two news posts
+
+
+def post_probability(state, now=None):
+    """Chance of posting on this run. Random, but catches up when the day is behind schedule."""
+    now = now or dt.datetime.now(IST)
+    start, end = ACTIVE_HOURS_IST
+    day0 = now.replace(hour=0, minute=0, second=0, microsecond=0).timestamp()
+    news = [v["t"] for v in state["items"].values()
+            if v.get("status") == "posted" and v.get("kind", "news") == "news" and v["t"] >= day0]
+    n = len(news)
+    if n >= DAILY_MAX:
+        return 0.0, f"daily cap {n}/{DAILY_MAX}"
+    if news and now.timestamp() - max(news) < MIN_NEWS_GAP_MIN * 60:
+        return 0.0, "posted less than 40 min ago"
+    hour = now.hour + now.minute / 60
+    expected = DAILY_TARGET * max(0.0, min(1.0, (hour - start) / (end - start)))
+    behind = expected - n
+    if behind >= 1:
+        return 1.0, f"behind schedule: {n} posted, ~{expected:.1f} expected"
+    if behind >= 0.5:
+        return 0.6, f"slightly behind: {n} posted, ~{expected:.1f} expected"
+    if behind <= -1:
+        return 0.1, f"ahead of schedule: {n} posted, ~{expected:.1f} expected"
+    return POST_PROBABILITY, f"on schedule: {n} posted, ~{expected:.1f} expected"
+
+
 def run(force, dry):
+    state = load_state()
     if not force:
         if not in_active_hours():
             print("Outside active hours, skipping.")
             return
-        if random.random() > POST_PROBABILITY:
-            print("Random gate: not posting this hour.")
+        p, why = post_probability(state)
+        if random.random() > p:
+            print(f"Random gate: not posting this run ({why}, p={p:.2f}).")
             return
-    state = load_state()
+        print(f"Gate passed ({why}, p={p:.2f}).")
     cands = fetch_candidates(state)
     print(f"{len(cands)} candidates total")
     tries = 0
@@ -732,6 +764,21 @@ def run(force, dry):
 
 
 def selftest():
+    # catch-up gate
+    _now = dt.datetime(2026, 12, 21, 15, 0, tzinfo=IST)
+    _t = lambda h, m=0: dt.datetime(2026, 12, 21, h, m, tzinfo=IST).timestamp()
+    empty = {"items": {}}
+    assert post_probability(empty, _now)[0] == 1.0                       # 15:00, nothing posted -> must post
+    one = {"items": {"a": {"t": _t(8), "status": "posted", "kind": "news"}}}
+    assert post_probability(one, _now)[0] == 1.0                         # still behind
+    three = {"items": {k: {"t": _t(h), "status": "posted", "kind": "news"} for k, h in (("a", 8), ("b", 10), ("c", 12))}}
+    assert post_probability(three, _now)[0] == POST_PROBABILITY          # on schedule
+    recent = {"items": {"a": {"t": _t(14, 40), "status": "posted", "kind": "news"}}}
+    assert post_probability(recent, _now)[0] == 0.0                      # 20 minutes ago -> wait
+    seven = {"items": {str(i): {"t": _t(7 + i), "status": "posted", "kind": "news"} for i in range(7)}}
+    assert post_probability(seven, _now)[0] == 0.0                       # daily cap
+    weekly_only = {"items": {"p": {"t": _t(9), "status": "posted", "kind": "profile"}}}
+    assert post_probability(weekly_only, _now)[0] == 1.0                 # weekly posts do not count
     src = "The missile has a range of 1,500 km and flies at Mach 5. Tested in 2025."
     ok = {"headline": "X missile tested", "summary": "Range is 1500 km at Mach 5.", "specs": ["Range: 1500 km", "Weight: 900 kg"]}
     assert grounded(ok, src) and ok["specs"] == ["Range: 1500 km"], ok
