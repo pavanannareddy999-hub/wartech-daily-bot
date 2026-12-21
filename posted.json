@@ -159,6 +159,18 @@
    "link": "https://en.wikipedia.org/wiki/9K720_Iskander",
    "category": "Missiles",
    "country": "Russia"
+  },
+  "3158af3abb8b5de9": {
+   "t": 1797840244.712656,
+   "status": "posted",
+   "kind": "news",
+   "source": "idrw (India)",
+   "title": "General Atomics Revives MQ-9A Reaper for India\u2019s MALE Race",
+   "link": "https://idrw.org/general-atomics-mq9a-reaper-india-male-uav-competition/",
+   "headline": "General Atomics Reopens MQ-9A Reaper Line for India MALE RPAS Tender",
+   "system": "mq 9a reaper",
+   "category": "Drones & UAVs",
+   "country": "United States, India"
   }
  },
  "recent": [
@@ -181,6 +193,10 @@
   {
    "s": "ins amini",
    "t": 1797772190.3920736
+  },
+  {
+   "s": "mq 9a reaper",
+   "t": 1797840244.712656
   }
  ],
  "quizzes": [
