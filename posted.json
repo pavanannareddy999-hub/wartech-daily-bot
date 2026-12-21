@@ -171,6 +171,16 @@
    "system": "mq 9a reaper",
    "category": "Drones & UAVs",
    "country": "United States, India"
+  },
+  "compare-barrett-m82-insas-1797847524": {
+   "t": 1797847524.953261,
+   "status": "posted",
+   "kind": "compare",
+   "title": "INSAS rifle vs Barrett M82",
+   "headline": "INSAS rifle vs Barrett M82",
+   "link": "https://en.wikipedia.org/wiki/INSAS_rifle",
+   "category": "Small Arms",
+   "country": ""
   }
  },
  "recent": [
@@ -214,7 +224,8 @@
  ],
  "compares": [
   "f-16|j-20",
-  "ak-47|mp5"
+  "ak-47|mp5",
+  "barrett-m82|insas"
  ],
  "terms": [
   "afterburner"
