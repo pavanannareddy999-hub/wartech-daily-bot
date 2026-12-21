@@ -15,6 +15,10 @@ on:
         type: choice
         options: [profile, compare, quiz, digest, glossary, stats]
         default: profile
+      force:
+        description: "Post even if this mode already posted recently"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -57,7 +61,9 @@ jobs:
             esac
           fi
           echo "Mode: $MODE"
-          python bot.py --$MODE
+          FORCE=""
+          if [ "${{ github.event.inputs.force }}" = "true" ]; then FORCE="--force"; fi
+          python bot.py --$MODE $FORCE
       - name: Save posted history
         if: always()
         run: |

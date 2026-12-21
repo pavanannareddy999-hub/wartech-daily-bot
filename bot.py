@@ -404,11 +404,17 @@ def target_chat():
     return staging
 
 
+SENT = 0  # successful Telegram send* calls this run (used by the weekly repeat guard)
+
+
 def tg(method, payload):
+    global SENT
     token = os.environ["TELEGRAM_BOT_TOKEN"]
     r = requests.post(f"https://api.telegram.org/bot{token}/{method}", json=payload, timeout=60)
     if not r.ok:
         raise RuntimeError(f"Telegram {method} error {r.status_code}: {r.text[:300]}")
+    if method.startswith("send"):
+        SENT += 1
     return r.json()
 
 
@@ -468,6 +474,8 @@ def tg_upload_photo(chat, png, caption):
                       files={"photo": ("card.png", png, "image/png")})
     if not r.ok:
         raise RuntimeError(f"Telegram sendPhoto upload error {r.status_code}: {r.text[:300]}")
+    global SENT
+    SENT += 1
 
 
 def make_card(headline, category, specs):
@@ -799,6 +807,27 @@ def selftest():
     print("selftest OK")
 
 
+
+# Weekly posts must not repeat if a trigger fires twice (cron-job.org plus GitHub's own schedule, retries, test runs).
+MIN_GAP_DAYS = {"profile": 5, "compare": 5, "quiz": 5, "digest": 5, "stats": 5, "glossary": 1.5}
+
+
+def weekly(mode, fn, force, dry):
+    """Run a weekly post unless the same mode already posted within its minimum gap. --force overrides."""
+    if not dry and not force:
+        last = (load_state().get("last_weekly") or {}).get(mode, 0)
+        if time.time() - last < MIN_GAP_DAYS[mode] * 86400:
+            days = (time.time() - last) / 86400
+            print(f"[repeat guard] '{mode}' already posted {days:.1f} days ago, skipping (use --force to override)")
+            return
+    before = SENT
+    fn()
+    if not dry and SENT > before:
+        st = load_state()
+        st.setdefault("last_weekly", {})[mode] = time.time()
+        save_state(st)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--force", action="store_true")
@@ -820,22 +849,22 @@ if __name__ == "__main__":
             import extras
             extras.run_audit(a.audit)
         elif a.profile:
-            run_profile(a.dry_run, a.system)
+            weekly("profile", lambda: run_profile(a.dry_run, a.system), a.force or bool(a.system), a.dry_run)
         elif a.compare:
             import extras
-            extras.run_compare(a.dry_run)
+            weekly("compare", lambda: extras.run_compare(a.dry_run), a.force, a.dry_run)
         elif a.quiz:
             import extras
-            extras.run_quiz(a.dry_run)
+            weekly("quiz", lambda: extras.run_quiz(a.dry_run), a.force, a.dry_run)
         elif a.digest:
             import extras
-            extras.run_digest(a.dry_run)
+            weekly("digest", lambda: extras.run_digest(a.dry_run), a.force, a.dry_run)
         elif a.glossary:
             import extras
-            extras.run_glossary(a.dry_run)
+            weekly("glossary", lambda: extras.run_glossary(a.dry_run), a.force, a.dry_run)
         elif a.stats:
             import extras
-            extras.run_stats(a.dry_run)
+            weekly("stats", lambda: extras.run_stats(a.dry_run), a.force, a.dry_run)
         else:
             run(a.force, a.dry_run)
     except Exception as ex:
