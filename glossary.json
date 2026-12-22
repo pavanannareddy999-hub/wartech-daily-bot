@@ -1,43 +1,337 @@
 [
-  {"id": "ciws", "term": "CIWS", "title": "Close-in weapon system"},
-  {"id": "aesa", "term": "AESA radar", "title": "Active electronically scanned array"},
-  {"id": "cep", "term": "CEP", "title": "Circular error probable"},
-  {"id": "mach", "term": "Mach number", "title": "Mach number"},
-  {"id": "fire-and-forget", "term": "Fire-and-forget", "title": "Fire-and-forget"},
-  {"id": "bvr", "term": "Beyond-visual-range missile", "title": "Beyond-visual-range missile"},
-  {"id": "hypersonic", "term": "Hypersonic flight", "title": "Hypersonic flight"},
-  {"id": "stealth", "term": "Stealth technology", "title": "Stealth technology"},
-  {"id": "rcs", "term": "Radar cross-section", "title": "Radar cross-section"},
-  {"id": "ramjet", "term": "Ramjet", "title": "Ramjet"},
-  {"id": "scramjet", "term": "Scramjet", "title": "Scramjet"},
-  {"id": "afterburner", "term": "Afterburner", "title": "Afterburner"},
-  {"id": "thrust-vectoring", "term": "Thrust vectoring", "title": "Thrust vectoring"},
-  {"id": "fly-by-wire", "term": "Fly-by-wire", "title": "Fly-by-wire"},
-  {"id": "ins", "term": "Inertial navigation", "title": "Inertial navigation system"},
-  {"id": "ir-homing", "term": "Infrared homing", "title": "Infrared homing"},
-  {"id": "arh", "term": "Active radar homing", "title": "Active radar homing"},
-  {"id": "mirv", "term": "MIRV", "title": "Multiple independently targetable reentry vehicle"},
-  {"id": "cruise-missile", "term": "Cruise missile", "title": "Cruise missile"},
-  {"id": "ballistic-missile", "term": "Ballistic missile", "title": "Ballistic missile"},
-  {"id": "anti-ship-missile", "term": "Anti-ship missile", "title": "Anti-ship missile"},
-  {"id": "shaped-charge", "term": "Shaped charge", "title": "Shaped charge"},
-  {"id": "era", "term": "Reactive armour", "title": "Reactive armour"},
-  {"id": "aps", "term": "Active protection system", "title": "Active protection system"},
-  {"id": "autoloader", "term": "Autoloader", "title": "Autoloader"},
-  {"id": "smoothbore", "term": "Smoothbore", "title": "Smoothbore"},
-  {"id": "rifling", "term": "Rifling", "title": "Rifling"},
-  {"id": "gas-operated", "term": "Gas-operated reloading", "title": "Gas-operated reloading"},
-  {"id": "assault-rifle", "term": "Assault rifle", "title": "Assault rifle"},
-  {"id": "cartridge", "term": "Cartridge", "title": "Cartridge (firearms)"},
-  {"id": "electronic-warfare", "term": "Electronic warfare", "title": "Electronic warfare"},
-  {"id": "loitering-munition", "term": "Loitering munition", "title": "Loitering munition"},
-  {"id": "phased-array", "term": "Phased array", "title": "Phased array"},
-  {"id": "vls", "term": "Vertical launching system", "title": "Vertical launching system"},
-  {"id": "sonar", "term": "Sonar", "title": "Sonar"},
-  {"id": "torpedo", "term": "Torpedo", "title": "Torpedo"},
-  {"id": "catobar", "term": "CATOBAR", "title": "CATOBAR"},
-  {"id": "awacs", "term": "AEW&C", "title": "Airborne early warning and control"},
-  {"id": "aam", "term": "Air-to-air missile", "title": "Air-to-air missile"},
-  {"id": "sam", "term": "Surface-to-air missile", "title": "Surface-to-air missile"},
-  {"id": "radar", "term": "Radar", "title": "Radar"}
+ {
+  "id": "ciws",
+  "term": "CIWS",
+  "title": "Close-in weapon system"
+ },
+ {
+  "id": "aesa",
+  "term": "AESA radar",
+  "title": "Active electronically scanned array"
+ },
+ {
+  "id": "cep",
+  "term": "CEP",
+  "title": "Circular error probable"
+ },
+ {
+  "id": "mach",
+  "term": "Mach number",
+  "title": "Mach number"
+ },
+ {
+  "id": "fire-and-forget",
+  "term": "Fire-and-forget",
+  "title": "Fire-and-forget"
+ },
+ {
+  "id": "bvr",
+  "term": "Beyond-visual-range missile",
+  "title": "Beyond-visual-range missile"
+ },
+ {
+  "id": "hypersonic",
+  "term": "Hypersonic flight",
+  "title": "Hypersonic flight"
+ },
+ {
+  "id": "stealth",
+  "term": "Stealth technology",
+  "title": "Stealth technology"
+ },
+ {
+  "id": "rcs",
+  "term": "Radar cross-section",
+  "title": "Radar cross-section"
+ },
+ {
+  "id": "ramjet",
+  "term": "Ramjet",
+  "title": "Ramjet"
+ },
+ {
+  "id": "scramjet",
+  "term": "Scramjet",
+  "title": "Scramjet"
+ },
+ {
+  "id": "afterburner",
+  "term": "Afterburner",
+  "title": "Afterburner"
+ },
+ {
+  "id": "thrust-vectoring",
+  "term": "Thrust vectoring",
+  "title": "Thrust vectoring"
+ },
+ {
+  "id": "fly-by-wire",
+  "term": "Fly-by-wire",
+  "title": "Fly-by-wire"
+ },
+ {
+  "id": "ins",
+  "term": "Inertial navigation",
+  "title": "Inertial navigation system"
+ },
+ {
+  "id": "ir-homing",
+  "term": "Infrared homing",
+  "title": "Infrared homing"
+ },
+ {
+  "id": "arh",
+  "term": "Active radar homing",
+  "title": "Active radar homing"
+ },
+ {
+  "id": "mirv",
+  "term": "MIRV",
+  "title": "Multiple independently targetable reentry vehicle"
+ },
+ {
+  "id": "cruise-missile",
+  "term": "Cruise missile",
+  "title": "Cruise missile"
+ },
+ {
+  "id": "ballistic-missile",
+  "term": "Ballistic missile",
+  "title": "Ballistic missile"
+ },
+ {
+  "id": "anti-ship-missile",
+  "term": "Anti-ship missile",
+  "title": "Anti-ship missile"
+ },
+ {
+  "id": "shaped-charge",
+  "term": "Shaped charge",
+  "title": "Shaped charge"
+ },
+ {
+  "id": "era",
+  "term": "Reactive armour",
+  "title": "Reactive armour"
+ },
+ {
+  "id": "aps",
+  "term": "Active protection system",
+  "title": "Active protection system"
+ },
+ {
+  "id": "autoloader",
+  "term": "Autoloader",
+  "title": "Autoloader"
+ },
+ {
+  "id": "smoothbore",
+  "term": "Smoothbore",
+  "title": "Smoothbore"
+ },
+ {
+  "id": "rifling",
+  "term": "Rifling",
+  "title": "Rifling"
+ },
+ {
+  "id": "gas-operated",
+  "term": "Gas-operated reloading",
+  "title": "Gas-operated reloading"
+ },
+ {
+  "id": "assault-rifle",
+  "term": "Assault rifle",
+  "title": "Assault rifle"
+ },
+ {
+  "id": "cartridge",
+  "term": "Cartridge",
+  "title": "Cartridge (firearms)"
+ },
+ {
+  "id": "electronic-warfare",
+  "term": "Electronic warfare",
+  "title": "Electronic warfare"
+ },
+ {
+  "id": "loitering-munition",
+  "term": "Loitering munition",
+  "title": "Loitering munition"
+ },
+ {
+  "id": "phased-array",
+  "term": "Phased array",
+  "title": "Phased array"
+ },
+ {
+  "id": "vls",
+  "term": "Vertical launching system",
+  "title": "Vertical launching system"
+ },
+ {
+  "id": "sonar",
+  "term": "Sonar",
+  "title": "Sonar"
+ },
+ {
+  "id": "torpedo",
+  "term": "Torpedo",
+  "title": "Torpedo"
+ },
+ {
+  "id": "catobar",
+  "term": "CATOBAR",
+  "title": "CATOBAR"
+ },
+ {
+  "id": "awacs",
+  "term": "AEW&C",
+  "title": "Airborne early warning and control"
+ },
+ {
+  "id": "aam",
+  "term": "Air-to-air missile",
+  "title": "Air-to-air missile"
+ },
+ {
+  "id": "sam",
+  "term": "Surface-to-air missile",
+  "title": "Surface-to-air missile"
+ },
+ {
+  "id": "radar",
+  "term": "Radar",
+  "title": "Radar"
+ },
+ {
+  "id": "blowback",
+  "term": "Blowback",
+  "title": "Blowback (firearms)"
+ },
+ {
+  "id": "bolt-action",
+  "term": "Bolt action",
+  "title": "Bolt action"
+ },
+ {
+  "id": "semi-auto",
+  "term": "Semi-automatic firearm",
+  "title": "Semi-automatic firearm"
+ },
+ {
+  "id": "bullpup",
+  "term": "Bullpup",
+  "title": "Bullpup"
+ },
+ {
+  "id": "muzzle-brake",
+  "term": "Muzzle brake",
+  "title": "Muzzle brake"
+ },
+ {
+  "id": "caliber",
+  "term": "Caliber",
+  "title": "Caliber"
+ },
+ {
+  "id": "fmj",
+  "term": "Full metal jacket",
+  "title": "Full metal jacket bullet"
+ },
+ {
+  "id": "tracer",
+  "term": "Tracer ammunition",
+  "title": "Tracer ammunition"
+ },
+ {
+  "id": "ap-ammo",
+  "term": "Armor-piercing ammunition",
+  "title": "Armor-piercing ammunition"
+ },
+ {
+  "id": "red-dot",
+  "term": "Red dot sight",
+  "title": "Red dot sight"
+ },
+ {
+  "id": "picatinny",
+  "term": "Picatinny rail",
+  "title": "Picatinny rail"
+ },
+ {
+  "id": "muzzle-velocity",
+  "term": "Muzzle velocity",
+  "title": "Muzzle velocity"
+ },
+ {
+  "id": "rate-of-fire",
+  "term": "Rate of fire",
+  "title": "Rate of fire"
+ },
+ {
+  "id": "ballistics",
+  "term": "Ballistics",
+  "title": "Ballistics"
+ },
+ {
+  "id": "fragmentation",
+  "term": "Fragmentation",
+  "title": "Fragmentation (weaponry)"
+ },
+ {
+  "id": "heat",
+  "term": "HEAT warhead",
+  "title": "High-explosive anti-tank warhead"
+ },
+ {
+  "id": "thermobaric",
+  "term": "Thermobaric weapon",
+  "title": "Thermobaric weapon"
+ },
+ {
+  "id": "pgm",
+  "term": "Precision-guided munition",
+  "title": "Precision-guided munition"
+ },
+ {
+  "id": "laser-guidance",
+  "term": "Laser guidance",
+  "title": "Laser guidance"
+ },
+ {
+  "id": "prox-fuze",
+  "term": "Proximity fuze",
+  "title": "Proximity fuze"
+ },
+ {
+  "id": "kinetic-penetrator",
+  "term": "Kinetic energy penetrator",
+  "title": "Kinetic energy penetrator"
+ },
+ {
+  "id": "recoilless",
+  "term": "Recoilless rifle",
+  "title": "Recoilless rifle"
+ },
+ {
+  "id": "sabot",
+  "term": "Sabot",
+  "title": "Sabot"
+ },
+ {
+  "id": "revolver",
+  "term": "Revolver",
+  "title": "Revolver"
+ },
+ {
+  "id": "machine-gun",
+  "term": "Machine gun",
+  "title": "Machine gun"
+ },
+ {
+  "id": "magazine",
+  "term": "Magazine",
+  "title": "Magazine (firearms)"
+ }
 ]

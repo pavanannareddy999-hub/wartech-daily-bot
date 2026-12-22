@@ -72,6 +72,8 @@ CATEGORY_EMOJI = {
     "Naval Systems": "⚓",
     "Armored Vehicles": "🛡️",
     "Small Arms": "🔫",
+    "Ammunition": "🔸",
+    "Bombs & Munitions": "💣",
     "Air Defense": "📡",
     "Hypersonic & Space": "🌌",
     "Electronic Warfare": "📶",
@@ -650,6 +652,206 @@ def run_profile(dry, only=None):
         save_state(state)
 
 
+DAILY_PROMPT = """You write the "{label} OF THE DAY" post for a Telegram channel about weapons technology
+(news and education only). The subject is a weapon that is still in use today.
+
+STRICT RULES:
+- Use ONLY the SOURCE below (Wikipedia text and infobox wikitext). Never add outside knowledge.
+- Copy numbers and years exactly as written in the source. Do not convert, round or calculate.
+- History only: origin, development, notable versions and service. Neutral tone.
+- Never include: instructions for building, modifying, maintaining, loading, reloading, arming or fuzing;
+  explosive composition or quantities; tactics for use; casualties, atrocities or politics; glorification.
+
+Return JSON only, with exactly these keys:
+{{"headline": "max 80 characters: name plus a short descriptor",
+  "intro": "2-3 sentences, max 70 words: what it is and what it is for",
+  "history": "3-4 sentences, max 90 words: how it came to be and how it has been used over time",
+  "timeline": ["YEAR: short event", ...],
+  "specs": ["Label: value", ...],
+  "country": "country of origin, or empty string"}}
+timeline: 3 to 4 items in date order, each starting with a year that appears in the source.
+specs: up to 6 items, only values stated in the source (size, weight, range, caliber and similar).
+
+SUBJECT: {name}
+SOURCE:
+{text}
+"""
+
+KIND_LABEL = {"gun": ("GUN", "🔫", "#GunOfTheDay"), "bomb": ("BOMB", "💣", "#BombOfTheDay")}
+
+
+def grounded_daily(p, src_text):
+    src = numbers_in(src_text)
+    p["specs"] = [x for x in p.get("specs", []) if isinstance(x, str) and numbers_in(x) <= src]
+    p["timeline"] = [x for x in p.get("timeline", []) if isinstance(x, str) and re.match(r"^\d{3,4}\b", x.strip())
+                     and numbers_in(x) <= src][:4]
+    if not p.get("headline") or not p.get("intro") or len(p["timeline"]) < 2:
+        return False
+    return all(numbers_in(p.get(k, "") or "") <= src for k in ("headline", "intro", "history"))
+
+
+def format_daily(p, s, url, kind):
+    esc = html.escape
+    label, icon, tag = KIND_LABEL[kind]
+    head = f"{icon} <b>{label} OF THE DAY</b>\n<b>{esc(p['headline'].strip())}</b>"
+    lines = [head, "", esc(p["intro"].strip())]
+    if p.get("history"):
+        lines += ["", "📜 " + esc(p["history"].strip())]
+    if p.get("timeline"):
+        lines += [""] + [f"🕰 {esc(x.strip())}" for x in p["timeline"]]
+    if p.get("specs"):
+        lines += [""] + [f"▪️ {esc(x)}" for x in p["specs"][:6]]
+    tags = [tag, "#" + re.sub(r"[^A-Za-z0-9]", "", s["category"])]
+    country = re.sub(r"[^A-Za-z0-9]", "", (s.get("country") or p.get("country") or "").split(",")[0].split("/")[0])
+    if country:
+        tags.append("#" + country)
+    lines += ["", " ".join(tags), f'🔗 <a href="{esc(url, quote=True)}">Source: Wikipedia (CC BY-SA 4.0)</a>', DISCLAIMER]
+    return "\n".join(lines)[:4000], head
+
+
+DISCOVER_CATEGORIES = {
+    "gun": ["Assault rifles", "Battle rifles", "Sniper rifles", "Submachine guns", "Semi-automatic pistols", "Revolvers",
+            "Machine guns", "Light machine guns", "Shotguns", "Carbines", "Anti-materiel rifles", "Grenade launchers",
+            "Squad automatic weapons", "Personal defense weapons", "Designated marksman rifles"],
+    "bomb": ["Aerial bombs", "Guided bombs", "Hand grenades", "Rifle grenades", "Artillery shells", "Torpedoes", "Depth charges"],
+}
+STILL_IN_USE = re.compile(r"(\d{4}\s*[–—-]\s*present)|still in (?:service|use)|remains? in (?:service|use)|currently in (?:service|use)|"
+                          r"in service (?:with|today)|in use today|continues? to be (?:used|produced)|currently (?:used|produced)", re.I)
+NOT_NOW = re.compile(r"\b(retired|withdrawn|decommissioned|obsolete|discontinued|replaced by|out of service|never entered service|cancell?ed)\b", re.I)
+NOT_FOR_US = re.compile(r"nuclear|atomic|thermonuclear|neutron|chemical|biological|nerve agent|cluster|anti-personnel mine|landmine|incendiary|napalm|improvised", re.I)
+
+
+def still_in_service(src):
+    head = src[:1500]
+    return bool(STILL_IN_USE.search(src)) and not NOT_NOW.search(head) and not NOT_FOR_US.search(head)
+
+
+def category_members(cat):
+    r = requests.get(WIKI_API, headers=UA, timeout=25, params={
+        "action": "query", "list": "categorymembers", "cmtitle": "Category:" + cat, "cmnamespace": 0,
+        "cmtype": "page", "cmlimit": 500, "format": "json", "formatversion": 2})
+    r.raise_for_status()
+    return [m["title"] for m in r.json()["query"]["categorymembers"]]
+
+
+def discover_one(kind, state, dry):
+    """Find a gun or bomb that Wikipedia says is still in service, has free photos and passes the safety filters."""
+    seen = set(state.get(f"daily_{kind}_wiki", []))
+    curated = {x["title"] for x in load_systems()}
+    cats = list(DISCOVER_CATEGORIES[kind])
+    random.shuffle(cats)
+    tried = 0
+    for cat in cats:
+        try:
+            members = [t for t in category_members(cat) if t not in seen and t not in curated
+                       and not t.startswith(("List of", "Comparison of", "Timeline of")) and not NOT_FOR_US.search(t)]
+        except Exception as ex:
+            print(f"[discover] category {cat} failed: {ex}")
+            continue
+        random.shuffle(members)
+        for title in members[:6]:
+            if tried >= 10:
+                return None
+            tried += 1
+            seen.add(title)
+            state[f"daily_{kind}_wiki"] = sorted(seen)
+            try:
+                url, src = wiki_source(title)
+            except Exception as ex:
+                print(f"[discover] {title}: {ex}")
+                continue
+            if len(src) < 1500 or not still_in_service(src):
+                print(f"[discover] skip (not clearly in service or too short): {title}")
+                continue
+            name = re.sub(r"\s*\(.*?\)", "", title)
+            imgs = commons_search([name])
+            if not imgs:
+                print(f"[discover] skip (no free photos): {title}")
+                continue
+            return {"id": "wiki-" + re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-"), "title": title, "name": name,
+                    "category": "Small Arms" if kind == "gun" else "Bombs & Munitions", "country": "",
+                    "image_queries": [name], "kind": kind, "in_service": True, "_imgs": imgs, "_src": (url, src)}
+    return None
+
+
+def run_daily(kind, dry, only=None):
+    """One gun or one bomb per day, each with photos and its history. Curated list first, then endless discovery from Wikipedia."""
+    state = load_state()
+    pool_all = [x for x in load_systems() if x.get("kind") == kind and x.get("in_service")]
+    key = f"daily_{kind}"
+    used = set(state.get(key, []))
+    pool = [x for x in pool_all if x["id"] not in used]
+    prio = (state.get("priority") or {}).get(kind)
+    if prio and any(x["id"] == prio for x in pool_all) and not only:
+        pool = [x for x in pool_all if x["id"] == prio] + [x for x in pool if x["id"] != prio]
+        pool = pool[:1] + random.sample(pool[1:], len(pool) - 1)  # the voted weapon first, then random
+    elif only:
+        pool = [x for x in pool_all if x["id"] == only]
+    else:
+        random.shuffle(pool)
+    if not pool and not only:  # curated list used up: switch to endless discovery from Wikipedia categories
+        for _ in range(3):
+            found = discover_one(kind, state, dry)
+            if found:
+                pool.append(found)
+        if not pool:  # nothing new found: start the curated list again rather than skip the day
+            state[key] = []
+            pool = list(pool_all)
+            random.shuffle(pool)
+    label = KIND_LABEL[kind][0]
+    for sysm in pool[:6]:
+        try:
+            url, src = sysm["_src"] if sysm.get("_src") else wiki_source(sysm["title"])
+            if len(src) < 800:
+                print(f"[wiki too short] {sysm['title']}")
+                continue
+            p = gemini_json(DAILY_PROMPT.format(label=label, name=sysm["name"], text=src))
+        except Exception as ex:
+            print(f"[daily {kind} fail] {sysm['title']}: {ex}")
+            continue
+        if not grounded_daily(p, src):
+            print(f"[ungrounded daily] {sysm['title']}")
+            continue
+        post, head = format_daily(p, sysm, url, kind)
+        imgs = sysm.get("_imgs") or commons_search(sysm["image_queries"])
+        if dry:
+            print(f"----- DRY RUN ({kind} of the day) -----\n" + post)
+            if imgs:
+                print("\n" + credits_line(imgs))
+                print("\n".join(i["url"] for i in imgs))
+            print("---------------------------------------")
+        else:
+            card = None if imgs else make_card(p["headline"], sysm["category"], p.get("specs", []))
+            publish(post, head, imgs, card)
+            print(f"Posted {kind} of the day: {sysm['name']} ({len(imgs)} images)")
+            state.setdefault(key, []).append(sysm["id"])
+            if (state.get("priority") or {}).get(kind) == sysm["id"]:
+                state["priority"].pop(kind, None)
+            record(state, kind, sysm["id"], p["headline"], url, sysm["category"], sysm.get("country", ""))
+        break
+    else:
+        print(f"No {kind} of the day could be produced.")
+    if not dry:
+        save_state(state)
+
+
+def check_systems():
+    """Print every entry in systems.json whose Wikipedia page or photos cannot be found. Run once after editing the list."""
+    bad = 0
+    for x in load_systems():
+        try:
+            url, src = wiki_source(x["title"])
+            ok_wiki = len(src) >= 800
+        except Exception as ex:
+            ok_wiki, url = False, str(ex)[:80]
+        imgs = commons_search(x["image_queries"]) if ok_wiki else []
+        flag = "OK " if ok_wiki and imgs else "BAD"
+        if flag == "BAD":
+            bad += 1
+        print(f"{flag} {x['id']:<14} wiki={'yes' if ok_wiki else 'NO '} photos={len(imgs)}  {x['title']}")
+    print(f"{bad} entries need a fix (wrong Wikipedia title or no free photos).")
+
+
 # ---------------------------------------------------------------- main
 def in_active_hours():
     ist = dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30)))
@@ -764,6 +966,26 @@ def run(force, dry):
 
 
 def selftest():
+    import more
+    more.selftest()
+    assert still_in_service("The rifle entered service in 1974 and remains in service with several armies.")
+    assert not still_in_service("The rifle was retired in 1990. It remains in service with a few units.")
+    assert not still_in_service("A nuclear bomb. It remains in service.")
+    assert not still_in_service("A rifle introduced in 1950, replaced in 1970.")
+    # gun / bomb of the day
+    _src = "The AK-47 rifle was introduced in 1947 and adopted in 1949. Variants appeared in 1959 and 1974. Length 880 mm. Weight 3.8 kg."
+    _p = {"headline": "AK-47: Soviet assault rifle", "intro": "A gas-operated rifle.", "history": "Adopted in 1949 and updated in 1959.",
+          "timeline": ["1947: introduced", "1949: adopted", "1959: variant appeared", "1999: invented fact"],
+          "specs": ["Length: 880 mm", "Weight: 9.9 kg"]}
+    assert grounded_daily(_p, _src)
+    assert _p["timeline"] == ["1947: introduced", "1949: adopted", "1959: variant appeared"] and _p["specs"] == ["Length: 880 mm"]
+    _post, _ = format_daily(_p, {"category": "Small Arms", "country": "Russia"}, "https://en.wikipedia.org/wiki/AK-47", "gun")
+    assert "GUN OF THE DAY" in _post and "#GunOfTheDay" in _post and "Educational purposes only" in _post
+    assert not grounded_daily({"headline": "x", "intro": "y", "history": "In 1888 it began.", "timeline": ["1947: a", "1949: b"]}, _src)
+    _ss = load_systems()
+    assert sum(1 for x in _ss if x.get("kind") == "gun") >= 40 and sum(1 for x in _ss if x.get("kind") == "bomb") >= 20
+    assert len({x["id"] for x in _ss}) == len(_ss)
+    assert all(x["category"] in CATEGORY_EMOJI for x in _ss)
     # catch-up gate
     _now = dt.datetime(2026, 12, 21, 15, 0, tzinfo=IST)
     _t = lambda h, m=0: dt.datetime(2026, 12, 21, h, m, tzinfo=IST).timestamp()
@@ -856,7 +1078,7 @@ def selftest():
 
 
 # Weekly posts must not repeat if a trigger fires twice (cron-job.org plus GitHub's own schedule, retries, test runs).
-MIN_GAP_DAYS = {"profile": 5, "compare": 5, "quiz": 5, "digest": 5, "stats": 5, "glossary": 1.5}
+MIN_GAP_DAYS = {"chart": 5, "vote": 5, "thisday": 0.8, "gun": 0.8, "bomb": 0.8, "profile": 5, "compare": 5, "quiz": 5, "digest": 5, "stats": 5, "glossary": 1.5}
 
 
 def weekly(mode, fn, force, dry):
@@ -885,6 +1107,12 @@ if __name__ == "__main__":
     ap.add_argument("--compare", action="store_true", help="post a two-system comparison")
     ap.add_argument("--quiz", action="store_true", help="post a quiz poll")
     ap.add_argument("--digest", action="store_true", help="post the weekly digest")
+    ap.add_argument("--gun", action="store_true", help="post the Gun of the Day")
+    ap.add_argument("--bomb", action="store_true", help="post the Bomb of the Day")
+    ap.add_argument("--chart", action="store_true", help="post the weekly cartridge size chart")
+    ap.add_argument("--vote", action="store_true", help="post the vote for the next Gun/Bomb of the Day")
+    ap.add_argument("--thisday", action="store_true", help="post 'on this day in weapons history'")
+    ap.add_argument("--check-systems", action="store_true", help="verify every systems.json entry has a Wikipedia page and photos")
     ap.add_argument("--glossary", action="store_true", help="post a tech term explainer")
     ap.add_argument("--stats", action="store_true", help="send the weekly stats report to your private alert chat")
     ap.add_argument("--audit", type=int, metavar="N", help="print N random recent posts to check against sources")
@@ -895,6 +1123,21 @@ if __name__ == "__main__":
         elif a.audit:
             import extras
             extras.run_audit(a.audit)
+        elif a.chart:
+            import more
+            weekly("chart", lambda: more.run_chart(a.dry_run), a.force, a.dry_run)
+        elif a.vote:
+            import more
+            weekly("vote", lambda: more.run_vote(a.dry_run), a.force, a.dry_run)
+        elif a.thisday:
+            import more
+            weekly("thisday", lambda: more.run_thisday(a.dry_run), a.force, a.dry_run)
+        elif a.check_systems:
+            check_systems()
+        elif a.gun:
+            weekly("gun", lambda: run_daily("gun", a.dry_run, a.system), a.force or bool(a.system), a.dry_run)
+        elif a.bomb:
+            weekly("bomb", lambda: run_daily("bomb", a.dry_run, a.system), a.force or bool(a.system), a.dry_run)
         elif a.profile:
             weekly("profile", lambda: run_profile(a.dry_run, a.system), a.force or bool(a.system), a.dry_run)
         elif a.compare:
@@ -915,6 +1158,6 @@ if __name__ == "__main__":
         else:
             run(a.force, a.dry_run)
     except Exception as ex:
-        if not (a.selftest or a.dry_run or a.audit):
+        if not (a.selftest or a.dry_run or a.audit or a.check_systems):
             alert("crash", f"run crashed: {type(ex).__name__}: {ex}")
         raise
