@@ -60,6 +60,24 @@ ALL_TITLES = []  # every recent headline seen in the feeds, used to find corrobo
 STOP_WORDS = set("with from that this will have been over after into their about more than says said "
                  "were what when which would could also amid near while".split())
 UA = {"User-Agent": "Mozilla/5.0 (compatible; WarTechBot/1.0)"}
+# Wikimedia asks bots to identify themselves with a contact link and throttles those that do not.
+WIKI_UA = {"User-Agent": "WarTechDailyBot/1.0 (https://t.me/wartechdaily; https://github.com/pavanannareddy999-hub/wartech-daily-bot)"}
+_last_wiki = 0.0
+
+
+def wiki_get(url, params, timeout=25):
+    """GET from Wikipedia/Commons: at most one request a second, and wait and retry when told to slow down (429/503)."""
+    global _last_wiki
+    for attempt in range(4):
+        time.sleep(max(0.0, 1.0 - (time.time() - _last_wiki)))
+        r = requests.get(url, headers=WIKI_UA, timeout=timeout, params=params)
+        _last_wiki = time.time()
+        if r.status_code not in (429, 503) or attempt == 3:
+            break
+        after = r.headers.get("Retry-After", "")
+        time.sleep(min(int(after), 60) if after.isdigit() else 10 * (attempt + 1))
+    r.raise_for_status()
+    return r
 
 KEYWORDS = re.compile(
     r"missile|rocket|artillery|howitzer|fighter|jet\b|aircraft|bomber|drone|\buav\b|\bucav\b|"
@@ -367,7 +385,7 @@ def commons_search(queries):
     imgs, seen = [], set()
     for q in queries:
         try:
-            r = requests.get(COMMONS_API, headers=UA, timeout=20, params={
+            r = wiki_get(COMMONS_API, timeout=20, params={
                 "action": "query", "generator": "search", "gsrsearch": q + " filetype:bitmap",
                 "gsrnamespace": 6, "gsrlimit": 12, "prop": "imageinfo",
                 "iiprop": "url|mime|size|extmetadata", "iiurlwidth": 1280, "format": "json"})
@@ -600,12 +618,12 @@ def load_systems():
 
 def wiki_source(title):
     base = {"action": "query", "redirects": 1, "titles": title, "format": "json", "formatversion": 2}
-    r1 = requests.get(WIKI_API, headers=UA, timeout=25, params={
+    r1 = wiki_get(WIKI_API, params={
         **base, "prop": "extracts|info", "explaintext": 1, "exsectionformat": "plain", "inprop": "url"})
     r1.raise_for_status()
     page = r1.json()["query"]["pages"][0]
     extract, url = page.get("extract", ""), page.get("fullurl", "")
-    r2 = requests.get(WIKI_API, headers=UA, timeout=25, params={
+    r2 = wiki_get(WIKI_API, params={
         **base, "prop": "revisions", "rvprop": "content", "rvslots": "main"})
     r2.raise_for_status()
     wt = r2.json()["query"]["pages"][0]["revisions"][0]["slots"]["main"]["content"]
@@ -758,7 +776,7 @@ def still_in_service(src):
 
 
 def category_members(cat):
-    r = requests.get(WIKI_API, headers=UA, timeout=25, params={
+    r = wiki_get(WIKI_API, params={
         "action": "query", "list": "categorymembers", "cmtitle": "Category:" + cat, "cmnamespace": 0,
         "cmtype": "page", "cmlimit": 500, "format": "json", "formatversion": 2})
     r.raise_for_status()
