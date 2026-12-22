@@ -181,6 +181,18 @@
    "link": "https://en.wikipedia.org/wiki/INSAS_rifle",
    "category": "Small Arms",
    "country": ""
+  },
+  "4ea73ad84b1a8fc3": {
+   "t": 1797905345.797445,
+   "status": "posted",
+   "kind": "news",
+   "source": "The War Zone",
+   "title": "B-21 Raider A \u201cMedium-Range Bomber\u201d According To Ex-Secretary Of Air Force Frank Kendall",
+   "link": "https://www.twz.com/air/b-21-raider-a-medium-range-bomber-according-to-ex-secretary-of-air-force-frank-kendall",
+   "headline": "Ex-USAF Secretary Kendall Details B-21 Raider Stealth Bomber Procurement and Range",
+   "system": "b 21 raider",
+   "category": "Fighter & Combat Jets",
+   "country": "United States"
   }
  },
  "recent": [
@@ -207,6 +219,10 @@
   {
    "s": "mq 9a reaper",
    "t": 1797840244.712656
+  },
+  {
+   "s": "b 21 raider",
+   "t": 1797905345.797445
   }
  ],
  "quizzes": [
