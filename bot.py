@@ -34,12 +34,18 @@ import feedparser
 import requests
 from bs4 import BeautifulSoup
 
+# extras.py and more.py do "import bot". When this file is the script, make that return this same module; otherwise they get
+# a second copy with its own SENT / GEMINI_* counters and the weekly repeat guard never sees their posts.
+sys.modules.setdefault("bot", sys.modules[__name__])
+
 ROOT = os.path.dirname(os.path.abspath(__file__))
 STATE_FILE = os.path.join(ROOT, "posted.json")
 FEEDS_FILE = os.path.join(ROOT, "feeds.json")
 
 GEMINI_MODEL = os.getenv("GEMINI_MODEL") or "gemini-3.8-flash"
-GEMINI_FALLBACKS = ["gemini-3.6-flash", "gemini-flash-latest"]  # tried in order if the model 404s (retired)
+GEMINI_FALLBACKS = ["gemini-3.6-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]  # tried in order when a model fails
+GEMINI_DOWN = set()   # models that already failed in this run; skipped for the rest of it
+GEMINI_FAILED = 0     # prompts that no model answered in this run
 POST_PROBABILITY = float(os.getenv("POST_PROBABILITY", "0.3"))  # ~5 posts/day over 17 active hours
 ACTIVE_HOURS_IST = (7, 23)  # run only between 07:00 and 23:00 IST
 MAX_AGE_HOURS = 48
@@ -48,6 +54,7 @@ MAX_IMAGES = int(os.getenv("MAX_IMAGES", "6"))  # Telegram albums allow up to 10
 COMMONS_API = "https://commons.wikimedia.org/w/api.php"
 RECENT_SYSTEM_HOURS = 72  # do not post the same weapon system twice within 3 days
 FEED_FAILS = []
+ALERTED = set()
 DISCLAIMER = "ℹ️ <i>Educational purposes only</i>"  # last line of every post
 ALL_TITLES = []  # every recent headline seen in the feeds, used to find corroborating outlets
 STOP_WORDS = set("with from that this will have been over after into their about more than says said "
@@ -218,30 +225,51 @@ def gemini_review(c, text):
 
 
 def gemini_json(prompt):
+    """Ask each model in turn. A model that fails is skipped for the rest of the run, so an outage ends quickly."""
+    global GEMINI_FAILED
     key = os.environ["GEMINI_API_KEY"]
     body = {
         "contents": [{"parts": [{"text": prompt}]}],
         # no temperature: newer Gemini models deprecate it; the prompt plus number-grounding keep output strict
         "generationConfig": {"responseMimeType": "application/json"},
     }
-    models = [GEMINI_MODEL] + [m for m in GEMINI_FALLBACKS if m != GEMINI_MODEL]
-    last = None
-    for model in models:
+    problems = []
+    for model in dict.fromkeys([GEMINI_MODEL] + GEMINI_FALLBACKS):
+        if model in GEMINI_DOWN:
+            continue
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-        for attempt in range(3):
-            r = requests.post(url, headers={"x-goog-api-key": key}, json=body, timeout=60)
-            if r.status_code in (429, 500, 503):
-                time.sleep(5 * (attempt + 1))
+        last = ""
+        for attempt in range(2):
+            try:
+                r = requests.post(url, headers={"x-goog-api-key": key}, json=body, timeout=60)
+            except requests.RequestException as ex:
+                last = type(ex).__name__
+                continue
+            if r.status_code in (429, 500, 502, 503, 504):
+                last = f"HTTP {r.status_code}"
+                if attempt == 0:
+                    time.sleep(8)
                 continue
             if r.status_code == 404:
-                last = f"model {model} not found"
-                print(f"[gemini] {last}, trying next")
+                last = "HTTP 404 (retired?)"
                 break
             if not r.ok:
+                GEMINI_FAILED += 1
                 raise RuntimeError(f"Gemini {r.status_code} on {model}: {r.text[:300]}")
-            raw = r.json()["candidates"][0]["content"]["parts"][0]["text"]
-            return json.loads(raw)
-    raise RuntimeError(last or "Gemini unavailable")
+            try:
+                return json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])
+            except (ValueError, KeyError, IndexError) as ex:
+                last = f"bad response ({type(ex).__name__})"
+        if not last.startswith("bad response"):  # a bad answer is about this prompt, not the model
+            GEMINI_DOWN.add(model)
+        problems.append(f"{model}: {last}")
+        print(f"[gemini] {model} failed: {last}, trying next")
+    GEMINI_FAILED += 1
+    raise RuntimeError("Gemini unavailable. " + ("; ".join(problems) or "every model already failed in this run"))
+
+
+def gemini_all_down():
+    return {GEMINI_MODEL, *GEMINI_FALLBACKS} <= GEMINI_DOWN
 
 
 # ---------------------------------------------------------------- grounding
@@ -454,6 +482,9 @@ def corroborating(c, titles):
 def alert(key, msg):
     """Private failure alert to the owner (TELEGRAM_ALERT_CHAT_ID). One alert per key every 6 hours."""
     print(f"[ALERT:{key}] {msg}")
+    if key in ALERTED:  # at most one message per problem per run
+        return
+    ALERTED.add(key)
     chat = os.getenv("TELEGRAM_ALERT_CHAT_ID")
     if not chat:
         return
@@ -917,6 +948,9 @@ def run(force, dry):
         except Exception as ex:
             print(f"[gemini fail] {ex}")
             alert("gemini", f"Gemini call failed (quota or key problem?): {ex}")
+            if gemini_all_down():
+                print("Every Gemini model is down, stopping this run.")
+                break
             continue
         if not review.get("relevant") or not review.get("headline") or not review.get("summary"):
             state["items"][iid] = {"t": now, "status": "skipped-irrelevant"}
@@ -1161,3 +1195,7 @@ if __name__ == "__main__":
         if not (a.selftest or a.dry_run or a.audit or a.check_systems):
             alert("crash", f"run crashed: {type(ex).__name__}: {ex}")
         raise
+    if GEMINI_FAILED and not SENT and not (a.selftest or a.dry_run or a.audit or a.check_systems):
+        alert("gemini", "Nothing was posted because Gemini did not answer.")
+        print("::error::Nothing was posted because Gemini did not answer. See the [gemini] lines above.")
+        sys.exit(1)  # show the run as failed instead of green
