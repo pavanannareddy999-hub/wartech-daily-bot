@@ -209,6 +209,18 @@
    "system": "mk18",
    "category": "Fighter & Combat Jets",
    "country": "United Kingdom, India"
+  },
+  "053e6e68273756d0": {
+   "t": 1797934585.2991595,
+   "status": "posted",
+   "kind": "news",
+   "source": "The War Zone",
+   "title": "Ukraine Has Kamikaze Drones With Warheads Designed Specifically To Sever The Kerch Bridge",
+   "link": "https://www.twz.com/news-features/ukraine-has-kamikaze-drones-with-warheads-designed-specifically-to-sever-the-kerch-bridge",
+   "headline": "Fire Point Unveils Upgraded FP-1/2 Kamikaze Drones Targeting Kerch Bridge",
+   "system": "fp 1 2",
+   "category": "Drones & UAVs",
+   "country": "Ukraine"
   }
  },
  "recent": [
@@ -243,6 +255,10 @@
   {
    "s": "mk18",
    "t": 1797927174.5083225
+  },
+  {
+   "s": "fp 1 2",
+   "t": 1797934585.2991595
   }
  ],
  "quizzes": [
