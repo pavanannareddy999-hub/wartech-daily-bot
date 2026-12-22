@@ -229,6 +229,18 @@
   "d38c71c6e3d362fa": {
    "t": 1797944791.3173862,
    "status": "skipped-irrelevant"
+  },
+  "e42256dbba1fab39": {
+   "t": 1797948834.1354332,
+   "status": "posted",
+   "kind": "news",
+   "source": "Defense News",
+   "title": "Analysis: Chinese satellite weapon test marks \u2018Sputnik moment\u2019 in new space race",
+   "link": "https://www.defensenews.com/space/2026/12/22/analysis-chinese-satellite-weapon-test-marks-sputnik-moment-in-new-space-race/",
+   "headline": "China Tests Space-Based Missile Defense System From Orbit",
+   "system": "shiyan 33",
+   "category": "Hypersonic & Space",
+   "country": "China, United States"
   }
  },
  "recent": [
@@ -267,6 +279,10 @@
   {
    "s": "fp 1 2",
    "t": 1797934585.2991595
+  },
+  {
+   "s": "shiyan 33",
+   "t": 1797948834.1354332
   }
  ],
  "quizzes": [
