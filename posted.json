@@ -257,6 +257,16 @@
    "system": "virginia class",
    "category": "Naval Systems",
    "country": "United States"
+  },
+  "bomb-blu-109-1797967959": {
+   "t": 1797967959.909963,
+   "status": "posted",
+   "kind": "bomb",
+   "title": "BLU-109: Hardened Bunker Buster Penetration Bomb",
+   "headline": "BLU-109: Hardened Bunker Buster Penetration Bomb",
+   "link": "https://en.wikipedia.org/wiki/BLU-109_bomb",
+   "category": "Bombs & Munitions",
+   "country": "United States"
   }
  },
  "recent": [
@@ -327,6 +337,10 @@
   "afterburner"
  ],
  "last_weekly": {
-  "stats": 1797960259.1615815
- }
+  "stats": 1797960259.1615815,
+  "bomb": 1797967959.914191
+ },
+ "daily_bomb": [
+  "blu-109"
+ ]
 }
