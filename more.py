@@ -190,10 +190,9 @@ def pick_events(events, limit=3):
 
 
 def run_thisday(dry):
-    import requests
     today = dt.datetime.now(bot.IST)
     title = f"{today.strftime('%B')} {today.day}"
-    r = requests.get(bot.WIKI_API, headers=bot.UA, timeout=25, params={
+    r = bot.wiki_get(bot.WIKI_API, {
         "action": "query", "redirects": 1, "titles": title, "prop": "extracts|info", "explaintext": 1,
         "exsectionformat": "plain", "inprop": "url", "format": "json", "formatversion": 2})
     r.raise_for_status()
