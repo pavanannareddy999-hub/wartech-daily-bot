@@ -193,6 +193,22 @@
    "system": "b 21 raider",
    "category": "Fighter & Combat Jets",
    "country": "United States"
+  },
+  "4261bfb70f17cc46": {
+   "t": 1797926968.0593789,
+   "status": "skipped-irrelevant"
+  },
+  "e729c19eeae2bdec": {
+   "t": 1797927174.5083225,
+   "status": "posted",
+   "kind": "news",
+   "source": "idrw (India)",
+   "title": "Martin-Baker Eyes Tejas Mk2, AMCA and TEDBF Seat Orders, Plans Local Production",
+   "link": "https://idrw.org/martin-baker-karnataka-ejection-seat-plant-380-crore/",
+   "headline": "Martin-Baker Plans Indian Facility to Produce Mk18 Ejection Seats",
+   "system": "mk18",
+   "category": "Fighter & Combat Jets",
+   "country": "United Kingdom, India"
   }
  },
  "recent": [
@@ -223,6 +239,10 @@
   {
    "s": "b 21 raider",
    "t": 1797905345.797445
+  },
+  {
+   "s": "mk18",
+   "t": 1797927174.5083225
   }
  ],
  "quizzes": [
