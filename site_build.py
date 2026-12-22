@@ -20,6 +20,11 @@ OUT_DIR = os.path.join(ROOT, "docs")
 NAME = os.getenv("CHANNEL_NAME") or "War Tech Archive"
 TG_URL = os.getenv("CHANNEL_URL", "")
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
+# links to our other archive sites, shown at the bottom of every page
+MORE_FROM_US = ('More from us: '
+             '<a href="https://pavanannareddy999-hub.github.io/ai-pulse-daily-bot/">🤖 AI Drop</a>'
+             ' · '
+             '<a href="https://pavanannareddy999-hub.github.io/cybersecurity-stories-bot/">🔐 Cyber Security Stories</a>')
 KIND_LABEL = {"news": "News", "profile": "Profile", "compare": "Comparison", "term": "Tech term"}
 
 CSS = """
@@ -76,7 +81,7 @@ def page(title, heading, sub, items, base, nav_html, search):
             f'<title>{esc(title)}</title><style>{CSS}</style></head><body><main>'
             f'<h1>{esc(heading)}</h1><p class="sub">{esc(sub)}{tg}</p>{box}{nav_html}<ul>{body}</ul>'
             f'<footer>Headlines link to the original sources. News and education only. '
-            f'Profile text: Wikipedia, CC BY-SA 4.0.</footer></main>{js}</body></html>')
+            f'Profile text: Wikipedia, CC BY-SA 4.0.<p>{MORE_FROM_US}</p></footer></main>{js}</body></html>')
 
 
 def build(items, out_dir=OUT_DIR):
@@ -119,7 +124,7 @@ def selftest():
         assert n == 5 and "A &amp; B &lt;jet&gt; tested" in idx and "&amp;c=2" in idx
         assert os.path.exists(os.path.join(d, "docs", "c", "small-arms.html"))
         assert os.path.exists(os.path.join(d, "docs", "country", "india.html"))
-        assert "<jet>" not in idx
+        assert "<jet>" not in idx and MORE_FROM_US in idx
 
 
 if __name__ == "__main__":
