@@ -65,19 +65,32 @@ WIKI_UA = {"User-Agent": "WarTechDailyBot/1.0 (https://t.me/wartechdaily; https:
 _last_wiki = 0.0
 
 
+def wiki_busy(r):
+    """True when Wikimedia says 'slow down': HTTP 429/503, or a 200 reply whose JSON holds a busy error."""
+    if r.status_code in (429, 503):
+        return True
+    try:
+        code = (r.json().get("error") or {}).get("code", "")
+    except ValueError:
+        return False
+    return "too-busy" in code or code in ("ratelimited", "maxlag")
+
+
 def wiki_get(url, params, timeout=25):
-    """GET from Wikipedia/Commons: at most one request a second, and wait and retry when told to slow down (429/503)."""
+    """GET from Wikipedia/Commons: at most one request a second, and wait and retry when told to slow down."""
     global _last_wiki
     for attempt in range(4):
         time.sleep(max(0.0, 1.0 - (time.time() - _last_wiki)))
         r = requests.get(url, headers=WIKI_UA, timeout=timeout, params=params)
         _last_wiki = time.time()
-        if r.status_code not in (429, 503) or attempt == 3:
-            break
-        after = r.headers.get("Retry-After", "")
-        time.sleep(min(int(after), 60) if after.isdigit() else 10 * (attempt + 1))
-    r.raise_for_status()
-    return r
+        if not wiki_busy(r):
+            r.raise_for_status()
+            return r
+        if attempt < 3:
+            after = r.headers.get("Retry-After", "")
+            time.sleep(min(int(after), 60) if after.isdigit() else 5 * 2 ** attempt)
+    raise RuntimeError(f"Wikimedia is busy (HTTP {r.status_code}), gave up after 4 tries")
+
 
 KEYWORDS = re.compile(
     r"missile|rocket|artillery|howitzer|fighter|jet\b|aircraft|bomber|drone|\buav\b|\bucav\b|"
