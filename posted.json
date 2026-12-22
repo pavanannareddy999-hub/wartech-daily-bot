@@ -221,6 +221,14 @@
    "system": "fp 1 2",
    "category": "Drones & UAVs",
    "country": "Ukraine"
+  },
+  "99b47a15d5453895": {
+   "t": 1797944747.1448174,
+   "status": "skipped-ungrounded"
+  },
+  "d38c71c6e3d362fa": {
+   "t": 1797944791.3173862,
+   "status": "skipped-irrelevant"
   }
  },
  "recent": [
