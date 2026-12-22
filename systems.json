@@ -1,43 +1,1368 @@
 [
-  {"id": "ak-47", "title": "AK-47", "name": "AK-47", "category": "Small Arms", "country": "Russia", "image_queries": ["AK-47", "7.62×39mm"]},
-  {"id": "m16", "title": "M16 rifle", "name": "M16 rifle", "category": "Small Arms", "country": "USA", "image_queries": ["M16 rifle", "5.56×45mm NATO"]},
-  {"id": "m4", "title": "M4 carbine", "name": "M4 carbine", "category": "Small Arms", "country": "USA", "image_queries": ["M4 carbine", "5.56×45mm NATO"]},
-  {"id": "insas", "title": "INSAS rifle", "name": "INSAS rifle", "category": "Small Arms", "country": "India", "image_queries": ["INSAS rifle", "5.56×45mm"]},
-  {"id": "glock-17", "title": "Glock 17", "name": "Glock 17", "category": "Small Arms", "country": "Austria", "image_queries": ["Glock 17", "9×19mm Parabellum"]},
-  {"id": "mp5", "title": "Heckler & Koch MP5", "name": "Heckler & Koch MP5", "category": "Small Arms", "country": "Germany", "image_queries": ["MP5", "9×19mm Parabellum"]},
-  {"id": "dragunov", "title": "Dragunov sniper rifle", "name": "Dragunov sniper rifle", "category": "Small Arms", "country": "Russia", "image_queries": ["Dragunov sniper rifle", "7.62×54mmR"]},
-  {"id": "barrett-m82", "title": "Barrett M82", "name": "Barrett M82", "category": "Small Arms", "country": "USA", "image_queries": ["Barrett M82", ".50 BMG"]},
-  {"id": "brahmos", "title": "BrahMos", "name": "BrahMos", "category": "Missiles", "country": "India", "image_queries": ["BrahMos"]},
-  {"id": "agni-v", "title": "Agni-V", "name": "Agni-V", "category": "Missiles", "country": "India", "image_queries": ["Agni-V"]},
-  {"id": "tomahawk", "title": "Tomahawk (missile)", "name": "Tomahawk", "category": "Missiles", "country": "USA", "image_queries": ["Tomahawk missile"]},
-  {"id": "aim-120", "title": "AIM-120 AMRAAM", "name": "AIM-120 AMRAAM", "category": "Missiles", "country": "USA", "image_queries": ["AIM-120 AMRAAM"]},
-  {"id": "javelin", "title": "FGM-148 Javelin", "name": "FGM-148 Javelin", "category": "Missiles", "country": "USA", "image_queries": ["FGM-148 Javelin"]},
-  {"id": "iskander", "title": "9K720 Iskander", "name": "9K720 Iskander", "category": "Missiles", "country": "Russia", "image_queries": ["Iskander missile"]},
-  {"id": "meteor", "title": "Meteor (missile)", "name": "Meteor", "category": "Missiles", "country": "Europe", "image_queries": ["Meteor missile"]},
-  {"id": "s-400", "title": "S-400 missile system", "name": "S-400", "category": "Air Defense", "country": "Russia", "image_queries": ["S-400"]},
-  {"id": "patriot", "title": "MIM-104 Patriot", "name": "MIM-104 Patriot", "category": "Air Defense", "country": "USA", "image_queries": ["MIM-104 Patriot"]},
-  {"id": "iron-dome", "title": "Iron Dome", "name": "Iron Dome", "category": "Air Defense", "country": "Israel", "image_queries": ["Iron Dome"]},
-  {"id": "himars", "title": "M142 HIMARS", "name": "M142 HIMARS", "category": "Rockets & Artillery", "country": "USA", "image_queries": ["HIMARS"]},
-  {"id": "pinaka", "title": "Pinaka multi-barrel rocket launcher", "name": "Pinaka", "category": "Rockets & Artillery", "country": "India", "image_queries": ["Pinaka"]},
-  {"id": "m777", "title": "M777 howitzer", "name": "M777 howitzer", "category": "Rockets & Artillery", "country": "UK/USA", "image_queries": ["M777 howitzer"]},
-  {"id": "k9", "title": "K9 Thunder", "name": "K9 Thunder", "category": "Rockets & Artillery", "country": "South Korea", "image_queries": ["K9 Thunder"]},
-  {"id": "tejas", "title": "HAL Tejas", "name": "HAL Tejas", "category": "Fighter & Combat Jets", "country": "India", "image_queries": ["HAL Tejas"]},
-  {"id": "rafale", "title": "Dassault Rafale", "name": "Dassault Rafale", "category": "Fighter & Combat Jets", "country": "France", "image_queries": ["Dassault Rafale"]},
-  {"id": "f-35", "title": "Lockheed Martin F-35 Lightning II", "name": "F-35 Lightning II", "category": "Fighter & Combat Jets", "country": "USA", "image_queries": ["F-35 Lightning II"]},
-  {"id": "f-22", "title": "Lockheed Martin F-22 Raptor", "name": "F-22 Raptor", "category": "Fighter & Combat Jets", "country": "USA", "image_queries": ["F-22 Raptor"]},
-  {"id": "su-57", "title": "Sukhoi Su-57", "name": "Sukhoi Su-57", "category": "Fighter & Combat Jets", "country": "Russia", "image_queries": ["Sukhoi Su-57"]},
-  {"id": "j-20", "title": "Chengdu J-20", "name": "Chengdu J-20", "category": "Fighter & Combat Jets", "country": "China", "image_queries": ["Chengdu J-20"]},
-  {"id": "su-30mki", "title": "Sukhoi Su-30MKI", "name": "Sukhoi Su-30MKI", "category": "Fighter & Combat Jets", "country": "India/Russia", "image_queries": ["Su-30MKI"]},
-  {"id": "typhoon", "title": "Eurofighter Typhoon", "name": "Eurofighter Typhoon", "category": "Fighter & Combat Jets", "country": "Europe", "image_queries": ["Eurofighter Typhoon"]},
-  {"id": "f-16", "title": "General Dynamics F-16 Fighting Falcon", "name": "F-16 Fighting Falcon", "category": "Fighter & Combat Jets", "country": "USA", "image_queries": ["F-16 Fighting Falcon"]},
-  {"id": "b-2", "title": "Northrop Grumman B-2 Spirit", "name": "B-2 Spirit", "category": "Fighter & Combat Jets", "country": "USA", "image_queries": ["B-2 Spirit"]},
-  {"id": "bayraktar-tb2", "title": "Bayraktar TB2", "name": "Bayraktar TB2", "category": "Drones & UAVs", "country": "Turkey", "image_queries": ["Bayraktar TB2"]},
-  {"id": "mq-9", "title": "General Atomics MQ-9 Reaper", "name": "MQ-9 Reaper", "category": "Drones & UAVs", "country": "USA", "image_queries": ["MQ-9 Reaper"]},
-  {"id": "m1-abrams", "title": "M1 Abrams", "name": "M1 Abrams", "category": "Armored Vehicles", "country": "USA", "image_queries": ["M1 Abrams"]},
-  {"id": "leopard-2", "title": "Leopard 2", "name": "Leopard 2", "category": "Armored Vehicles", "country": "Germany", "image_queries": ["Leopard 2"]},
-  {"id": "arjun", "title": "Arjun (tank)", "name": "Arjun MBT", "category": "Armored Vehicles", "country": "India", "image_queries": ["Arjun tank"]},
-  {"id": "t-90", "title": "T-90", "name": "T-90", "category": "Armored Vehicles", "country": "Russia", "image_queries": ["T-90"]},
-  {"id": "arleigh-burke", "title": "Arleigh Burke-class destroyer", "name": "Arleigh Burke-class destroyer", "category": "Naval Systems", "country": "USA", "image_queries": ["Arleigh Burke-class destroyer"]},
-  {"id": "virginia-class", "title": "Virginia-class submarine", "name": "Virginia-class submarine", "category": "Naval Systems", "country": "USA", "image_queries": ["Virginia-class submarine"]},
-  {"id": "kolkata-class", "title": "Kolkata-class destroyer", "name": "Kolkata-class destroyer", "category": "Naval Systems", "country": "India", "image_queries": ["Kolkata-class destroyer"]}
+ {
+  "id": "ak-47",
+  "title": "AK-47",
+  "name": "AK-47",
+  "category": "Small Arms",
+  "country": "Russia",
+  "image_queries": [
+   "AK-47",
+   "7.62×39mm"
+  ],
+  "in_service": true,
+  "kind": "gun"
+ },
+ {
+  "id": "m16",
+  "title": "M16 rifle",
+  "name": "M16 rifle",
+  "category": "Small Arms",
+  "country": "USA",
+  "image_queries": [
+   "M16 rifle",
+   "5.56×45mm NATO"
+  ],
+  "in_service": true,
+  "kind": "gun"
+ },
+ {
+  "id": "m4",
+  "title": "M4 carbine",
+  "name": "M4 carbine",
+  "category": "Small Arms",
+  "country": "USA",
+  "image_queries": [
+   "M4 carbine",
+   "5.56×45mm NATO"
+  ],
+  "in_service": true,
+  "kind": "gun"
+ },
+ {
+  "id": "insas",
+  "title": "INSAS rifle",
+  "name": "INSAS rifle",
+  "category": "Small Arms",
+  "country": "India",
+  "image_queries": [
+   "INSAS rifle",
+   "5.56×45mm"
+  ],
+  "in_service": true,
+  "kind": "gun"
+ },
+ {
+  "id": "glock-17",
+  "title": "Glock 17",
+  "name": "Glock 17",
+  "category": "Small Arms",
+  "country": "Austria",
+  "image_queries": [
+   "Glock 17",
+   "9×19mm Parabellum"
+  ],
+  "in_service": true,
+  "kind": "gun"
+ },
+ {
+  "id": "mp5",
+  "title": "Heckler & Koch MP5",
+  "name": "Heckler & Koch MP5",
+  "category": "Small Arms",
+  "country": "Germany",
+  "image_queries": [
+   "MP5",
+   "9×19mm Parabellum"
+  ],
+  "in_service": true,
+  "kind": "gun"
+ },
+ {
+  "id": "dragunov",
+  "title": "Dragunov sniper rifle",
+  "name": "Dragunov sniper rifle",
+  "category": "Small Arms",
+  "country": "Russia",
+  "image_queries": [
+   "Dragunov sniper rifle",
+   "7.62×54mmR"
+  ],
+  "in_service": true,
+  "kind": "gun"
+ },
+ {
+  "id": "barrett-m82",
+  "title": "Barrett M82",
+  "name": "Barrett M82",
+  "category": "Small Arms",
+  "country": "USA",
+  "image_queries": [
+   "Barrett M82",
+   ".50 BMG"
+  ],
+  "in_service": true,
+  "kind": "gun"
+ },
+ {
+  "id": "brahmos",
+  "title": "BrahMos",
+  "name": "BrahMos",
+  "category": "Missiles",
+  "country": "India",
+  "image_queries": [
+   "BrahMos"
+  ],
+  "in_service": true,
+  "kind": "other"
+ },
+ {
+  "id": "agni-v",
+  "title": "Agni-V",
+  "name": "Agni-V",
+  "category": "Missiles",
+  "country": "India",
+  "image_queries": [
+   "Agni-V"
+  ],
+  "in_service": true,
+  "kind": "other"
+ },
+ {
+  "id": "tomahawk",
+  "title": "Tomahawk (missile)",
+  "name": "Tomahawk",
+  "category": "Missiles",
+  "country": "USA",
+  "image_queries": [
+   "Tomahawk missile"
+  ],
+  "in_service": true,
+  "kind": "other"
+ },
+ {
+  "id": "aim-120",
+  "title": "AIM-120 AMRAAM",
+  "name": "AIM-120 AMRAAM",
+  "category": "Missiles",
+  "country": "USA",
+  "image_queries": [
+   "AIM-120 AMRAAM"
+  ],
+  "in_service": true,
+  "kind": "other"
+ },
+ {
+  "id": "javelin",
+  "title": "FGM-148 Javelin",
+  "name": "FGM-148 Javelin",
+  "category": "Missiles",
+  "country": "USA",
+  "image_queries": [
+   "FGM-148 Javelin"
+  ],
+  "in_service": true,
+  "kind": "other"
+ },
+ {
+  "id": "iskander",
+  "title": "9K720 Iskander",
+  "name": "9K720 Iskander",
+  "category": "Missiles",
+  "country": "Russia",
+  "image_queries": [
+   "Iskander missile"
+  ],
+  "in_service": true,
+  "kind": "other"
+ },
+ {
+  "id": "meteor",
+  "title": "Meteor (missile)",
+  "name": "Meteor",
+  "category": "Missiles",
+  "country": "Europe",
+  "image_queries": [
+   "Meteor missile"
+  ],
+  "in_service": true,
+  "kind": "other"
+ },
+ {
+  "id": "s-400",
+  "title": "S-400 missile system",
+  "name": "S-400",
+  "category": "Air Defense",
+  "country": "Russia",
+  "image_queries": [
+   "S-400"
+  ],
+  "in_service": true,
+  "kind": "other"
+ },
+ {
+  "id": "patriot",
+  "title": "MIM-104 Patriot",
+  "name": "MIM-104 Patriot",
+  "category": "Air Defense",
+  "country": "USA",
+  "image_queries": [
+   "MIM-104 Patriot"
+  ],
+  "in_service": true,
+  "kind": "other"
+ },
+ {
+  "id": "iron-dome",
+  "title": "Iron Dome",
+  "name": "Iron Dome",
+  "category": "Air Defense",
+  "country": "Israel",
+  "image_queries": [
+   "Iron Dome"
+  ],
+  "in_service": true,
+  "kind": "other"
+ },
+ {
+  "id": "himars",
+  "title": "M142 HIMARS",
+  "name": "M142 HIMARS",
+  "category": "Rockets & Artillery",
+  "country": "USA",
+  "image_queries": [
+   "HIMARS"
+  ],
+  "in_service": true,
+  "kind": "other"
+ },
+ {
+  "id": "pinaka",
+  "title": "Pinaka multi-barrel rocket launcher",
+  "name": "Pinaka",
+  "category": "Rockets & Artillery",
+  "country": "India",
+  "image_queries": [
+   "Pinaka"
+  ],
+  "in_service": true,
+  "kind": "other"
+ },
+ {
+  "id": "m777",
+  "title": "M777 howitzer",
+  "name": "M777 howitzer",
+  "category": "Rockets & Artillery",
+  "country": "UK/USA",
+  "image_queries": [
+   "M777 howitzer"
+  ],
+  "in_service": true,
+  "kind": "other"
+ },
+ {
+  "id": "k9",
+  "title": "K9 Thunder",
+  "name": "K9 Thunder",
+  "category": "Rockets & Artillery",
+  "country": "South Korea",
+  "image_queries": [
+   "K9 Thunder"
+  ],
+  "in_service": true,
+  "kind": "other"
+ },
+ {
+  "id": "tejas",
+  "title": "HAL Tejas",
+  "name": "HAL Tejas",
+  "category": "Fighter & Combat Jets",
+  "country": "India",
+  "image_queries": [
+   "HAL Tejas"
+  ],
+  "in_service": true,
+  "kind": "other"
+ },
+ {
+  "id": "rafale",
+  "title": "Dassault Rafale",
+  "name": "Dassault Rafale",
+  "category": "Fighter & Combat Jets",
+  "country": "France",
+  "image_queries": [
+   "Dassault Rafale"
+  ],
+  "in_service": true,
+  "kind": "other"
+ },
+ {
+  "id": "f-35",
+  "title": "Lockheed Martin F-35 Lightning II",
+  "name": "F-35 Lightning II",
+  "category": "Fighter & Combat Jets",
+  "country": "USA",
+  "image_queries": [
+   "F-35 Lightning II"
+  ],
+  "in_service": true,
+  "kind": "other"
+ },
+ {
+  "id": "f-22",
+  "title": "Lockheed Martin F-22 Raptor",
+  "name": "F-22 Raptor",
+  "category": "Fighter & Combat Jets",
+  "country": "USA",
+  "image_queries": [
+   "F-22 Raptor"
+  ],
+  "in_service": true,
+  "kind": "other"
+ },
+ {
+  "id": "su-57",
+  "title": "Sukhoi Su-57",
+  "name": "Sukhoi Su-57",
+  "category": "Fighter & Combat Jets",
+  "country": "Russia",
+  "image_queries": [
+   "Sukhoi Su-57"
+  ],
+  "in_service": true,
+  "kind": "other"
+ },
+ {
+  "id": "j-20",
+  "title": "Chengdu J-20",
+  "name": "Chengdu J-20",
+  "category": "Fighter & Combat Jets",
+  "country": "China",
+  "image_queries": [
+   "Chengdu J-20"
+  ],
+  "in_service": true,
+  "kind": "other"
+ },
+ {
+  "id": "su-30mki",
+  "title": "Sukhoi Su-30MKI",
+  "name": "Sukhoi Su-30MKI",
+  "category": "Fighter & Combat Jets",
+  "country": "India/Russia",
+  "image_queries": [
+   "Su-30MKI"
+  ],
+  "in_service": true,
+  "kind": "other"
+ },
+ {
+  "id": "typhoon",
+  "title": "Eurofighter Typhoon",
+  "name": "Eurofighter Typhoon",
+  "category": "Fighter & Combat Jets",
+  "country": "Europe",
+  "image_queries": [
+   "Eurofighter Typhoon"
+  ],
+  "in_service": true,
+  "kind": "other"
+ },
+ {
+  "id": "f-16",
+  "title": "General Dynamics F-16 Fighting Falcon",
+  "name": "F-16 Fighting Falcon",
+  "category": "Fighter & Combat Jets",
+  "country": "USA",
+  "image_queries": [
+   "F-16 Fighting Falcon"
+  ],
+  "in_service": true,
+  "kind": "other"
+ },
+ {
+  "id": "b-2",
+  "title": "Northrop Grumman B-2 Spirit",
+  "name": "B-2 Spirit",
+  "category": "Fighter & Combat Jets",
+  "country": "USA",
+  "image_queries": [
+   "B-2 Spirit"
+  ],
+  "in_service": true,
+  "kind": "other"
+ },
+ {
+  "id": "bayraktar-tb2",
+  "title": "Bayraktar TB2",
+  "name": "Bayraktar TB2",
+  "category": "Drones & UAVs",
+  "country": "Turkey",
+  "image_queries": [
+   "Bayraktar TB2"
+  ],
+  "in_service": true,
+  "kind": "other"
+ },
+ {
+  "id": "mq-9",
+  "title": "General Atomics MQ-9 Reaper",
+  "name": "MQ-9 Reaper",
+  "category": "Drones & UAVs",
+  "country": "USA",
+  "image_queries": [
+   "MQ-9 Reaper"
+  ],
+  "in_service": true,
+  "kind": "other"
+ },
+ {
+  "id": "m1-abrams",
+  "title": "M1 Abrams",
+  "name": "M1 Abrams",
+  "category": "Armored Vehicles",
+  "country": "USA",
+  "image_queries": [
+   "M1 Abrams"
+  ],
+  "in_service": true,
+  "kind": "other"
+ },
+ {
+  "id": "leopard-2",
+  "title": "Leopard 2",
+  "name": "Leopard 2",
+  "category": "Armored Vehicles",
+  "country": "Germany",
+  "image_queries": [
+   "Leopard 2"
+  ],
+  "in_service": true,
+  "kind": "other"
+ },
+ {
+  "id": "arjun",
+  "title": "Arjun (tank)",
+  "name": "Arjun MBT",
+  "category": "Armored Vehicles",
+  "country": "India",
+  "image_queries": [
+   "Arjun tank"
+  ],
+  "in_service": true,
+  "kind": "other"
+ },
+ {
+  "id": "t-90",
+  "title": "T-90",
+  "name": "T-90",
+  "category": "Armored Vehicles",
+  "country": "Russia",
+  "image_queries": [
+   "T-90"
+  ],
+  "in_service": true,
+  "kind": "other"
+ },
+ {
+  "id": "arleigh-burke",
+  "title": "Arleigh Burke-class destroyer",
+  "name": "Arleigh Burke-class destroyer",
+  "category": "Naval Systems",
+  "country": "USA",
+  "image_queries": [
+   "Arleigh Burke-class destroyer"
+  ],
+  "in_service": true,
+  "kind": "other"
+ },
+ {
+  "id": "virginia-class",
+  "title": "Virginia-class submarine",
+  "name": "Virginia-class submarine",
+  "category": "Naval Systems",
+  "country": "USA",
+  "image_queries": [
+   "Virginia-class submarine"
+  ],
+  "in_service": true,
+  "kind": "other"
+ },
+ {
+  "id": "kolkata-class",
+  "title": "Kolkata-class destroyer",
+  "name": "Kolkata-class destroyer",
+  "category": "Naval Systems",
+  "country": "India",
+  "image_queries": [
+   "Kolkata-class destroyer"
+  ],
+  "in_service": true,
+  "kind": "other"
+ },
+ {
+  "id": "fn-scar",
+  "title": "FN SCAR",
+  "name": "FN SCAR",
+  "category": "Small Arms",
+  "country": "Belgium",
+  "image_queries": [
+   "FN SCAR"
+  ],
+  "in_service": true,
+  "kind": "gun"
+ },
+ {
+  "id": "hk416",
+  "title": "HK416",
+  "name": "HK416",
+  "category": "Small Arms",
+  "country": "Germany",
+  "image_queries": [
+   "HK416"
+  ],
+  "in_service": true,
+  "kind": "gun"
+ },
+ {
+  "id": "g36",
+  "title": "Heckler & Koch G36",
+  "name": "Heckler & Koch G36",
+  "category": "Small Arms",
+  "country": "Germany",
+  "image_queries": [
+   "Heckler Koch G36",
+   "G36"
+  ],
+  "in_service": true,
+  "kind": "gun"
+ },
+ {
+  "id": "sig-p320",
+  "title": "SIG Sauer P320",
+  "name": "SIG Sauer P320",
+  "category": "Small Arms",
+  "country": "United States",
+  "image_queries": [
+   "SIG Sauer P320",
+   "M17 pistol"
+  ],
+  "in_service": true,
+  "kind": "gun"
+ },
+ {
+  "id": "beretta-92",
+  "title": "Beretta 92",
+  "name": "Beretta 92",
+  "category": "Small Arms",
+  "country": "Italy",
+  "image_queries": [
+   "Beretta 92"
+  ],
+  "in_service": true,
+  "kind": "gun"
+ },
+ {
+  "id": "m1911",
+  "title": "M1911 pistol",
+  "name": "M1911 pistol",
+  "category": "Small Arms",
+  "country": "United States",
+  "image_queries": [
+   "M1911 pistol",
+   "Colt M1911"
+  ],
+  "in_service": true,
+  "kind": "gun"
+ },
+ {
+  "id": "makarov",
+  "title": "Makarov pistol",
+  "name": "Makarov pistol",
+  "category": "Small Arms",
+  "country": "Russia",
+  "image_queries": [
+   "Makarov pistol"
+  ],
+  "in_service": true,
+  "kind": "gun"
+ },
+ {
+  "id": "tavor",
+  "title": "IWI Tavor",
+  "name": "IWI Tavor",
+  "category": "Small Arms",
+  "country": "Israel",
+  "image_queries": [
+   "IWI Tavor",
+   "Tavor TAR-21"
+  ],
+  "in_service": true,
+  "kind": "gun"
+ },
+ {
+  "id": "steyr-aug",
+  "title": "Steyr AUG",
+  "name": "Steyr AUG",
+  "category": "Small Arms",
+  "country": "Austria",
+  "image_queries": [
+   "Steyr AUG"
+  ],
+  "in_service": true,
+  "kind": "gun"
+ },
+ {
+  "id": "famas",
+  "title": "FAMAS",
+  "name": "FAMAS",
+  "category": "Small Arms",
+  "country": "France",
+  "image_queries": [
+   "FAMAS"
+  ],
+  "in_service": true,
+  "kind": "gun"
+ },
+ {
+  "id": "galil",
+  "title": "IMI Galil",
+  "name": "IMI Galil",
+  "category": "Small Arms",
+  "country": "Israel",
+  "image_queries": [
+   "IMI Galil",
+   "Galil ARM"
+  ],
+  "in_service": true,
+  "kind": "gun"
+ },
+ {
+  "id": "ak-74",
+  "title": "AK-74",
+  "name": "AK-74",
+  "category": "Small Arms",
+  "country": "Russia",
+  "image_queries": [
+   "AK-74"
+  ],
+  "in_service": true,
+  "kind": "gun"
+ },
+ {
+  "id": "akm",
+  "title": "AKM",
+  "name": "AKM",
+  "category": "Small Arms",
+  "country": "Russia",
+  "image_queries": [
+   "AKM"
+  ],
+  "in_service": true,
+  "kind": "gun"
+ },
+ {
+  "id": "ak-12",
+  "title": "AK-12",
+  "name": "AK-12",
+  "category": "Small Arms",
+  "country": "Russia",
+  "image_queries": [
+   "AK-12"
+  ],
+  "in_service": true,
+  "kind": "gun"
+ },
+ {
+  "id": "pkm",
+  "title": "PK machine gun",
+  "name": "PK machine gun",
+  "category": "Small Arms",
+  "country": "Russia",
+  "image_queries": [
+   "PK machine gun",
+   "PKM"
+  ],
+  "in_service": true,
+  "kind": "gun"
+ },
+ {
+  "id": "m249",
+  "title": "M249 light machine gun",
+  "name": "M249 light machine gun",
+  "category": "Small Arms",
+  "country": "United States",
+  "image_queries": [
+   "M249 SAW",
+   "M249"
+  ],
+  "in_service": true,
+  "kind": "gun"
+ },
+ {
+  "id": "m240",
+  "title": "M240 machine gun",
+  "name": "M240 machine gun",
+  "category": "Small Arms",
+  "country": "United States",
+  "image_queries": [
+   "M240 machine gun",
+   "M240B"
+  ],
+  "in_service": true,
+  "kind": "gun"
+ },
+ {
+  "id": "m2-browning",
+  "title": "M2 Browning",
+  "name": "M2 Browning",
+  "category": "Small Arms",
+  "country": "United States",
+  "image_queries": [
+   "M2 Browning",
+   "Browning M2"
+  ],
+  "in_service": true,
+  "kind": "gun"
+ },
+ {
+  "id": "fn-mag",
+  "title": "FN MAG",
+  "name": "FN MAG",
+  "category": "Small Arms",
+  "country": "Belgium",
+  "image_queries": [
+   "FN MAG"
+  ],
+  "in_service": true,
+  "kind": "gun"
+ },
+ {
+  "id": "accuracy-awm",
+  "title": "Accuracy International Arctic Warfare",
+  "name": "Accuracy International Arctic Warfare",
+  "category": "Small Arms",
+  "country": "United Kingdom",
+  "image_queries": [
+   "Accuracy International Arctic Warfare",
+   "L115A3"
+  ],
+  "in_service": true,
+  "kind": "gun"
+ },
+ {
+  "id": "m24-sws",
+  "title": "M24 Sniper Weapon System",
+  "name": "M24 Sniper Weapon System",
+  "category": "Small Arms",
+  "country": "United States",
+  "image_queries": [
+   "M24 Sniper Weapon System",
+   "M24 SWS"
+  ],
+  "in_service": true,
+  "kind": "gun"
+ },
+ {
+  "id": "m110-sass",
+  "title": "M110 Semi-Automatic Sniper System",
+  "name": "M110 Semi-Automatic Sniper System",
+  "category": "Small Arms",
+  "country": "United States",
+  "image_queries": [
+   "M110 Semi-Automatic Sniper System",
+   "M110 SASS"
+  ],
+  "in_service": true,
+  "kind": "gun"
+ },
+ {
+  "id": "remington-870",
+  "title": "Remington Model 870",
+  "name": "Remington Model 870",
+  "category": "Small Arms",
+  "country": "United States",
+  "image_queries": [
+   "Remington 870"
+  ],
+  "in_service": true,
+  "kind": "gun"
+ },
+ {
+  "id": "benelli-m4",
+  "title": "Benelli M4 Super 90",
+  "name": "Benelli M4 Super 90",
+  "category": "Small Arms",
+  "country": "Italy",
+  "image_queries": [
+   "Benelli M4"
+  ],
+  "in_service": true,
+  "kind": "gun"
+ },
+ {
+  "id": "mossberg-500",
+  "title": "Mossberg 500",
+  "name": "Mossberg 500",
+  "category": "Small Arms",
+  "country": "United States",
+  "image_queries": [
+   "Mossberg 500"
+  ],
+  "in_service": true,
+  "kind": "gun"
+ },
+ {
+  "id": "uzi",
+  "title": "Uzi",
+  "name": "Uzi",
+  "category": "Small Arms",
+  "country": "Israel",
+  "image_queries": [
+   "Uzi submachine gun",
+   "Uzi"
+  ],
+  "in_service": true,
+  "kind": "gun"
+ },
+ {
+  "id": "fn-p90",
+  "title": "FN P90",
+  "name": "FN P90",
+  "category": "Small Arms",
+  "country": "Belgium",
+  "image_queries": [
+   "FN P90",
+   "P90"
+  ],
+  "in_service": true,
+  "kind": "gun"
+ },
+ {
+  "id": "mp7",
+  "title": "Heckler & Koch MP7",
+  "name": "Heckler & Koch MP7",
+  "category": "Small Arms",
+  "country": "Germany",
+  "image_queries": [
+   "Heckler Koch MP7",
+   "MP7"
+  ],
+  "in_service": true,
+  "kind": "gun"
+ },
+ {
+  "id": "mk19",
+  "title": "Mk 19 grenade launcher",
+  "name": "Mk 19 grenade launcher",
+  "category": "Small Arms",
+  "country": "United States",
+  "image_queries": [
+   "Mk 19 grenade launcher",
+   "Mk 19"
+  ],
+  "in_service": true,
+  "kind": "gun"
+ },
+ {
+  "id": "rpg-7",
+  "title": "RPG-7",
+  "name": "RPG-7",
+  "category": "Small Arms",
+  "country": "Russia",
+  "image_queries": [
+   "RPG-7"
+  ],
+  "in_service": true,
+  "kind": "gun"
+ },
+ {
+  "id": "at4",
+  "title": "AT4",
+  "name": "AT4",
+  "category": "Small Arms",
+  "country": "Sweden",
+  "image_queries": [
+   "AT4 anti-tank",
+   "AT4"
+  ],
+  "in_service": true,
+  "kind": "gun"
+ },
+ {
+  "id": "carl-gustaf",
+  "title": "Carl Gustaf 8.4 cm recoilless rifle",
+  "name": "Carl Gustaf 8.4 cm recoilless rifle",
+  "category": "Small Arms",
+  "country": "Sweden",
+  "image_queries": [
+   "Carl Gustaf recoilless rifle",
+   "Carl Gustaf M4"
+  ],
+  "in_service": true,
+  "kind": "gun"
+ },
+ {
+  "id": "qbz-95",
+  "title": "QBZ-95",
+  "name": "QBZ-95",
+  "category": "Small Arms",
+  "country": "China",
+  "image_queries": [
+   "QBZ-95"
+  ],
+  "in_service": true,
+  "kind": "gun"
+ },
+ {
+  "id": "type-56",
+  "title": "Type 56 assault rifle",
+  "name": "Type 56 assault rifle",
+  "category": "Small Arms",
+  "country": "China",
+  "image_queries": [
+   "Type 56 assault rifle",
+   "Type 56"
+  ],
+  "in_service": true,
+  "kind": "gun"
+ },
+ {
+  "id": "arx160",
+  "title": "Beretta ARX160",
+  "name": "Beretta ARX160",
+  "category": "Small Arms",
+  "country": "Italy",
+  "image_queries": [
+   "Beretta ARX160",
+   "ARX160"
+  ],
+  "in_service": true,
+  "kind": "gun"
+ },
+ {
+  "id": "cart-556",
+  "title": "5.56×45mm NATO",
+  "name": "5.56×45mm NATO",
+  "category": "Ammunition",
+  "country": "United States/Belgium",
+  "image_queries": [
+   "5.56×45mm NATO",
+   "5.56 NATO cartridge"
+  ],
+  "in_service": true,
+  "kind": "gun"
+ },
+ {
+  "id": "cart-762-51",
+  "title": "7.62×51mm NATO",
+  "name": "7.62×51mm NATO",
+  "category": "Ammunition",
+  "country": "United States/Belgium",
+  "image_queries": [
+   "7.62×51mm NATO",
+   "7.62 NATO cartridge"
+  ],
+  "in_service": true,
+  "kind": "gun"
+ },
+ {
+  "id": "cart-762-39",
+  "title": "7.62×39mm",
+  "name": "7.62×39mm",
+  "category": "Ammunition",
+  "country": "Soviet Union",
+  "image_queries": [
+   "7.62×39mm",
+   "7.62x39 cartridge"
+  ],
+  "in_service": true,
+  "kind": "gun"
+ },
+ {
+  "id": "cart-50bmg",
+  "title": ".50 BMG",
+  "name": ".50 BMG",
+  "category": "Ammunition",
+  "country": "United States",
+  "image_queries": [
+   ".50 BMG",
+   "12.7×99mm NATO"
+  ],
+  "in_service": true,
+  "kind": "gun"
+ },
+ {
+  "id": "cart-9mm",
+  "title": "9×19mm Parabellum",
+  "name": "9×19mm Parabellum",
+  "category": "Ammunition",
+  "country": "Germany",
+  "image_queries": [
+   "9×19mm Parabellum",
+   "9mm Luger"
+  ],
+  "in_service": true,
+  "kind": "gun"
+ },
+ {
+  "id": "cart-545",
+  "title": "5.45×39mm",
+  "name": "5.45×39mm",
+  "category": "Ammunition",
+  "country": "Soviet Union",
+  "image_queries": [
+   "5.45×39mm",
+   "5.45x39 cartridge"
+  ],
+  "in_service": true,
+  "kind": "gun"
+ },
+ {
+  "id": "cart-338",
+  "title": ".338 Lapua Magnum",
+  "name": ".338 Lapua Magnum",
+  "category": "Ammunition",
+  "country": "Finland/United Kingdom",
+  "image_queries": [
+   ".338 Lapua Magnum"
+  ],
+  "in_service": true,
+  "kind": "gun"
+ },
+ {
+  "id": "cart-45acp",
+  "title": ".45 ACP",
+  "name": ".45 ACP",
+  "category": "Ammunition",
+  "country": "United States",
+  "image_queries": [
+   ".45 ACP"
+  ],
+  "in_service": true,
+  "kind": "gun"
+ },
+ {
+  "id": "cart-127x108",
+  "title": "12.7×108mm",
+  "name": "12.7×108mm",
+  "category": "Ammunition",
+  "country": "Soviet Union",
+  "image_queries": [
+   "12.7×108mm",
+   "12.7x108 cartridge"
+  ],
+  "in_service": true,
+  "kind": "gun"
+ },
+ {
+  "id": "mk-82",
+  "title": "Mark 82 bomb",
+  "name": "Mark 82 bomb",
+  "category": "Bombs & Munitions",
+  "country": "United States",
+  "image_queries": [
+   "Mark 82 bomb",
+   "Mk 82 bomb"
+  ],
+  "in_service": true,
+  "kind": "bomb"
+ },
+ {
+  "id": "mk-83",
+  "title": "Mark 83 bomb",
+  "name": "Mark 83 bomb",
+  "category": "Bombs & Munitions",
+  "country": "United States",
+  "image_queries": [
+   "Mark 83 bomb",
+   "Mk 83 bomb"
+  ],
+  "in_service": true,
+  "kind": "bomb"
+ },
+ {
+  "id": "mk-84",
+  "title": "Mark 84 bomb",
+  "name": "Mark 84 bomb",
+  "category": "Bombs & Munitions",
+  "country": "United States",
+  "image_queries": [
+   "Mark 84 bomb",
+   "Mk 84 bomb"
+  ],
+  "in_service": true,
+  "kind": "bomb"
+ },
+ {
+  "id": "paveway",
+  "title": "Paveway",
+  "name": "Paveway",
+  "category": "Bombs & Munitions",
+  "country": "United States",
+  "image_queries": [
+   "Paveway",
+   "GBU-12 Paveway II"
+  ],
+  "in_service": true,
+  "kind": "bomb"
+ },
+ {
+  "id": "gbu-39",
+  "title": "GBU-39 Small Diameter Bomb",
+  "name": "GBU-39 Small Diameter Bomb",
+  "category": "Bombs & Munitions",
+  "country": "United States",
+  "image_queries": [
+   "GBU-39 Small Diameter Bomb",
+   "GBU-39"
+  ],
+  "in_service": true,
+  "kind": "bomb"
+ },
+ {
+  "id": "jdam",
+  "title": "Joint Direct Attack Munition",
+  "name": "Joint Direct Attack Munition",
+  "category": "Bombs & Munitions",
+  "country": "United States",
+  "image_queries": [
+   "Joint Direct Attack Munition",
+   "JDAM"
+  ],
+  "in_service": true,
+  "kind": "bomb"
+ },
+ {
+  "id": "gbu-57",
+  "title": "GBU-57A/B Massive Ordnance Penetrator",
+  "name": "GBU-57A/B Massive Ordnance Penetrator",
+  "category": "Bombs & Munitions",
+  "country": "United States",
+  "image_queries": [
+   "GBU-57 Massive Ordnance Penetrator",
+   "MOP bomb"
+  ],
+  "in_service": true,
+  "kind": "bomb"
+ },
+ {
+  "id": "gbu-43",
+  "title": "GBU-43/B Massive Ordnance Air Blast",
+  "name": "GBU-43/B Massive Ordnance Air Blast",
+  "category": "Bombs & Munitions",
+  "country": "United States",
+  "image_queries": [
+   "GBU-43 Massive Ordnance Air Blast",
+   "MOAB"
+  ],
+  "in_service": true,
+  "kind": "bomb"
+ },
+ {
+  "id": "gbu-28",
+  "title": "GBU-28",
+  "name": "GBU-28",
+  "category": "Bombs & Munitions",
+  "country": "United States",
+  "image_queries": [
+   "GBU-28 bunker buster",
+   "GBU-28"
+  ],
+  "in_service": true,
+  "kind": "bomb"
+ },
+ {
+  "id": "blu-109",
+  "title": "BLU-109 bomb",
+  "name": "BLU-109 bomb",
+  "category": "Bombs & Munitions",
+  "country": "United States",
+  "image_queries": [
+   "BLU-109 bomb",
+   "BLU-109"
+  ],
+  "in_service": true,
+  "kind": "bomb"
+ },
+ {
+  "id": "gbu-53",
+  "title": "GBU-53/B StormBreaker",
+  "name": "GBU-53/B StormBreaker",
+  "category": "Bombs & Munitions",
+  "country": "United States",
+  "image_queries": [
+   "GBU-53 StormBreaker",
+   "StormBreaker"
+  ],
+  "in_service": true,
+  "kind": "bomb"
+ },
+ {
+  "id": "agm-154",
+  "title": "AGM-154 Joint Standoff Weapon",
+  "name": "AGM-154 Joint Standoff Weapon",
+  "category": "Bombs & Munitions",
+  "country": "United States",
+  "image_queries": [
+   "AGM-154 Joint Standoff Weapon",
+   "JSOW"
+  ],
+  "in_service": true,
+  "kind": "bomb"
+ },
+ {
+  "id": "fab-500",
+  "title": "FAB-500",
+  "name": "FAB-500",
+  "category": "Bombs & Munitions",
+  "country": "Soviet Union",
+  "image_queries": [
+   "FAB-500",
+   "FAB-500 bomb"
+  ],
+  "in_service": true,
+  "kind": "bomb"
+ },
+ {
+  "id": "aasm",
+  "title": "AASM Hammer",
+  "name": "AASM Hammer",
+  "category": "Bombs & Munitions",
+  "country": "France",
+  "image_queries": [
+   "AASM Hammer",
+   "Hammer bomb Rafale"
+  ],
+  "in_service": true,
+  "kind": "bomb"
+ },
+ {
+  "id": "m67",
+  "title": "M67 grenade",
+  "name": "M67 grenade",
+  "category": "Bombs & Munitions",
+  "country": "United States",
+  "image_queries": [
+   "M67 grenade",
+   "M67 fragmentation grenade"
+  ],
+  "in_service": true,
+  "kind": "bomb"
+ },
+ {
+  "id": "excalibur",
+  "title": "M982 Excalibur",
+  "name": "M982 Excalibur",
+  "category": "Bombs & Munitions",
+  "country": "United States/Sweden",
+  "image_queries": [
+   "M982 Excalibur",
+   "Excalibur artillery projectile"
+  ],
+  "in_service": true,
+  "kind": "bomb"
+ },
+ {
+  "id": "hydra-70",
+  "title": "Hydra 70",
+  "name": "Hydra 70",
+  "category": "Bombs & Munitions",
+  "country": "United States",
+  "image_queries": [
+   "Hydra 70",
+   "Hydra 70 rocket"
+  ],
+  "in_service": true,
+  "kind": "bomb"
+ },
+ {
+  "id": "apkws",
+  "title": "Advanced Precision Kill Weapon System",
+  "name": "Advanced Precision Kill Weapon System",
+  "category": "Bombs & Munitions",
+  "country": "United States",
+  "image_queries": [
+   "APKWS",
+   "Advanced Precision Kill Weapon System"
+  ],
+  "in_service": true,
+  "kind": "bomb"
+ },
+ {
+  "id": "m72-law",
+  "title": "M72 LAW",
+  "name": "M72 LAW",
+  "category": "Bombs & Munitions",
+  "country": "United States",
+  "image_queries": [
+   "M72 LAW",
+   "M72 rocket launcher"
+  ],
+  "in_service": true,
+  "kind": "bomb"
+ },
+ {
+  "id": "mk-48",
+  "title": "Mark 48 torpedo",
+  "name": "Mark 48 torpedo",
+  "category": "Bombs & Munitions",
+  "country": "United States",
+  "image_queries": [
+   "Mark 48 torpedo",
+   "Mk 48 torpedo"
+  ],
+  "in_service": true,
+  "kind": "bomb"
+ },
+ {
+  "id": "mk-54",
+  "title": "Mark 54 lightweight torpedo",
+  "name": "Mark 54 lightweight torpedo",
+  "category": "Bombs & Munitions",
+  "country": "United States",
+  "image_queries": [
+   "Mark 54 torpedo",
+   "Mk 54 torpedo"
+  ],
+  "in_service": true,
+  "kind": "bomb"
+ },
+ {
+  "id": "spearfish",
+  "title": "Spearfish torpedo",
+  "name": "Spearfish torpedo",
+  "category": "Bombs & Munitions",
+  "country": "United Kingdom",
+  "image_queries": [
+   "Spearfish torpedo"
+  ],
+  "in_service": true,
+  "kind": "bomb"
+ },
+ {
+  "id": "hellfire",
+  "title": "AGM-114 Hellfire",
+  "name": "AGM-114 Hellfire",
+  "category": "Bombs & Munitions",
+  "country": "United States",
+  "image_queries": [
+   "AGM-114 Hellfire",
+   "Hellfire missile"
+  ],
+  "in_service": true,
+  "kind": "bomb"
+ },
+ {
+  "id": "brimstone",
+  "title": "Brimstone (missile)",
+  "name": "Brimstone",
+  "category": "Bombs & Munitions",
+  "country": "United Kingdom",
+  "image_queries": [
+   "Brimstone missile",
+   "Brimstone"
+  ],
+  "in_service": true,
+  "kind": "bomb"
+ }
 ]
