@@ -245,6 +245,18 @@
   "00bdf94283462de2": {
    "t": 1797955965.8220737,
    "status": "skipped-irrelevant"
+  },
+  "46e4f25714226f25": {
+   "t": 1797957236.3531601,
+   "status": "posted",
+   "kind": "news",
+   "source": "The Defense Post",
+   "title": "US Navy Readies Australian Workforce to Maintain Nuclear Submarines From 2027",
+   "link": "https://thedefensepost.com/2026/12/22/us-navy-australian-nuclear-submarines/",
+   "headline": "Australian Trainees Prepare to Maintain Virginia-Class Submarines",
+   "system": "virginia class",
+   "category": "Naval Systems",
+   "country": "United States"
   }
  },
  "recent": [
@@ -287,6 +299,10 @@
   {
    "s": "shiyan 33",
    "t": 1797948834.1354332
+  },
+  {
+   "s": "virginia class",
+   "t": 1797957236.3531601
   }
  ],
  "quizzes": [
