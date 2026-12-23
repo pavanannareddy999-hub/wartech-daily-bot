@@ -454,7 +454,7 @@ def selftest():
     items = {str(i): {"t": now - i * 3600, "status": "posted", "headline": f"H{i} & co", "link": f"https://x/{i}",
                       "category": "Missiles" if i < 3 else "Air Defense"} for i in range(6)}
     d = build_digest(items, now)
-    assert d and d.count("<a href") == 5 and "aidrop" in d and "&amp;" in d
+    assert d and d.count("<a href") == 5 + bool(bot.WHATSAPP_URL) and "aidrop" in d and "&amp;" in d
     assert build_digest({}, now) is None
     items["p"] = {"t": now, "status": "posted", "kind": "profile", "headline": "Profile item", "link": "https://x/p", "category": "Small Arms"}
     assert "Profile item" not in build_digest(items, now)  # digest lists news only

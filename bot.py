@@ -55,7 +55,9 @@ COMMONS_API = "https://commons.wikimedia.org/w/api.php"
 RECENT_SYSTEM_HOURS = 72  # do not post the same weapon system twice within 3 days
 FEED_FAILS = []
 ALERTED = set()
-DISCLAIMER = "ℹ️ <i>Educational purposes only</i>"  # last line of every post
+WHATSAPP_URL = "https://whatsapp.com/channel/0029VbEf7tEIt5roRlLm3Y2t"  # "" removes the link everywhere
+WHATSAPP_LINE = f'💬 <a href="{WHATSAPP_URL}">Follow on WhatsApp</a>\n' if WHATSAPP_URL else ""
+DISCLAIMER = WHATSAPP_LINE + "ℹ️ <i>Educational purposes only</i>"  # last lines of every post
 ALL_TITLES = []  # every recent headline seen in the feeds, used to find corroborating outlets
 STOP_WORDS = set("with from that this will have been over after into their about more than says said "
                  "were what when which would could also amid near while".split())
@@ -551,12 +553,17 @@ def make_card(headline, category, specs):
         return None
 
 
+def visible_len(text):
+    """Length as Telegram counts it: tags and link addresses are free, emoji count as two."""
+    return len(html.unescape(re.sub(r"<[^>]+>", "", text)).encode("utf-16-le")) // 2
+
+
 def publish(post, head, imgs, card=None):
     """Photos if we have free ones, else the generated spec card, else text only."""
     if imgs or not card:
         return publish_album(post, head, imgs)
     chat = target_chat()
-    single = len(post) <= 1024
+    single = visible_len(post) <= 1024
     try:
         tg_upload_photo(chat, card, post if single else head)
     except Exception as ex:
@@ -573,7 +580,7 @@ def publish_album(post, head, imgs):
     full = post
     if imgs:
         full = post + "\n\n" + credits_line(imgs)
-        single = len(full) <= 1024  # Telegram caption limit
+        single = visible_len(full) <= 1024  # Telegram caption limit
         caption = full if single else head
         try:
             if len(imgs) == 1:
@@ -1038,6 +1045,8 @@ def run(force, dry):
 def selftest():
     import more
     more.selftest()
+    assert visible_len('<a href="https://x.test/long">ab</a> &amp; 🔫') == 7
+    assert WHATSAPP_URL in format_post({"headline": "H", "summary": "S"}, {"link": "https://x.test/a", "source": "A"})
     assert still_in_service("The rifle entered service in 1974 and remains in service with several armies.")
     assert not still_in_service("The rifle was retired in 1990. It remains in service with a few units.")
     assert not still_in_service("A nuclear bomb. It remains in service.")

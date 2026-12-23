@@ -19,6 +19,7 @@ STATE_FILE = os.path.join(ROOT, "posted.json")
 OUT_DIR = os.path.join(ROOT, "docs")
 NAME = os.getenv("CHANNEL_NAME") or "War Tech Archive"
 TG_URL = os.getenv("CHANNEL_URL", "")
+WA_URL = "https://whatsapp.com/channel/0029VbEf7tEIt5roRlLm3Y2t"
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 # links to our other archive sites, shown at the bottom of every page
 MORE_FROM_US = ('More from us: '
@@ -73,6 +74,7 @@ def entry(v, base):
 def page(title, heading, sub, items, base, nav_html, search):
     esc = html.escape
     tg = f' · <a href="{esc(TG_URL, quote=True)}">Join on Telegram</a>' if TG_URL else ""
+    tg += f' · <a href="{esc(WA_URL, quote=True)}">Follow on WhatsApp</a>' if WA_URL else ""
     box = '<input id="q" placeholder="Search headlines, systems, countries" autocomplete="off">' if search else ""
     js = ("<script>const q=document.getElementById('q');if(q){q.addEventListener('input',()=>{const t=q.value.toLowerCase();"
           "document.querySelectorAll('li[data-q]').forEach(li=>{li.style.display=li.dataset.q.includes(t)?'':'none'})})}</script>")
