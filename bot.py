@@ -1197,6 +1197,7 @@ if __name__ == "__main__":
     ap.add_argument("--glossary", action="store_true", help="post a tech term explainer")
     ap.add_argument("--stats", action="store_true", help="send the weekly stats report to your private alert chat")
     ap.add_argument("--whatsapp-test", action="store_true", help="send yourself the latest WhatsApp-ready copy")
+    ap.add_argument("--whatsapp-announce", action="store_true", help="post and pin the WhatsApp channel link once")
     ap.add_argument("--audit", type=int, metavar="N", help="print N random recent posts to check against sources")
     a = ap.parse_args()
     try:
@@ -1205,6 +1206,9 @@ if __name__ == "__main__":
         elif a.audit:
             import extras
             extras.run_audit(a.audit)
+        elif a.whatsapp_announce:
+            import whatsapp
+            whatsapp.announce(sys.modules[__name__], a.dry_run)
         elif a.whatsapp_test:
             import whatsapp
             whatsapp.resend_latest(sys.modules[__name__], a.dry_run)

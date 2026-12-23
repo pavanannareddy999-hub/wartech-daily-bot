@@ -13,6 +13,10 @@ on:
         description: "Only send me the latest WhatsApp-ready copy (posts nothing to the channel)"
         type: boolean
         default: false
+      whatsapp_announce:
+        description: "Post the WhatsApp channel link in the PUBLIC channel and pin it (use once)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -48,6 +52,8 @@ jobs:
         run: |
           if [ "${{ github.event.inputs.whatsapp_test }}" = "true" ]; then
             python bot.py --whatsapp-test
+          elif [ "${{ github.event.inputs.whatsapp_announce }}" = "true" ]; then
+            python bot.py --whatsapp-announce
           elif [ "${{ github.event.inputs.force }}" = "true" ]; then
             python bot.py --force
           else

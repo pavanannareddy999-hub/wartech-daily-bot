@@ -116,6 +116,22 @@ def resend_latest(bot, dry):
         raise RuntimeError("WhatsApp test copy was not delivered. Check TELEGRAM_ALERT_CHAT_ID and that you pressed Start.")
 
 
+def announce(bot, dry):
+    """--whatsapp-announce: post the WhatsApp channel link once in the Telegram channel and pin it."""
+    text = ("💬 <b>WarTech Daily is now on WhatsApp!</b>\nGet the day's top weapons technology stories there, up to 3 a "
+            f"day. Educational purposes only.\n👉 {bot.WHATSAPP_URL}")
+    if dry:
+        print("----- DRY RUN (announcement) -----\n" + text)
+        return
+    chat = bot.target_chat()
+    mid = bot.tg("sendMessage", {"chat_id": chat, "text": text, "parse_mode": "HTML"})["result"]["message_id"]
+    try:
+        bot.tg("pinChatMessage", {"chat_id": chat, "message_id": mid, "disable_notification": True})
+        print(f"Announcement posted and pinned: message {mid}")
+    except Exception as ex:
+        print(f"Announcement posted (message {mid}) but NOT pinned (give the bot 'Pin messages'): {ex}")
+
+
 def selftest():
     global send
     import bot
