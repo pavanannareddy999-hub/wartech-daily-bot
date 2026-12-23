@@ -325,6 +325,16 @@
    "system": "mq 25a stingray",
    "category": "Drones & UAVs",
    "country": "United States"
+  },
+  "compare-ak-47-steyr-aug-1798053353": {
+   "t": 1798053353.9766388,
+   "status": "posted",
+   "kind": "compare",
+   "title": "AK-47 vs Steyr AUG",
+   "headline": "AK-47 vs Steyr AUG",
+   "link": "https://en.wikipedia.org/wiki/AK-47",
+   "category": "Small Arms",
+   "country": ""
   }
  },
  "recent": [
@@ -389,7 +399,8 @@
  "compares": [
   "f-16|j-20",
   "ak-47|mp5",
-  "barrett-m82|insas"
+  "barrett-m82|insas",
+  "ak-47|steyr-aug"
  ],
  "terms": [
   "afterburner"
@@ -397,7 +408,8 @@
  "last_weekly": {
   "stats": 1797960259.1615815,
   "bomb": 1797967959.914191,
-  "gun": 1798025712.194426
+  "gun": 1798025712.194426,
+  "compare": 1798053353.9774935
  },
  "daily_bomb": [
   "blu-109"
