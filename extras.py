@@ -289,11 +289,8 @@ def run_digest(dry):
         print("----- DRY RUN (digest) -----\n" + text)
         return
     chat = bot.target_chat()
-    res = bot.tg("sendMessage", {"chat_id": chat, "text": text, "parse_mode": "HTML", "disable_web_page_preview": True})
-    try:
-        bot.tg("pinChatMessage", {"chat_id": chat, "message_id": res["result"]["message_id"], "disable_notification": True})
-    except Exception as ex:
-        print(f"[pin failed, give the bot 'pin messages' admin right] {ex}")
+    # Not pinned: the channel keeps a single pinned post, the archive/cross-promotion message.
+    bot.tg("sendMessage", {"chat_id": chat, "text": text, "parse_mode": "HTML", "disable_web_page_preview": True})
     print("Posted weekly digest")
 
 

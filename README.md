@@ -33,10 +33,10 @@ For each news item, Gemini names the weapon and components the article mentions 
 | Daily, about 5 | News with photos | `python bot.py` |
 | Wed 18:00 | Comparison, e.g. Rafale vs F-35 | `python bot.py --compare` |
 | Fri 18:00 | Quiz poll | `python bot.py --quiz` |
-| Sat 10:00 | Weekly digest (pinned) | `python bot.py --digest` |
+| Sat 10:00 | Weekly digest | `python bot.py --digest` |
 | Sun 10:30 | Weapon profile | `python bot.py --profile` |
 
-The `war-tech-weekly` workflow runs these; use "Run workflow" to post any of them on demand. Comparisons and quizzes use only Wikipedia text, with the same number check as news posts. The digest pins itself (give the bot the "Pin messages" admin right).
+The `war-tech-weekly` workflow runs these; use "Run workflow" to post any of them on demand. Comparisons and quizzes use only Wikipedia text, with the same number check as news posts. The digest is not pinned; the channel keeps one pinned post, the archive link.
 
 ## More posts and tools
 | What | When | Command |
