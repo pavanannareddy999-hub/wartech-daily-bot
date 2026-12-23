@@ -291,13 +291,21 @@
    "system": "jalasimha",
    "category": "Naval Systems",
    "country": "India"
+  },
+  "6555023012088e0f": {
+   "t": 1798009549.3149428,
+   "status": "posted",
+   "kind": "news",
+   "source": "idrw (India)",
+   "title": "Lockheed Martin Offers to Turn IAF\u2019s C-130J fleet into standoff bombers",
+   "link": "https://idrw.org/lockheed-martin-dragon-cart-offer-iaf-c130j/",
+   "headline": "Lockheed Martin Offers Dragon Cart Weapon System for IAF C-130J Fleet",
+   "system": "dragon cart",
+   "category": "Bombs & Munitions",
+   "country": "United States"
   }
  },
  "recent": [
-  {
-   "s": "uh 60l black hawk",
-   "t": 1797749826.0911117
-  },
   {
    "s": "motivexq black bat lightweight cuas 2 75in rocket launcher ugv mgv",
    "t": 1797750468.7858205
@@ -345,6 +353,10 @@
   {
    "s": "jalasimha",
    "t": 1798005953.9448874
+  },
+  {
+   "s": "dragon cart",
+   "t": 1798009549.3149428
   }
  ],
  "quizzes": [
