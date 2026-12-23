@@ -267,6 +267,18 @@
    "link": "https://en.wikipedia.org/wiki/BLU-109_bomb",
    "category": "Bombs & Munitions",
    "country": "United States"
+  },
+  "7e5f0ef31dcc586f": {
+   "t": 1797991550.5328028,
+   "status": "posted",
+   "kind": "news",
+   "source": "The War Zone",
+   "title": "X-BAT VTOL Stealth Drone\u2019s Engine Test Shows Crucial Design Feature",
+   "link": "https://www.twz.com/news-features/x-bat-vtol-fighter-drone-engine-test-shows-crucial-design-feature",
+   "headline": "Shield AI's X-BAT VTOL Stealth Drone Completes Vertical Engine Tests",
+   "system": "x bat",
+   "category": "Drones & UAVs",
+   "country": "United States"
   }
  },
  "recent": [
@@ -313,6 +325,10 @@
   {
    "s": "virginia class",
    "t": 1797957236.3531601
+  },
+  {
+   "s": "x bat",
+   "t": 1797991550.5328028
   }
  ],
  "quizzes": [
