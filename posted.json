@@ -335,6 +335,16 @@
    "link": "https://en.wikipedia.org/wiki/AK-47",
    "category": "Small Arms",
    "country": ""
+  },
+  "bomb-apkws-1798054458": {
+   "t": 1798054458.115764,
+   "status": "posted",
+   "kind": "bomb",
+   "title": "Advanced Precision Kill Weapon System: Laser-guided rocket kit",
+   "headline": "Advanced Precision Kill Weapon System: Laser-guided rocket kit",
+   "link": "https://en.wikipedia.org/wiki/Advanced_Precision_Kill_Weapon_System",
+   "category": "Bombs & Munitions",
+   "country": "United States"
   }
  },
  "recent": [
@@ -407,12 +417,13 @@
  ],
  "last_weekly": {
   "stats": 1797960259.1615815,
-  "bomb": 1797967959.914191,
+  "bomb": 1798054458.1171312,
   "gun": 1798025712.194426,
   "compare": 1798053353.9774935
  },
  "daily_bomb": [
-  "blu-109"
+  "blu-109",
+  "apkws"
  ],
  "daily_gun": [
   "cart-556"
