@@ -1017,6 +1017,11 @@ def run(force, dry):
             card = None if imgs else make_card(review["headline"], review.get("category", "Other"), review.get("specs", []))
             publish(post, head_html(review), imgs, card)
             print(f"Posted: {c['title']} ({len(imgs)} images)")
+            try:
+                import whatsapp
+                whatsapp.offer(sys.modules[__name__], state, review, c, also)
+            except Exception as ex:  # a bonus; the post is already out
+                print(f"[whatsapp] skipped: {type(ex).__name__}")
         if sysname:
             recent.append({"s": sysname, "t": now})
         state["items"][iid] = {"t": now, "status": "dry" if dry else "posted", "kind": "news", "source": c["source"],
@@ -1138,6 +1143,8 @@ def selftest():
     extras.selftest()
     import site_build
     site_build.selftest()
+    import whatsapp
+    whatsapp.selftest()
     print("selftest OK")
 
 
@@ -1180,6 +1187,7 @@ if __name__ == "__main__":
     ap.add_argument("--check-systems", action="store_true", help="verify every systems.json entry has a Wikipedia page and photos")
     ap.add_argument("--glossary", action="store_true", help="post a tech term explainer")
     ap.add_argument("--stats", action="store_true", help="send the weekly stats report to your private alert chat")
+    ap.add_argument("--whatsapp-test", action="store_true", help="send yourself the latest WhatsApp-ready copy")
     ap.add_argument("--audit", type=int, metavar="N", help="print N random recent posts to check against sources")
     a = ap.parse_args()
     try:
@@ -1188,6 +1196,9 @@ if __name__ == "__main__":
         elif a.audit:
             import extras
             extras.run_audit(a.audit)
+        elif a.whatsapp_test:
+            import whatsapp
+            whatsapp.resend_latest(sys.modules[__name__], a.dry_run)
         elif a.chart:
             import more
             weekly("chart", lambda: more.run_chart(a.dry_run), a.force, a.dry_run)

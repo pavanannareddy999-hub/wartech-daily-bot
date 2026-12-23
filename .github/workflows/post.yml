@@ -9,6 +9,10 @@ on:
         description: "Post now, ignoring the random gate and active hours"
         type: boolean
         default: false
+      whatsapp_test:
+        description: "Only send me the latest WhatsApp-ready copy (posts nothing to the channel)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -38,9 +42,13 @@ jobs:
           CHANNEL_NAME: ${{ vars.CHANNEL_NAME }}
           TWO_SOURCE_RULE: ${{ vars.TWO_SOURCE_RULE }}   # claims (default) | all | off
           CHANNEL_MODE: ${{ vars.CHANNEL_MODE }}   # unset = staging; set to "live" to post publicly
+          CHANNEL_URL: ${{ vars.CHANNEL_URL }}
+          WHATSAPP_PER_DAY: ${{ vars.WHATSAPP_PER_DAY }}   # default 3, 0 = off
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          if [ "${{ github.event.inputs.force }}" = "true" ]; then
+          if [ "${{ github.event.inputs.whatsapp_test }}" = "true" ]; then
+            python bot.py --whatsapp-test
+          elif [ "${{ github.event.inputs.force }}" = "true" ]; then
             python bot.py --force
           else
             python bot.py
