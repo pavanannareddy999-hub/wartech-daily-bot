@@ -313,21 +313,21 @@
    "link": "https://en.wikipedia.org/wiki/5.56%C3%9745mm_NATO",
    "category": "Ammunition",
    "country": "United States/Belgium"
+  },
+  "f84ce5b94ce7451a": {
+   "t": 1798031151.7711813,
+   "status": "posted",
+   "kind": "news",
+   "source": "Naval News",
+   "title": "First U.S. Navy MQ-25A Stingray Arrives at NAS Patuxent River",
+   "link": "https://www.navalnews.com/naval-news/2026/12/first-mq-25a-stingray-arrives-nas-patuxent-river/",
+   "headline": "First MQ-25A Stingray Arrives at NAS Patuxent River",
+   "system": "mq 25a stingray",
+   "category": "Drones & UAVs",
+   "country": "United States"
   }
  },
  "recent": [
-  {
-   "s": "motivexq black bat lightweight cuas 2 75in rocket launcher ugv mgv",
-   "t": 1797750468.7858205
-  },
-  {
-   "s": "lch prachand",
-   "t": 1797750727.7577658
-  },
-  {
-   "s": "lrsam",
-   "t": 1797764893.0595713
-  },
   {
    "s": "ins amini",
    "t": 1797772190.3920736
@@ -367,6 +367,10 @@
   {
    "s": "dragon cart",
    "t": 1798009549.3149428
+  },
+  {
+   "s": "mq 25a stingray",
+   "t": 1798031151.7711813
   }
  ],
  "quizzes": [
