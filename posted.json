@@ -279,6 +279,18 @@
    "system": "x bat",
    "category": "Drones & UAVs",
    "country": "United States"
+  },
+  "5aea95c11a6f38b4": {
+   "t": 1798005953.9448874,
+   "status": "posted",
+   "kind": "news",
+   "source": "idrw (India)",
+   "title": "Coratia Technologies Begins Delivery of Military-Grade ROVs to Indian Navy",
+   "link": "https://idrw.org/coratia-technologies-delivery-military-grade-rovs-indian-navy/",
+   "headline": "Coratia Technologies Begins Delivery of JalaSimha ROVs to Indian Navy",
+   "system": "jalasimha",
+   "category": "Naval Systems",
+   "country": "India"
   }
  },
  "recent": [
@@ -329,6 +341,10 @@
   {
    "s": "x bat",
    "t": 1797991550.5328028
+  },
+  {
+   "s": "jalasimha",
+   "t": 1798005953.9448874
   }
  ],
  "quizzes": [
