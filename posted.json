@@ -303,6 +303,16 @@
    "system": "dragon cart",
    "category": "Bombs & Munitions",
    "country": "United States"
+  },
+  "gun-cart-556-1798025712": {
+   "t": 1798025712.1937497,
+   "status": "posted",
+   "kind": "gun",
+   "title": "5.56\u00d745mm NATO: Standard intermediate rifle cartridge",
+   "headline": "5.56\u00d745mm NATO: Standard intermediate rifle cartridge",
+   "link": "https://en.wikipedia.org/wiki/5.56%C3%9745mm_NATO",
+   "category": "Ammunition",
+   "country": "United States/Belgium"
   }
  },
  "recent": [
@@ -382,9 +392,13 @@
  ],
  "last_weekly": {
   "stats": 1797960259.1615815,
-  "bomb": 1797967959.914191
+  "bomb": 1797967959.914191,
+  "gun": 1798025712.194426
  },
  "daily_bomb": [
   "blu-109"
+ ],
+ "daily_gun": [
+  "cart-556"
  ]
 }
