@@ -347,11 +347,69 @@ def query_in_text(q, text):
     return all(t in words for t in qt)
 
 
+# The photo's own title, description or categories must show that it is about military or space hardware.
+# This is what separates the CAESAR howitzer from paintings of Caesar.
+MILITARY = re.compile(
+    r"militar\w*|weapon\w*|missile\w*|rocket\w*|artillery|howitzer\w*|\bguns?\b|gunship|rifles?\b|pistols?\b|"
+    r"handguns?\b|carbines?\b|firearms?\b|cartridges?\b|ammunition|munitions?\b|bombs?\b|bombers?\b|warhead\w*|torpedo\w*|"
+    r"grenade\w*|launchers?\b|\btanks?\b|armou?red|combat|fighter|warplane|aircraft|airplanes?\b|helicopters?\b|jet engine\w*|"
+    r"unmanned|\buavs?\b|\bdrones?\b|warships?\b|frigates?\b|destroyers?\b|corvettes?\b|submarines?\b|naval|\bnavy\b|"
+    r"\barmy\b|air force|marine corps|defen[cs]e|radars?\b|sonar|satellites?\b|spacecraft|ordnance", re.I)
+UNRELATED = re.compile(
+    r"paintings?\b|engravings?\b|etchings?\b|woodcut|lithograph\w*|fresco\w*|mosaics?\b|sculptures?\b|statues?\b|"
+    r"\bbusts?\b|drawings? by|\bcoins?\b|manuscript|tapestr\w*|ancient rom\w*|roman emp\w*|\bdogs?\b|canine|"
+    r"television\w*|\btv sets?\b|video games?\b|cosplay|\btoys?\b|\blego\b", re.I)
+TYPE_WORDS = {
+    "missile", "rocket", "tank", "submarine", "destroyer", "frigate", "corvette", "carrier", "ship", "rifle", "pistol",
+    "carbine", "gun", "howitzer", "torpedo", "bomb", "grenade", "helicopter", "fighter", "bomber", "aircraft", "jet",
+    "drone", "uav", "ammunition", "cartridge", "munition", "launcher", "radar", "satellite", "projectile"}
+# Too general to identify a photo: any warship matches "Indian Navy ...".
+GENERIC_WORDS = TYPE_WORDS | {
+    "weapon", "system", "vehicle", "armoured", "armored", "recovery", "machine", "assault", "sniper", "attack", "combat",
+    "underwater", "self", "propelled", "anti", "light", "heavy", "the", "of", "and", "for", "firearm", "weaponry",
+    "indian", "india", "american", "us", "russian", "chinese", "british", "french", "german", "israeli", "ukrainian",
+    "army", "navy", "air", "force", "marine", "hal", "drdo", "iwi", "imi", "lockheed", "martin", "boeing", "dassault",
+    "sukhoi", "raytheon", "general", "dynamic", "electric", "atomic", "shield", "ai", "heckler", "koch", "accuracy",
+    "international", "technologie", "technology"}
+
+
+def singular(w):
+    return w[:-1] if len(w) > 3 and w.endswith("s") and not w.endswith("ss") else w
+
+
+def model_codes(query):
+    """Model names with a number, as word sequences: 'WZT-3 recovery vehicle' -> [['wzt', '3']], 'Glock 17' -> [['glock', '17']]."""
+    out, prev = [], []
+    for raw in query.replace("×", "x").split():
+        parts = norm(raw).split()
+        if parts and any(ch.isdigit() for ch in raw):
+            alone = all(p.isdigit() for p in parts) and len(parts) == 1
+            out.append(prev + parts if alone and prev else parts)
+        prev = parts
+    return out
+
+
+def title_matches(query, title, blob):
+    """The photo must show the thing that was searched for, not something that shares half of its name."""
+    t = norm(title.replace("×", "x"))
+    if "nato" in norm(query).split() and "nato" not in norm(blob).split():
+        return False  # 7.62 NATO is not 7.62x39
+    codes = model_codes(query)
+    if codes:  # the whole model name must be there; variants such as T-72M1 or MQ-9A are fine
+        return any(re.search(r"\b" + r" ?".join(map(re.escape, c)) + r"(?:[a-z]{1,3}\d?|x\d+[a-z]*)?\b", t) for c in codes)
+    words = [singular(w) for w in norm(query).split()]
+    have = {singular(w) for w in t.split()}
+    names = [w for w in words if w not in GENERIC_WORDS]
+    if not all(w in have for w in (names or words)):
+        return False
+    kinds = [w for w in words if w in TYPE_WORDS]  # "Meteor missile" must not find the Meteor jet
+    about = {singular(w) for w in norm(blob).split()}
+    return not kinds or any(k in about for k in kinds)
+
+
 def parse_commons(data, query, limit):
-    """Keep only free-licensed photos whose file title matches the query."""
+    """Keep only free-licensed photos of the searched weapon or system."""
     pages = (data.get("query") or {}).get("pages") or {}
-    qt = norm(query).split()
-    need = max(1, -(-len(qt) * 5 // 10))  # at least 50% of query words must be in the title
     out = []
     for p in sorted(pages.values(), key=lambda p: p.get("index", 999)):
         info = (p.get("imageinfo") or [{}])[0]
@@ -370,8 +428,8 @@ def parse_commons(data, query, limit):
         blob = f"{title} {desc} {(meta.get('Categories') or {}).get('value', '')}"
         if SENSITIVE.search(blob):
             continue
-        tt = set(norm(title).split())
-        if sum(1 for t in qt if t in tt) < need:
+        if UNRELATED.search(blob) or not MILITARY.search(blob) or not title_matches(query, title, blob):
+            print(f"[images] not a match for '{query}', skipped: {title}")
             continue
         artist = BeautifulSoup((meta.get("Artist") or {}).get("value", ""), "html.parser").get_text(" ", strip=True)[:40] or "Unknown"
         out.append({"url": info["thumburl"], "page": info.get("descriptionurl", ""), "artist": artist,
@@ -393,15 +451,21 @@ def gather_images(review, text):
             qs.append(fam)
     if not qs:
         print(f"[images] no usable queries from {raw}")
-    return commons_search(qs)
+    return commons_search(qs, SEARCH_HINT.get(review.get("category"), ""))
 
 
-def commons_search(queries):
+SEARCH_HINT = {"Missiles": "missile", "Rockets & Artillery": "artillery", "Fighter & Combat Jets": "aircraft",
+               "Naval Systems": "ship", "Helicopters": "helicopter"}
+
+
+def commons_search(queries, hint=""):
+    """hint: added to one-word names without a number ('CAESAR artillery'), which often mean something else too."""
     imgs, seen = [], set()
     for q in queries:
+        term = f"{q} {hint}" if hint and len(q.split()) == 1 and not model_codes(q) else q
         try:
             r = wiki_get(COMMONS_API, timeout=20, params={
-                "action": "query", "generator": "search", "gsrsearch": q + " filetype:bitmap",
+                "action": "query", "generator": "search", "gsrsearch": term + " filetype:bitmap",
                 "gsrnamespace": 6, "gsrlimit": 12, "prop": "imageinfo",
                 "iiprop": "url|mime|size|extmetadata", "iiurlwidth": 1280, "format": "json"})
             r.raise_for_status()
@@ -1116,17 +1180,37 @@ def selftest():
     assert KEYWORDS.search("India tests BrahMos missile") and not KEYWORDS.search("Senate passes budget bill")
     assert query_in_text("AK-47", "The AK 47 rifle fires 7.62 rounds") and not query_in_text("M16", "The AK 47 rifle")
 
-    def mk(i, title, lic, w=2000):
+    def mk(i, title, lic, w=2000, cats="Assault rifles"):
         return str(i), {"index": i, "title": title, "imageinfo": [{
             "thumburl": f"https://upload.wikimedia.org/{i}.jpg", "descriptionurl": f"https://commons.wikimedia.org/wiki/{i}",
             "mime": "image/jpeg", "width": w,
-            "extmetadata": {"LicenseShortName": {"value": lic}, "Artist": {"value": "<a href='#'>Jane Doe</a>"}}}]}
+            "extmetadata": {"LicenseShortName": {"value": lic}, "Categories": {"value": cats}, "Artist": {"value": "<a href='#'>Jane Doe</a>"}}}]}
     fake = {"query": {"pages": dict([mk(1, "File:AK-47 rifle.jpg", "CC BY-SA 4.0"), mk(2, "File:AK-47 NC.jpg", "CC BY-NC 2.0"),
                                       mk(3, "File:Random tank.jpg", "CC0"), mk(4, "File:AK-47 small.jpg", "Public domain", 300),
                                       mk(5, "File:AK-47 flag.jpg", "CC BY 2.0"), mk(6, "File:AK-47 left.jpg", "Public domain")])}}
     got = parse_commons(fake, "AK-47", 5)
     assert [g["url"][-5:] for g in got] == ["1.jpg", "6.jpg"], got
     assert got[0]["artist"] == "Jane Doe"
+
+    # photos must show the weapon itself, not something that shares its name
+    def picks(query, *photos):
+        d = {"query": {"pages": dict(mk(i, "File:" + t + ".jpg", "CC0", cats=c) for i, (t, c) in enumerate(photos, 1))}}
+        return [int(g["url"][:-4].rsplit("/", 1)[1]) for g in parse_commons(d, query, 9)]
+    assert picks("CAESAR", ("Octavius Caesar Augustus from Twelve Caesars on Horseback MET DP-1341-001", "Engravings in the Metropolitan Museum"),
+                 ("Ceiling of Caesar Augustus speaks with essays", "Vatican Museums"),
+                 ("CAESAR self-propelled howitzer", "CAESAR howitzer|Self-propelled artillery of France")) == [3]
+    assert picks("WZT-3", ("WZT Wis\u0142a", "Television sets of Poland"), ("WZT Lazuryt", "WZT"),
+                 ("WZT-3 at Kielce", "Armoured recovery vehicles of Poland")) == [3]
+    assert picks("T-72", ("T-72M1 parade", "Tanks"), ("T72 tank", "Tanks"), ("T-720 tractor", "Army")) == [1, 2]
+    assert picks("M1 Abrams", ("M16 rifle", "Rifles"), ("M1A2 on range", "Tanks")) == [2]
+    assert picks("Glock 17", ("Glock 19", "Pistols"), ("Glock 17 Gen4", "Pistols")) == [2]
+    assert picks("Meteor missile", ("Gloster Meteor", "Jet fighter aircraft"), ("Meteor on Gripen", "Air-to-air missiles")) == [2]
+    assert picks("K9", ("K9 unit", "Military dogs"), ("K9 Thunder in Poland", "Self-propelled howitzers")) == [2]
+    assert picks("Indian Navy underwater ROV", ("INS Vikrant Indian Navy", "Ships"), ("ROV on deck", "Naval equipment")) == [2]
+    assert picks("Small Diameter Bombs", ("Small diameter bomb test", "Bombs")) == [1]
+    assert picks("7.62×39mm", ("7.62x39mm FMJ", "Rifle cartridges"), ("7.62×39mm", "Cartridges"), ("7.62x51mm", "Cartridges")) == [1, 2]
+    assert picks("7.62 NATO cartridge", ("7.62x39mm", "Cartridges"), ("7.62x51mm NATO", "Cartridges")) == [2]
+    assert picks("Loitering munition", ("BXL-01 loitering munition of Z131 Factory", "Munitions")) == [1]
 
     # staging is the default target
     for k in ("CHANNEL_MODE", "TELEGRAM_STAGING_CHAT_ID", "TELEGRAM_CHAT_ID"):
