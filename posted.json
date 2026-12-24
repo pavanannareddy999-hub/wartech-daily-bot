@@ -510,5 +510,8 @@
     "Vehicle type: Armoured recovery vehicle"
    ]
   }
+ },
+ "alerts": {
+  "crash": 1798111955.4109516
  }
 }
