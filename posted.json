@@ -395,6 +395,16 @@
    "system": "wzt 3",
    "category": "Armored Vehicles",
    "country": "Poland, India"
+  },
+  "thisday-2026-12-24-1798102891": {
+   "t": 1798102891.5651512,
+   "status": "posted",
+   "kind": "thisday",
+   "title": "On this day: December 24",
+   "headline": "On this day: December 24",
+   "link": "https://en.wikipedia.org/wiki/December_24",
+   "category": "History",
+   "country": ""
   }
  },
  "recent": [
@@ -475,7 +485,8 @@
   "bomb": 1798054458.1171312,
   "gun": 1798025712.194426,
   "compare": 1798053353.9774935,
-  "glossary": 1798093936.4868042
+  "glossary": 1798093936.4868042,
+  "thisday": 1798102891.5665438
  },
  "daily_bomb": [
   "blu-109",
