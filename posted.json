@@ -533,5 +533,8 @@
  },
  "alerts": {
   "crash": 1798111955.4109516
+ },
+ "priority": {
+  "gun": "tavor"
  }
 }
