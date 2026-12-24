@@ -463,6 +463,16 @@
    "system": "ghatak ucav",
    "category": "Drones & UAVs",
    "country": "India"
+  },
+  "bomb-mk-48-1798140833": {
+   "t": 1798140833.9266303,
+   "status": "posted",
+   "kind": "bomb",
+   "title": "Mark 48 Torpedo: Heavyweight Submarine-Launched Weapon",
+   "headline": "Mark 48 Torpedo: Heavyweight Submarine-Launched Weapon",
+   "link": "https://en.wikipedia.org/wiki/Mark_48_torpedo",
+   "category": "Bombs & Munitions",
+   "country": "United States"
   }
  },
  "recent": [
@@ -552,7 +562,7 @@
  ],
  "last_weekly": {
   "stats": 1797960259.1615815,
-  "bomb": 1798054458.1171312,
+  "bomb": 1798140833.927828,
   "gun": 1798115877.2644572,
   "compare": 1798053353.9774935,
   "glossary": 1798093936.4868042,
@@ -560,7 +570,8 @@
  },
  "daily_bomb": [
   "blu-109",
-  "apkws"
+  "apkws",
+  "mk-48"
  ],
  "daily_gun": [
   "cart-556",
