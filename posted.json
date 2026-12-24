@@ -421,6 +421,16 @@
    "system": "k9",
    "category": "Rockets & Artillery",
    "country": "South Korea, Estonia"
+  },
+  "gun-tavor-1798115877": {
+   "t": 1798115877.2637048,
+   "status": "posted",
+   "kind": "gun",
+   "title": "IWI Tavor: An Israeli Bullpup Assault Rifle",
+   "headline": "IWI Tavor: An Israeli Bullpup Assault Rifle",
+   "link": "https://en.wikipedia.org/wiki/IWI_Tavor",
+   "category": "Small Arms",
+   "country": "Israel"
   }
  },
  "recent": [
@@ -503,7 +513,7 @@
  "last_weekly": {
   "stats": 1797960259.1615815,
   "bomb": 1798054458.1171312,
-  "gun": 1798025712.194426,
+  "gun": 1798115877.2644572,
   "compare": 1798053353.9774935,
   "glossary": 1798093936.4868042,
   "thisday": 1798102891.5665438
@@ -513,7 +523,8 @@
   "apkws"
  ],
  "daily_gun": [
-  "cart-556"
+  "cart-556",
+  "tavor"
  ],
  "whatsapp": {
   "date": "2026-12-24",
@@ -534,7 +545,5 @@
  "alerts": {
   "crash": 1798111955.4109516
  },
- "priority": {
-  "gun": "tavor"
- }
+ "priority": {}
 }
