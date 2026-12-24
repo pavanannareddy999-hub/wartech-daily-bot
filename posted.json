@@ -361,6 +361,18 @@
    "system": "starlink",
    "category": "Drones & UAVs",
    "country": "United States, Ukraine"
+  },
+  "6dea7c9ba059b7ef": {
+   "t": 1798088747.0339215,
+   "status": "posted",
+   "kind": "news",
+   "source": "idrw (India)",
+   "title": "Ex-IAF UAV Veteran Joins JSW UAV as Flight Operations Head",
+   "link": "https://idrw.org/ex-iaf-uav-veteran-joins-jsw-uav-flight-operations/",
+   "headline": "JSW UAV Builds V-BAT Ecosystem and Appoints Head of Flight Operations",
+   "system": "v bat",
+   "category": "Drones & UAVs",
+   "country": "United States, India"
   }
  },
  "recent": [
@@ -407,6 +419,10 @@
   {
    "s": "starlink",
    "t": 1798081673.804323
+  },
+  {
+   "s": "v bat",
+   "t": 1798088747.0339215
   }
  ],
  "quizzes": [
