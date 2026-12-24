@@ -383,13 +383,21 @@
    "link": "https://en.wikipedia.org/wiki/Loitering_munition",
    "category": "Tech Term",
    "country": ""
+  },
+  "5d2684e8e47d9e8f": {
+   "t": 1798099551.9914608,
+   "status": "posted",
+   "kind": "news",
+   "source": "idrw (India)",
+   "title": "Indian Firm AME Secures Polish WZT-3 Recovery Vehicle Partnership",
+   "link": "https://idrw.org/ame-polish-wzt3-armoured-recovery-vehicle-india/",
+   "headline": "AME Partners with Polish Firm for WZT-3 Armoured Recovery Vehicle Support",
+   "system": "wzt 3",
+   "category": "Armored Vehicles",
+   "country": "Poland, India"
   }
  },
  "recent": [
-  {
-   "s": "mq 9a reaper",
-   "t": 1797840244.712656
-  },
   {
    "s": "b 21 raider",
    "t": 1797905345.797445
@@ -433,6 +441,10 @@
   {
    "s": "v bat",
    "t": 1798088747.0339215
+  },
+  {
+   "s": "wzt 3",
+   "t": 1798099551.9914608
   }
  ],
  "quizzes": [
@@ -475,15 +487,16 @@
  "whatsapp": {
   "date": "2026-12-24",
   "sent": [
-   0
+   0,
+   1
   ],
   "last": {
-   "text": "\ud83d\udef8 *SpaceX explains Starlink speed limits on Ukrainian combat drones*\n\nSpaceX confirmed it limited Starlink connection speeds in Ukraine in October to 129 km/h to prevent unauthorized use on combat drones. The company stated the action followed an Air Force contract covering land and sea use only, while separate commercial terminals also experienced speed caps.\n\n\u25aa\ufe0f Speed limit: 129 km/h (80 mph)\n\u25aa\ufe0f Lines purchased: about 3,500\n\n\ud83d\udd17 Source: Defence Blog\nhttps://defence-blog.com/spacex-explains-why-it-slowed-starlink-in-ukraine/\n\ud83d\uddde Also reported by: Defense News\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
-   "headline": "SpaceX explains Starlink speed limits on Ukrainian combat drones",
-   "category": "Drones & UAVs",
+   "text": "\ud83d\udee1\ufe0f *AME Partners with Polish Firm for WZT-3 Armoured Recovery Vehicle Support*\n\nAdvanced Mobility Engineering has partnered with a Polish defense firm regarding the WZT-3 armoured recovery vehicle. Derived from the T-72 tank, the WZT-3 assists in retrieving non-operational heavy armor from the battlefield. The agreement establishes a representative relationship in India, though specific procurement orders and component details remain undisclosed.\n\n\u25aa\ufe0f Base platform: T-72 tank\n\u25aa\ufe0f Vehicle type: Armoured recovery vehicle\n\n\ud83d\udd17 Source: idrw (India)\nhttps://idrw.org/ame-polish-wzt3-armoured-recovery-vehicle-india/\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
+   "headline": "AME Partners with Polish Firm for WZT-3 Armoured Recovery Vehicle Support",
+   "category": "Armored Vehicles",
    "specs": [
-    "Speed limit: 129 km/h (80 mph)",
-    "Lines purchased: about 3,500"
+    "Base platform: T-72 tank",
+    "Vehicle type: Armoured recovery vehicle"
    ]
   }
  }
