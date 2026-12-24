@@ -405,6 +405,22 @@
    "link": "https://en.wikipedia.org/wiki/December_24",
    "category": "History",
    "country": ""
+  },
+  "38b3f430a4c71581": {
+   "t": 1798113984.8549922,
+   "status": "skipped-irrelevant"
+  },
+  "61b1017d535a87bd": {
+   "t": 1798114095.373598,
+   "status": "posted",
+   "kind": "news",
+   "source": "Defence Blog",
+   "title": "Estonia receives last of 36 South Korean K9 howitzers",
+   "link": "https://defence-blog.com/estonia-receives-last-of-36-south-korean-k9-howitzers/",
+   "headline": "Estonia Takes Delivery of Final South Korean K9 Self-Propelled Howitzers",
+   "system": "k9",
+   "category": "Rockets & Artillery",
+   "country": "South Korea, Estonia"
   }
  },
  "recent": [
@@ -455,6 +471,10 @@
   {
    "s": "wzt 3",
    "t": 1798099551.9914608
+  },
+  {
+   "s": "k9",
+   "t": 1798114095.373598
   }
  ],
  "quizzes": [
