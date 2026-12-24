@@ -373,6 +373,16 @@
    "system": "v bat",
    "category": "Drones & UAVs",
    "country": "United States, India"
+  },
+  "term-loitering-munition-1798093936": {
+   "t": 1798093936.4856877,
+   "status": "posted",
+   "kind": "term",
+   "title": "Loitering munition",
+   "headline": "Loitering munition",
+   "link": "https://en.wikipedia.org/wiki/Loitering_munition",
+   "category": "Tech Term",
+   "country": ""
   }
  },
  "recent": [
@@ -445,13 +455,15 @@
   "ak-47|steyr-aug"
  ],
  "terms": [
-  "afterburner"
+  "afterburner",
+  "loitering-munition"
  ],
  "last_weekly": {
   "stats": 1797960259.1615815,
   "bomb": 1798054458.1171312,
   "gun": 1798025712.194426,
-  "compare": 1798053353.9774935
+  "compare": 1798053353.9774935,
+  "glossary": 1798093936.4868042
  },
  "daily_bomb": [
   "blu-109",
