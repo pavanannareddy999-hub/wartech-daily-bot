@@ -470,10 +470,36 @@ def target_chat():
 SENT = 0  # successful Telegram send* calls this run (used by the weekly repeat guard)
 
 
+def tg_post(method, tries=4, **kw):
+    """POST to Telegram, retrying dropped connections, rate limits and server errors.
+    A read timeout is not retried: the message may already be out, and a retry would post it twice.
+    Errors never include the URL, because it contains the bot token."""
+    url = f"https://api.telegram.org/bot{os.environ['TELEGRAM_BOT_TOKEN']}/{method}"
+    for attempt in range(1, tries + 1):
+        wait = 3 * attempt
+        try:
+            r = requests.post(url, timeout=60, **kw)
+        except requests.ConnectionError as ex:
+            if attempt == tries:
+                raise RuntimeError(f"Telegram {method}: no connection after {tries} tries ({type(ex).__name__})") from None
+            print(f"[telegram] {method}: connection dropped, retrying in {wait}s")
+        except requests.RequestException as ex:
+            raise RuntimeError(f"Telegram {method}: {type(ex).__name__}") from None
+        else:
+            if attempt == tries or not (r.status_code == 429 or r.status_code >= 500):
+                return r
+            if r.status_code == 429:
+                try:
+                    wait = min(int(r.json()["parameters"]["retry_after"]) + 1, 60)
+                except Exception:
+                    pass
+            print(f"[telegram] {method}: HTTP {r.status_code}, retrying in {wait}s")
+        time.sleep(wait)
+
+
 def tg(method, payload):
     global SENT
-    token = os.environ["TELEGRAM_BOT_TOKEN"]
-    r = requests.post(f"https://api.telegram.org/bot{token}/{method}", json=payload, timeout=60)
+    r = tg_post(method, json=payload)
     if not r.ok:
         raise RuntimeError(f"Telegram {method} error {r.status_code}: {r.text[:300]}")
     if method.startswith("send"):
@@ -534,10 +560,8 @@ def alert(key, msg):
 
 
 def tg_upload_photo(chat, png, caption):
-    token = os.environ["TELEGRAM_BOT_TOKEN"]
-    r = requests.post(f"https://api.telegram.org/bot{token}/sendPhoto", timeout=60,
-                      data={"chat_id": chat, "caption": caption, "parse_mode": "HTML"},
-                      files={"photo": ("card.png", png, "image/png")})
+    r = tg_post("sendPhoto", data={"chat_id": chat, "caption": caption, "parse_mode": "HTML"},
+                files={"photo": ("card.png", png, "image/png")})
     if not r.ok:
         raise RuntimeError(f"Telegram sendPhoto upload error {r.status_code}: {r.text[:300]}")
     global SENT
@@ -1171,11 +1195,13 @@ def weekly(mode, fn, force, dry):
             print(f"[repeat guard] '{mode}' already posted {days:.1f} days ago, skipping (use --force to override)")
             return
     before = SENT
-    fn()
-    if not dry and SENT > before:
-        st = load_state()
-        st.setdefault("last_weekly", {})[mode] = time.time()
-        save_state(st)
+    try:
+        fn()
+    finally:  # also after a crash: if part of the post is already out, a second trigger must not post again
+        if not dry and SENT > before:
+            st = load_state()
+            st.setdefault("last_weekly", {})[mode] = time.time()
+            save_state(st)
 
 
 if __name__ == "__main__":
