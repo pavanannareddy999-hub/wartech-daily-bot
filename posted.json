@@ -345,13 +345,25 @@
    "link": "https://en.wikipedia.org/wiki/Advanced_Precision_Kill_Weapon_System",
    "category": "Bombs & Munitions",
    "country": "United States"
+  },
+  "de383e8205007a17": {
+   "t": 1798081549.973219,
+   "status": "skipped-uncorroborated"
+  },
+  "40088ef4c679e5d9": {
+   "t": 1798081673.804323,
+   "status": "posted",
+   "kind": "news",
+   "source": "Defence Blog",
+   "title": "SpaceX explains why it slowed Starlink in Ukraine",
+   "link": "https://defence-blog.com/spacex-explains-why-it-slowed-starlink-in-ukraine/",
+   "headline": "SpaceX explains Starlink speed limits on Ukrainian combat drones",
+   "system": "starlink",
+   "category": "Drones & UAVs",
+   "country": "United States, Ukraine"
   }
  },
  "recent": [
-  {
-   "s": "ins amini",
-   "t": 1797772190.3920736
-  },
   {
    "s": "mq 9a reaper",
    "t": 1797840244.712656
@@ -391,6 +403,10 @@
   {
    "s": "mq 25a stingray",
    "t": 1798031151.7711813
+  },
+  {
+   "s": "starlink",
+   "t": 1798081673.804323
   }
  ],
  "quizzes": [
@@ -427,5 +443,20 @@
  ],
  "daily_gun": [
   "cart-556"
- ]
+ ],
+ "whatsapp": {
+  "date": "2026-12-24",
+  "sent": [
+   0
+  ],
+  "last": {
+   "text": "\ud83d\udef8 *SpaceX explains Starlink speed limits on Ukrainian combat drones*\n\nSpaceX confirmed it limited Starlink connection speeds in Ukraine in October to 129 km/h to prevent unauthorized use on combat drones. The company stated the action followed an Air Force contract covering land and sea use only, while separate commercial terminals also experienced speed caps.\n\n\u25aa\ufe0f Speed limit: 129 km/h (80 mph)\n\u25aa\ufe0f Lines purchased: about 3,500\n\n\ud83d\udd17 Source: Defence Blog\nhttps://defence-blog.com/spacex-explains-why-it-slowed-starlink-in-ukraine/\n\ud83d\uddde Also reported by: Defense News\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
+   "headline": "SpaceX explains Starlink speed limits on Ukrainian combat drones",
+   "category": "Drones & UAVs",
+   "specs": [
+    "Speed limit: 129 km/h (80 mph)",
+    "Lines purchased: about 3,500"
+   ]
+  }
+ }
 }
