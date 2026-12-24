@@ -451,6 +451,18 @@
    "system": "ins amini",
    "category": "Naval Systems",
    "country": "India"
+  },
+  "93dcee3ceac29339": {
+   "t": 1798124751.4989614,
+   "status": "posted",
+   "kind": "news",
+   "source": "idrw (India)",
+   "title": "The Ghost Squadron: How Manned-Unmanned Teaming Will Rewrite IAF Doctrine by 2035",
+   "link": "https://idrw.org/iaf-manned-unmanned-teaming-ghost-squadron-2035/",
+   "headline": "IAF Advances Manned-Unmanned Teaming and Ghatak UCAV Development",
+   "system": "ghatak ucav",
+   "category": "Drones & UAVs",
+   "country": "India"
   }
  },
  "recent": [
@@ -509,6 +521,10 @@
   {
    "s": "ins amini",
    "t": 1798121263.0309546
+  },
+  {
+   "s": "ghatak ucav",
+   "t": 1798124751.4989614
   }
  ],
  "quizzes": [
