@@ -473,13 +473,33 @@
    "link": "https://en.wikipedia.org/wiki/Mark_48_torpedo",
    "category": "Bombs & Munitions",
    "country": "United States"
+  },
+  "bbdf220b07864b38": {
+   "t": 1798171552.1789596,
+   "status": "skipped-uncorroborated"
+  },
+  "a4d560bf453517db": {
+   "t": 1798171644.953038,
+   "status": "skipped-uncorroborated"
+  },
+  "70156615803adbfd": {
+   "t": 1798171665.4388149,
+   "status": "skipped-irrelevant"
+  },
+  "c70e7aa2eb9982bf": {
+   "t": 1798171681.241697,
+   "status": "posted",
+   "kind": "news",
+   "source": "idrw (India)",
+   "title": "Bangladesh Places orders for 20 J-10CE with China",
+   "link": "https://idrw.org/bangladesh-places-orders-for-20-j-10ce-with-china/",
+   "headline": "Bangladesh Orders 20 J-10CE Fighter Jets from China",
+   "system": "j 10ce",
+   "category": "Fighter & Combat Jets",
+   "country": "China, Bangladesh"
   }
  },
  "recent": [
-  {
-   "s": "b 21 raider",
-   "t": 1797905345.797445
-  },
   {
    "s": "mk18",
    "t": 1797927174.5083225
@@ -535,6 +555,10 @@
   {
    "s": "ghatak ucav",
    "t": 1798124751.4989614
+  },
+  {
+   "s": "j 10ce",
+   "t": 1798171681.241697
   }
  ],
  "quizzes": [
@@ -578,21 +602,17 @@
   "tavor"
  ],
  "whatsapp": {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "sent": [
-   0,
-   1,
-   2
+   0
   ],
   "last": {
-   "text": "\u2693 *Indian Navy Commissions INS Amini ASW Craft and DSC A22*\n\nThe Indian Navy commissioned INS Amini, an Arnala-class Anti-Submarine Warfare Shallow Water Craft, and Diving Support Craft DSC A22. Designed by GRSE and constructed by L&T, INS Amini features waterjet propulsion, lightweight torpedoes, and naval guns. DSC A22 provides enhanced capabilities for specialized diving operations in coastal waters.\n\n\u25aa\ufe0f Length: 77.6 meters\n\u25aa\ufe0f Width: 10.5 meters\n\u25aa\ufe0f Maximum speed: 25 knots\n\u25aa\ufe0f Range: 1800 nautical miles\n\n\ud83d\udd17 Source: Overt Defense\nhttps://www.overtdefense.com/2026/12/24/indian-navy-commissions-asw-swc-ins-amini-and-diving-support-craft-dsc-a22/\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
-   "headline": "Indian Navy Commissions INS Amini ASW Craft and DSC A22",
-   "category": "Naval Systems",
+   "text": "\u2708\ufe0f *Bangladesh Orders 20 J-10CE Fighter Jets from China*\n\nThe Bangladesh Air Force has signed an agreement with China to acquire 20 J-10CE multirole combat aircraft. Local media estimates the deal's value at $2.3 billion, aimed at enhancing Bangladesh's airspace defense and operational capacity.\n\n\u25aa\ufe0f Quantity: 20\n\u25aa\ufe0f Estimated deal value: $2.3 billion\n\n\ud83d\udd17 Source: idrw (India)\nhttps://idrw.org/bangladesh-places-orders-for-20-j-10ce-with-china/\n\ud83d\uddde Also reported by: Defence Blog\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
+   "headline": "Bangladesh Orders 20 J-10CE Fighter Jets from China",
+   "category": "Fighter & Combat Jets",
    "specs": [
-    "Length: 77.6 meters",
-    "Width: 10.5 meters",
-    "Maximum speed: 25 knots",
-    "Range: 1800 nautical miles"
+    "Quantity: 20",
+    "Estimated deal value: $2.3 billion"
    ]
   }
  },
