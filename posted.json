@@ -563,13 +563,21 @@
    "system": "kaan 1",
    "category": "Fighter & Combat Jets",
    "country": "T\u00fcrkiye"
+  },
+  "5b05dcf6f7865975": {
+   "t": 1798211147.4851925,
+   "status": "posted",
+   "kind": "news",
+   "source": "The Defense Post",
+   "title": "Turkey Flies KAAN Stealth Fighter Prototype Built for Serial Production",
+   "link": "https://thedefensepost.com/2026/12/25/turkey-flies-kaan-stealth-fighter-prototype-built-for-serial-production/",
+   "headline": "Turkey Flies New KAAN Stealth Fighter Prototype",
+   "system": "kaan",
+   "category": "Fighter & Combat Jets",
+   "country": "Turkey"
   }
  },
  "recent": [
-  {
-   "s": "shiyan 33",
-   "t": 1797948834.1354332
-  },
   {
    "s": "virginia class",
    "t": 1797957236.3531601
@@ -633,6 +641,10 @@
   {
    "s": "kaan 1",
    "t": 1798204057.436214
+  },
+  {
+   "s": "kaan",
+   "t": 1798211147.4851925
   }
  ],
  "quizzes": [
