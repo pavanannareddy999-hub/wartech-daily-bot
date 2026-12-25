@@ -509,6 +509,18 @@
    "system": "sdp 1 pontoon",
    "category": "Naval Systems",
    "country": "India"
+  },
+  "ddf8e5e85bc6859b": {
+   "t": 1798185948.9123712,
+   "status": "posted",
+   "kind": "news",
+   "source": "Defence Blog",
+   "title": "Russia deploys upgraded Yak-130M jets to test site near Moscow",
+   "link": "https://defence-blog.com/russia-deploys-upgraded-yak-130m-jets-to-test-site-near-moscow/",
+   "headline": "Russia Deploys Upgraded Yak-130M Jets for Further Testing",
+   "system": "yak 130m",
+   "category": "Fighter & Combat Jets",
+   "country": "Russia"
   }
  },
  "recent": [
@@ -575,6 +587,10 @@
   {
    "s": "sdp 1 pontoon",
    "t": 1798175152.1272128
+  },
+  {
+   "s": "yak 130m",
+   "t": 1798185948.9123712
   }
  ],
  "quizzes": [
@@ -620,15 +636,16 @@
  "whatsapp": {
   "date": "2026-12-25",
   "sent": [
-   0
+   0,
+   1
   ],
   "last": {
-   "text": "\u2708\ufe0f *Bangladesh Orders 20 J-10CE Fighter Jets from China*\n\nThe Bangladesh Air Force has signed an agreement with China to acquire 20 J-10CE multirole combat aircraft. Local media estimates the deal's value at $2.3 billion, aimed at enhancing Bangladesh's airspace defense and operational capacity.\n\n\u25aa\ufe0f Quantity: 20\n\u25aa\ufe0f Estimated deal value: $2.3 billion\n\n\ud83d\udd17 Source: idrw (India)\nhttps://idrw.org/bangladesh-places-orders-for-20-j-10ce-with-china/\n\ud83d\uddde Also reported by: Defence Blog\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
-   "headline": "Bangladesh Orders 20 J-10CE Fighter Jets from China",
+   "text": "\u2708\ufe0f *Russia Deploys Upgraded Yak-130M Jets for Further Testing*\n\nTwo prototypes of Russia's upgraded Yak-130M light combat aircraft have arrived at an airfield near Moscow for preliminary flight tests. The modified jet trainer features new onboard electronics, radar, targeting systems, and a self-protection suite. Deliveries are scheduled to begin in 2028 following test completion.\n\n\u25aa\ufe0f Flight distance: more than 4,000 km\n\u25aa\ufe0f First flight duration: about 50 minutes\n\n\ud83d\udd17 Source: Defence Blog\nhttps://defence-blog.com/russia-deploys-upgraded-yak-130m-jets-to-test-site-near-moscow/\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
+   "headline": "Russia Deploys Upgraded Yak-130M Jets for Further Testing",
    "category": "Fighter & Combat Jets",
    "specs": [
-    "Quantity: 20",
-    "Estimated deal value: $2.3 billion"
+    "Flight distance: more than 4,000 km",
+    "First flight duration: about 50 minutes"
    ]
   }
  },
