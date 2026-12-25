@@ -547,13 +547,25 @@
    "link": "https://en.wikipedia.org/wiki/AT4",
    "category": "Small Arms",
    "country": "Sweden"
+  },
+  "3ca3e9d347bcfa75": {
+   "t": 1798203946.3528943,
+   "status": "skipped-duplicate-system"
+  },
+  "a8f6d523b2c8a466": {
+   "t": 1798204057.436214,
+   "status": "posted",
+   "kind": "news",
+   "source": "Defence Blog",
+   "title": "KAAN-1 stealth fighter makes first flight near Ankara",
+   "link": "https://defence-blog.com/kaan-1-stealth-fighter-makes-first-flight-near-ankara/",
+   "headline": "KAAN-1 stealth fighter prototype completes first flight",
+   "system": "kaan 1",
+   "category": "Fighter & Combat Jets",
+   "country": "T\u00fcrkiye"
   }
  },
  "recent": [
-  {
-   "s": "fp 1 2",
-   "t": 1797934585.2991595
-  },
   {
    "s": "shiyan 33",
    "t": 1797948834.1354332
@@ -617,6 +629,10 @@
   {
    "s": "e blanks",
    "t": 1798192986.0254285
+  },
+  {
+   "s": "kaan 1",
+   "t": 1798204057.436214
   }
  ],
  "quizzes": [
@@ -666,15 +682,18 @@
   "date": "2026-12-25",
   "sent": [
    0,
-   1
+   1,
+   2
   ],
   "last": {
-   "text": "\u2708\ufe0f *Russia Deploys Upgraded Yak-130M Jets for Further Testing*\n\nTwo prototypes of Russia's upgraded Yak-130M light combat aircraft have arrived at an airfield near Moscow for preliminary flight tests. The modified jet trainer features new onboard electronics, radar, targeting systems, and a self-protection suite. Deliveries are scheduled to begin in 2028 following test completion.\n\n\u25aa\ufe0f Flight distance: more than 4,000 km\n\u25aa\ufe0f First flight duration: about 50 minutes\n\n\ud83d\udd17 Source: Defence Blog\nhttps://defence-blog.com/russia-deploys-upgraded-yak-130m-jets-to-test-site-near-moscow/\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
-   "headline": "Russia Deploys Upgraded Yak-130M Jets for Further Testing",
+   "text": "\u2708\ufe0f *KAAN-1 stealth fighter prototype completes first flight*\n\nT\u00fcrkiye's KAAN-1 stealth fighter prototype successfully completed its first 15-minute flight near Ankara. Built by Turkish Aerospace Industries, the twin-engine jet serves as the basis for serial production to replace aging F-16s. The first production aircraft will be powered by General Electric F110 engines while T\u00fcrkiye develops the domestic TF35000 engine.\n\n\u25aa\ufe0f Flight duration: 15 minutes\n\u25aa\ufe0f Altitude: about 3,000 m (10,000 feet)\n\u25aa\ufe0f Speed: 426 km/h (265 mph)\n\u25aa\ufe0f Engine: General Electric F110\n\n\ud83d\udd17 Source: Defence Blog\nhttps://defence-blog.com/kaan-1-stealth-fighter-makes-first-flight-near-ankara/\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
+   "headline": "KAAN-1 stealth fighter prototype completes first flight",
    "category": "Fighter & Combat Jets",
    "specs": [
-    "Flight distance: more than 4,000 km",
-    "First flight duration: about 50 minutes"
+    "Flight duration: 15 minutes",
+    "Altitude: about 3,000 m (10,000 feet)",
+    "Speed: 426 km/h (265 mph)",
+    "Engine: General Electric F110"
    ]
   }
  },
