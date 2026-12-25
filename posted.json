@@ -521,13 +521,25 @@
    "system": "yak 130m",
    "category": "Fighter & Combat Jets",
    "country": "Russia"
+  },
+  "b50e0dfa36612b35": {
+   "t": 1798192970.658367,
+   "status": "skipped-uncorroborated"
+  },
+  "b1383bd55a23e094": {
+   "t": 1798192986.0254285,
+   "status": "posted",
+   "kind": "news",
+   "source": "Defence Blog",
+   "title": "Ukrainian firm offers U.S. ammo-free counter-drone training",
+   "link": "https://defence-blog.com/ukrainian-firm-offers-u-s-ammo-free-counter-drone-training/",
+   "headline": "SKIFTECH and Green Ammo Showcase Ammo-Free Counter-Drone Training Setup",
+   "system": "e blanks",
+   "category": "Other",
+   "country": "Ukraine, United States, Norway"
   }
  },
  "recent": [
-  {
-   "s": "mk18",
-   "t": 1797927174.5083225
-  },
   {
    "s": "fp 1 2",
    "t": 1797934585.2991595
@@ -591,6 +603,10 @@
   {
    "s": "yak 130m",
    "t": 1798185948.9123712
+  },
+  {
+   "s": "e blanks",
+   "t": 1798192986.0254285
   }
  ],
  "quizzes": [
