@@ -323,7 +323,7 @@ def grounded(review, source_text):
 
 # ---------------------------------------------------------------- images
 OK_LICENSE = re.compile(r"(CC BY(-SA)?\b(?!-N)|CC0|Public domain|PD\b)", re.I)
-BAD_TITLE = re.compile(r"logo|flag|\bmap\b|stamp|coat of arms|patch|insignia|poster|screenshot|cartoon", re.I)
+BAD_TITLE = re.compile(r"logo|flag|\bmaps?\b|operators?\b|diagram|\bchart\b|stamp|coat of arms|patch|insignia|poster|screenshot|cartoon", re.I)
 # Safety: never use photos of casualties, wreckage or aftermath; prefer neutral museum/test/parade shots.
 SENSITIVE = re.compile(
     r"\b(dead|death|died|killed|casualt\w*|wounded|injur\w*|victims?|corpses?|bodies|funeral|massacre|"
@@ -381,7 +381,7 @@ def model_codes(query):
     """Model names with a number, as word sequences: 'WZT-3 recovery vehicle' -> [['wzt', '3']], 'Glock 17' -> [['glock', '17']]."""
     out, prev = [], []
     for raw in query.replace("×", "x").split():
-        parts = norm(raw).split()
+        parts = ["mk" if p == "mark" else p for p in norm(raw).split()]
         if parts and any(ch.isdigit() for ch in raw):
             alone = all(p.isdigit() for p in parts) and len(parts) == 1
             out.append(prev + parts if alone and prev else parts)
@@ -391,7 +391,7 @@ def model_codes(query):
 
 def title_matches(query, title, blob):
     """The photo must show the thing that was searched for, not something that shares half of its name."""
-    t = norm(title.replace("×", "x"))
+    t = re.sub(r"\bmark\b", "mk", norm(title.replace("×", "x")))  # "Mark 48" and "Mk 48" are the same
     if "nato" in norm(query).split() and "nato" not in norm(blob).split():
         return False  # 7.62 NATO is not 7.62x39
     codes = model_codes(query)
@@ -1210,6 +1210,9 @@ def selftest():
     assert picks("Small Diameter Bombs", ("Small diameter bomb test", "Bombs")) == [1]
     assert picks("7.62×39mm", ("7.62x39mm FMJ", "Rifle cartridges"), ("7.62×39mm", "Cartridges"), ("7.62x51mm", "Cartridges")) == [1, 2]
     assert picks("7.62 NATO cartridge", ("7.62x39mm", "Cartridges"), ("7.62x51mm NATO", "Cartridges")) == [2]
+    for q in ("Mark 48 torpedo", "Mk 48 torpedo"):
+        assert picks(q, ("Mark 48 torpedo operators", "Torpedoes"), ("Mark 48 operators", "Maps of military equipment"),
+                     ("Mk 48 torpedo maintenance 1982", "Torpedoes"), ("Mark 46 torpedo", "Torpedoes"), ("MK 48 Torpedo 2364", "Torpedoes")) == [3, 5]
     assert picks("Loitering munition", ("BXL-01 loitering munition of Z131 Factory", "Munitions")) == [1]
 
     # staging is the default target
