@@ -575,13 +575,37 @@
    "system": "kaan",
    "category": "Fighter & Combat Jets",
    "country": "Turkey"
+  },
+  "ba785f0485b9a034": {
+   "t": 1798218686.614409,
+   "status": "skipped-uncorroborated"
+  },
+  "60f5b2714a2ddf56": {
+   "t": 1798218839.4672155,
+   "status": "skipped-irrelevant"
+  },
+  "f15026d6dcec6654": {
+   "t": 1798218882.2094917,
+   "status": "skipped-irrelevant"
+  },
+  "185f18d8f8ac0dee": {
+   "t": 1798218904.9007175,
+   "status": "skipped-uncorroborated"
+  },
+  "fb86c3324e49a20b": {
+   "t": 1798218932.1168005,
+   "status": "posted",
+   "kind": "news",
+   "source": "The Defense Post",
+   "title": "Finland Says Downed Object Was Likely a Russian Kh-101 Cruise Missile",
+   "link": "https://thedefensepost.com/2026/12/25/finland-says-downed-object-was-likely-a-russian-kh-101-cruise-missile/",
+   "headline": "Finland Intercepts Suspected Russian Kh-101 Cruise Missile",
+   "system": "kh 101",
+   "category": "Missiles",
+   "country": "Russia"
   }
  },
  "recent": [
-  {
-   "s": "virginia class",
-   "t": 1797957236.3531601
-  },
   {
    "s": "x bat",
    "t": 1797991550.5328028
@@ -645,6 +669,10 @@
   {
    "s": "kaan",
    "t": 1798211147.4851925
+  },
+  {
+   "s": "kh 101",
+   "t": 1798218932.1168005
   }
  ],
  "quizzes": [
