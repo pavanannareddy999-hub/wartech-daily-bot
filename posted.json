@@ -497,6 +497,18 @@
    "system": "j 10ce",
    "category": "Fighter & Combat Jets",
    "country": "China, Bangladesh"
+  },
+  "bc08ff648ef05a9c": {
+   "t": 1798175152.1272128,
+   "status": "posted",
+   "kind": "news",
+   "source": "idrw (India)",
+   "title": "HSL Launches SDP-1 Pontoon for Submarine Docking",
+   "link": "https://idrw.org/hsl-launches-sdp-1-dock-pontoon-submarine-repair/",
+   "headline": "HSL Launches SDP-1 Pontoon for Submarine Docking",
+   "system": "sdp 1 pontoon",
+   "category": "Naval Systems",
+   "country": "India"
   }
  },
  "recent": [
@@ -559,6 +571,10 @@
   {
    "s": "j 10ce",
    "t": 1798171681.241697
+  },
+  {
+   "s": "sdp 1 pontoon",
+   "t": 1798175152.1272128
   }
  ],
  "quizzes": [
