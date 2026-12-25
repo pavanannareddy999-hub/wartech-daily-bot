@@ -602,6 +602,32 @@ def corroborating(c, titles):
     return sorted(found)
 
 
+SAME_NEWS_DAYS = 21
+
+
+def same_news(state, titles, system="", now=None, strict=False):
+    """The headline of an earlier news post about the same event, even from another website; '' if there is none.
+    strict: only the feed title is known yet (before Gemini), so ask for a closer match."""
+    now = now or time.time()
+    for v in state["items"].values():
+        if v.get("status") != "posted" or v.get("kind", "news") != "news" or now - v["t"] > SAME_NEWS_DAYS * 86400:
+            continue
+        if system and v.get("system") and system != v["system"]:
+            continue  # Agni-V and Agni-P tests read alike but are different news
+        for old in filter(None, (v.get("title"), v.get("headline"))):
+            b = title_tokens(old)
+            nb = {w for w in b if any(ch.isdigit() for ch in w)}
+            for t in filter(None, titles):
+                a = title_tokens(t)
+                na = {w for w in a if any(ch.isdigit() for ch in w)}
+                if na and nb and not na & nb:
+                    continue  # different model numbers
+                shared, small = len(a & b), min(len(a), len(b))
+                if shared >= (5 if strict else 4) and shared / small >= (0.75 if strict else 0.6):
+                    return v.get("headline") or old
+    return ""
+
+
 def alert(key, msg):
     """Private failure alert to the owner (TELEGRAM_ALERT_CHAT_ID). One alert per key every 6 hours."""
     print(f"[ALERT:{key}] {msg}")
@@ -661,31 +687,36 @@ def publish(post, head, imgs, card=None):
         tg("sendMessage", {"chat_id": chat, "text": post[:4096], "parse_mode": "HTML", "disable_web_page_preview": True})
 
 
+def send_photos(chat, imgs, caption):
+    if len(imgs) == 1:
+        tg("sendPhoto", {"chat_id": chat, "photo": imgs[0]["url"], "caption": caption, "parse_mode": "HTML"})
+        return
+    media = [{"type": "photo", "media": i["url"]} for i in imgs]
+    media[0].update({"caption": caption, "parse_mode": "HTML"})
+    tg("sendMediaGroup", {"chat_id": chat, "media": media})
+
+
 def publish_album(post, head, imgs):
-    """Photo album (gun + components) with the post as caption; text-only if images fail."""
+    """Photo album (gun + components) with the post as caption; text-only if no image works."""
     chat = target_chat()
-    album_ok = False
-    full = post
-    if imgs:
-        full = post + "\n\n" + credits_line(imgs)
+    imgs = list(imgs)
+    while imgs:
+        full = post + "\n\n" + credits_line(imgs)  # credits name only the photos that are really sent
         single = visible_len(full) <= 1024  # Telegram caption limit
-        caption = full if single else head
         try:
-            if len(imgs) == 1:
-                tg("sendPhoto", {"chat_id": chat, "photo": imgs[0]["url"], "caption": caption, "parse_mode": "HTML"})
-            else:
-                media = [{"type": "photo", "media": i["url"]} for i in imgs]
-                media[0].update({"caption": caption, "parse_mode": "HTML"})
-                tg("sendMediaGroup", {"chat_id": chat, "media": media})
-            album_ok = True
+            send_photos(chat, imgs, full if single else head)
         except Exception as ex:
-            print(f"[album failed, falling back to text] {ex}")
-        if album_ok and single:
-            return
-    if album_ok:  # long post: details and credits follow the album
-        tg("sendMessage", {"chat_id": chat, "text": full[:4096], "parse_mode": "HTML", "disable_web_page_preview": True})
-    else:
-        tg("sendMessage", {"chat_id": chat, "text": post, "parse_mode": "HTML"})
+            print(f"[album failed] {ex}")
+            bad = re.search(r"failed to send message #(\d+)", str(ex))
+            if bad and 1 <= int(bad.group(1)) <= len(imgs):  # Telegram names the photo it could not load: go on without it
+                dropped = imgs.pop(int(bad.group(1)) - 1)
+                print(f"[album] dropped {dropped['url']}, {len(imgs)} photo(s) left")
+                continue
+            break
+        if not single:  # long post: details and credits follow the album
+            tg("sendMessage", {"chat_id": chat, "text": full[:4096], "parse_mode": "HTML", "disable_web_page_preview": True})
+        return
+    tg("sendMessage", {"chat_id": chat, "text": post, "parse_mode": "HTML"})
 
 
 # ---------------------------------------------------------------- weekly profile
@@ -1062,9 +1093,14 @@ def run(force, dry):
     for c in cands:
         if tries >= MAX_GEMINI_TRIES:
             break
-        tries += 1
         iid = item_id(c["link"])
         now = time.time()
+        old = same_news(state, [c["title"]], now=now, strict=True)
+        if old:  # checked before Gemini, so a repeat costs no quota
+            print(f"[same news already posted] skipped: {c['title']} (posted: {old})")
+            state["items"][iid] = {"t": now, "status": "skipped-duplicate-news"}
+            continue
+        tries += 1
         text = article_text(c)
         if len(text) < 300:
             state["items"][iid] = {"t": now, "status": "skipped-short"}
@@ -1091,6 +1127,11 @@ def run(force, dry):
         if sysname and any(r["s"] == sysname for r in recent):
             print(f"[same system posted recently] skipped: {c['title']}")
             state["items"][iid] = {"t": now, "status": "skipped-duplicate-system"}
+            continue
+        old = same_news(state, [c["title"], review["headline"]], sysname, now)
+        if old:
+            print(f"[same news already posted] skipped: {c['title']} (posted: {old})")
+            state["items"][iid] = {"t": now, "status": "skipped-duplicate-news"}
             continue
         # Two-source rule. TWO_SOURCE_RULE=claims (default): unconfirmed claims need a second outlet.
         # "all": every post needs a second outlet. "off": no check.
@@ -1214,6 +1255,21 @@ def selftest():
         assert picks(q, ("Mark 48 torpedo operators", "Torpedoes"), ("Mark 48 operators", "Maps of military equipment"),
                      ("Mk 48 torpedo maintenance 1982", "Torpedoes"), ("Mark 46 torpedo", "Torpedoes"), ("MK 48 Torpedo 2364", "Torpedoes")) == [3, 5]
     assert picks("Loitering munition", ("BXL-01 loitering munition of Z131 Factory", "Munitions")) == [1]
+
+    # the same event from another website is not news again
+    _n = time.time()
+    def _posted(title, headline, system, days):
+        return {"items": {"x": {"t": _n - days * 86400, "status": "posted", "kind": "news", "title": title, "headline": headline, "system": system}}}
+    _am = ("Indian Navy Commissions ASW Shallow Water Craft INS Amini and Diving Support Craft",
+           "Indian Navy Commissions ASW SWC INS Amini and Diving Support Craft DSC A22", "ins amini")
+    _new = "Indian Navy Commissions ASW SWC \u2013 INS Amini and Diving Support Craft \u2013 DSC A22"
+    assert same_news(_posted(*_am, 4), [_new], strict=True) and same_news(_posted(*_am, 4), [_new], "ins amini")
+    assert not same_news(_posted(*_am, 40), [_new], strict=True)
+    assert not same_news(_posted(*_am, 4), ["Indian Navy Commissions Submarine INS Vagsheer"], "ins vagsheer")
+    _ag = _posted("India Tests Agni-V Ballistic Missile From Odisha Coast", "India Tests Agni-V Ballistic Missile", "agni v", 3)
+    assert not same_news(_ag, ["India Tests Agni-P Ballistic Missile"], "agni p")
+    assert not same_news(_posted("France Orders More Rafale F4 Fighter Jets For Air Force", "", "", 3),
+                         ["France Orders More Rafale F5 Fighter Jets For Air Force"], strict=True)
 
     # staging is the default target
     for k in ("CHANNEL_MODE", "TELEGRAM_STAGING_CHAT_ID", "TELEGRAM_CHAT_ID"):
