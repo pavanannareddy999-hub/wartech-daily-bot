@@ -623,7 +623,8 @@
   "dragunov",
   "tomahawk",
   "tejas",
-  "typhoon"
+  "typhoon",
+  "ak-74"
  ],
  "profiles": [
   "mq-9",
@@ -648,7 +649,8 @@
   "gun": 1798198386.98185,
   "compare": 1798053353.9774935,
   "glossary": 1798093936.4868042,
-  "thisday": 1798102891.5665438
+  "thisday": 1798102891.5665438,
+  "quiz": 1798201904.761433
  },
  "daily_bomb": [
   "blu-109",
