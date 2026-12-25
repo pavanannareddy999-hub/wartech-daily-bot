@@ -603,6 +603,16 @@
    "system": "kh 101",
    "category": "Missiles",
    "country": "Russia"
+  },
+  "bomb-gbu-57-1798227283": {
+   "t": 1798227283.0826054,
+   "status": "posted",
+   "kind": "bomb",
+   "title": "GBU-57A/B Massive Ordnance Penetrator: Precision-Guided Bunker Buster",
+   "headline": "GBU-57A/B Massive Ordnance Penetrator: Precision-Guided Bunker Buster",
+   "link": "https://en.wikipedia.org/wiki/GBU-57A/B_MOP",
+   "category": "Bombs & Munitions",
+   "country": "United States"
   }
  },
  "recent": [
@@ -701,7 +711,7 @@
  ],
  "last_weekly": {
   "stats": 1797960259.1615815,
-  "bomb": 1798140833.927828,
+  "bomb": 1798227283.0837336,
   "gun": 1798198386.98185,
   "compare": 1798053353.9774935,
   "glossary": 1798093936.4868042,
@@ -711,7 +721,8 @@
  "daily_bomb": [
   "blu-109",
   "apkws",
-  "mk-48"
+  "mk-48",
+  "gbu-57"
  ],
  "daily_gun": [
   "cart-556",
