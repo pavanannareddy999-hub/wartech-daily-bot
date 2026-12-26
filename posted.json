@@ -641,6 +641,18 @@
    "system": "e 3 sentry",
    "category": "Other",
    "country": "United States"
+  },
+  "d817f1167b951393": {
+   "t": 1798275951.3032906,
+   "status": "posted",
+   "kind": "news",
+   "source": "Defence Blog",
+   "title": "Japan revives Type 10 tank purchases after fatal shell blast",
+   "link": "https://defence-blog.com/japan-revives-type-10-tank-purchases-after-fatal-shell-blast/",
+   "headline": "Japan Revives Type 10 Tank Purchases After Shell Blast Investigation",
+   "system": "type 10",
+   "category": "Armored Vehicles",
+   "country": "Japan"
   }
  },
  "recent": [
@@ -707,6 +719,10 @@
   {
    "s": "e 3 sentry",
    "t": 1798272396.6224923
+  },
+  {
+   "s": "type 10",
+   "t": 1798275951.3032906
   }
  ],
  "quizzes": [
