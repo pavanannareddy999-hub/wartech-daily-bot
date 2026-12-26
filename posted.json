@@ -665,6 +665,16 @@
    "system": "maws",
    "category": "Electronic Warfare",
    "country": "India"
+  },
+  "gun-cart-762-51-1798284837": {
+   "t": 1798284837.8729632,
+   "status": "posted",
+   "kind": "gun",
+   "title": "7.62\u00d751mm NATO: Standard NATO Rifle Cartridge",
+   "headline": "7.62\u00d751mm NATO: Standard NATO Rifle Cartridge",
+   "link": "https://en.wikipedia.org/wiki/7.62%C3%9751mm_NATO",
+   "category": "Ammunition",
+   "country": "United States/Belgium"
   }
  },
  "recent": [
@@ -768,7 +778,7 @@
  "last_weekly": {
   "stats": 1797960259.1615815,
   "bomb": 1798227283.0837336,
-  "gun": 1798198386.98185,
+  "gun": 1798284837.8741195,
   "compare": 1798053353.9774935,
   "glossary": 1798093936.4868042,
   "thisday": 1798102891.5665438,
@@ -784,7 +794,8 @@
  "daily_gun": [
   "cart-556",
   "tavor",
-  "at4"
+  "at4",
+  "cart-762-51"
  ],
  "whatsapp": {
   "date": "2026-12-26",
