@@ -707,6 +707,16 @@
    "system": "augmented reality maintenance system",
    "category": "Naval Systems",
    "country": "United States"
+  },
+  "bomb-m72-law-1798313687": {
+   "t": 1798313687.675773,
+   "status": "posted",
+   "kind": "bomb",
+   "title": "M72 LAW: Man-Portable Disposable Anti-Tank Weapon",
+   "headline": "M72 LAW: Man-Portable Disposable Anti-Tank Weapon",
+   "link": "https://en.wikipedia.org/wiki/M72_LAW",
+   "category": "Bombs & Munitions",
+   "country": "United States"
   }
  },
  "recent": [
@@ -813,7 +823,7 @@
  ],
  "last_weekly": {
   "stats": 1797960259.1615815,
-  "bomb": 1798227283.0837336,
+  "bomb": 1798313687.6772559,
   "gun": 1798284837.8741195,
   "compare": 1798053353.9774935,
   "glossary": 1798093936.4868042,
@@ -825,7 +835,8 @@
   "blu-109",
   "apkws",
   "mk-48",
-  "gbu-57"
+  "gbu-57",
+  "m72-law"
  ],
  "daily_gun": [
   "cart-556",
