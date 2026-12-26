@@ -653,6 +653,18 @@
    "system": "type 10",
    "category": "Armored Vehicles",
    "country": "Japan"
+  },
+  "9dcc630646fa34a8": {
+   "t": 1798283149.799491,
+   "status": "posted",
+   "kind": "news",
+   "source": "idrw (India)",
+   "title": "DRDO\u2019s IRDE Seeks Feasibility Report for Aircraft MAWS",
+   "link": "https://idrw.org/drdo-maws-fighter-aircraft-integration-feasibility-study/",
+   "headline": "DRDO Seeks Feasibility Study for Aircraft Missile Approach Warning System",
+   "system": "maws",
+   "category": "Electronic Warfare",
+   "country": "India"
   }
  },
  "recent": [
@@ -723,6 +735,10 @@
   {
    "s": "type 10",
    "t": 1798275951.3032906
+  },
+  {
+   "s": "maws",
+   "t": 1798283149.799491
   }
  ],
  "quizzes": [
