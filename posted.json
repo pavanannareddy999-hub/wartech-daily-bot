@@ -691,13 +691,25 @@
    "system": "high endurance autonomous underwater vehicle",
    "category": "Drones & UAVs",
    "country": "India"
+  },
+  "0cc47f07fe42d3b8": {
+   "t": 1798297549.424101,
+   "status": "skipped-irrelevant"
+  },
+  "47b85fa7cdd93c14": {
+   "t": 1798297608.7571948,
+   "status": "posted",
+   "kind": "news",
+   "source": "The Defense Post",
+   "title": "Smart Glasses Let Shore Experts Help Fix US Warship at Sea",
+   "link": "https://thedefensepost.com/2026/12/26/smart-glasses-let-shore-experts-help-fix-us-warship-at-sea/",
+   "headline": "US Navy Uses ARMS Smart Glasses for Warship Repairs at Sea",
+   "system": "augmented reality maintenance system",
+   "category": "Naval Systems",
+   "country": "United States"
   }
  },
  "recent": [
-  {
-   "s": "mq 25a stingray",
-   "t": 1798031151.7711813
-  },
   {
    "s": "starlink",
    "t": 1798081673.804323
@@ -769,6 +781,10 @@
   {
    "s": "high endurance autonomous underwater vehicle",
    "t": 1798286951.0355492
+  },
+  {
+   "s": "augmented reality maintenance system",
+   "t": 1798297608.7571948
   }
  ],
  "quizzes": [
@@ -821,17 +837,14 @@
   "date": "2026-12-26",
   "sent": [
    0,
-   1
+   1,
+   2
   ],
   "last": {
-   "text": "\ud83c\udfaf *U.S. Air Force E-3 Sentry AWACS Operates Off Florida Coast*\n\nA U.S. Air Force E-3 Sentry AWACS aircraft flew off the South Florida coast alongside a KC-135 Stratotanker. The E-3 Sentry operates as a flying command post with radar capable of tracking targets more than 400 km away. The flights occurred during U.S. military training in the region.\n\n\u25aa\ufe0f Radar range: more than 400 km\n\u25aa\ufe0f E-3 altitude: about 9,100 m\n\u25aa\ufe0f KC-135 altitude: about 7,000 m\n\n\ud83d\udd17 Source: Defence Blog\nhttps://defence-blog.com/u-s-air-force-awacs-plane-circles-off-florida-amid-cuba-tension/\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
-   "headline": "U.S. Air Force E-3 Sentry AWACS Operates Off Florida Coast",
-   "category": "Other",
-   "specs": [
-    "Radar range: more than 400 km",
-    "E-3 altitude: about 9,100 m",
-    "KC-135 altitude: about 7,000 m"
-   ]
+   "text": "\u2693 *US Navy Uses ARMS Smart Glasses for Warship Repairs at Sea*\n\nSailors aboard the destroyer USS Frank E. Petersen Jr. used the Augmented Reality Maintenance System (ARMS) to restore critical combat systems while deployed. The technology enabled shore-based experts to view what sailors saw in real time during Operation Epic Fury.\n\n\ud83d\udd17 Source: The Defense Post\nhttps://thedefensepost.com/2026/12/26/smart-glasses-let-shore-experts-help-fix-us-warship-at-sea/\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
+   "headline": "US Navy Uses ARMS Smart Glasses for Warship Repairs at Sea",
+   "category": "Naval Systems",
+   "specs": []
   }
  },
  "alerts": {
