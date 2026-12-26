@@ -675,6 +675,22 @@
    "link": "https://en.wikipedia.org/wiki/7.62%C3%9751mm_NATO",
    "category": "Ammunition",
    "country": "United States/Belgium"
+  },
+  "9d63ebb34019e193": {
+   "t": 1798286756.587611,
+   "status": "skipped-uncorroborated"
+  },
+  "37359534c4e9d42f": {
+   "t": 1798286951.0355492,
+   "status": "posted",
+   "kind": "news",
+   "source": "The Defense Post",
+   "title": "India\u2019s Long-Endurance Underwater Drone Finds Targets in Arabian Sea Dive Trials",
+   "link": "https://thedefensepost.com/2026/12/25/indias-long-endurance-underwater-drone-finds-targets-in-arabian-sea-dive-trials/",
+   "headline": "India Tests Long-Endurance Autonomous Underwater Drone",
+   "system": "high endurance autonomous underwater vehicle",
+   "category": "Drones & UAVs",
+   "country": "India"
   }
  },
  "recent": [
@@ -749,6 +765,10 @@
   {
    "s": "maws",
    "t": 1798283149.799491
+  },
+  {
+   "s": "high endurance autonomous underwater vehicle",
+   "t": 1798286951.0355492
   }
  ],
  "quizzes": [
