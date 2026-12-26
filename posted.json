@@ -613,13 +613,21 @@
    "link": "https://en.wikipedia.org/wiki/GBU-57A/B_MOP",
    "category": "Bombs & Munitions",
    "country": "United States"
+  },
+  "a1e30ae361c85dc6": {
+   "t": 1798253384.3359482,
+   "status": "posted",
+   "kind": "news",
+   "source": "The Defense Post",
+   "title": "Inside the Baltic Defense Line, NATO\u2019s Fortified Eastern Border",
+   "link": "https://thedefensepost.com/2026/12/25/inside-the-baltic-defense-line-natos-fortified-eastern-border/",
+   "headline": "Estonia, Latvia, and Lithuania Build the Fortified Baltic Defense Line",
+   "system": "baltic defense line",
+   "category": "Other",
+   "country": "Estonia, Latvia, Lithuania"
   }
  },
  "recent": [
-  {
-   "s": "x bat",
-   "t": 1797991550.5328028
-  },
   {
    "s": "jalasimha",
    "t": 1798005953.9448874
@@ -683,6 +691,10 @@
   {
    "s": "kh 101",
    "t": 1798218932.1168005
+  },
+  {
+   "s": "baltic defense line",
+   "t": 1798253384.3359482
   }
  ],
  "quizzes": [
@@ -730,21 +742,19 @@
   "at4"
  ],
  "whatsapp": {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "sent": [
-   0,
-   1,
-   2
+   0
   ],
   "last": {
-   "text": "\u2708\ufe0f *KAAN-1 stealth fighter prototype completes first flight*\n\nT\u00fcrkiye's KAAN-1 stealth fighter prototype successfully completed its first 15-minute flight near Ankara. Built by Turkish Aerospace Industries, the twin-engine jet serves as the basis for serial production to replace aging F-16s. The first production aircraft will be powered by General Electric F110 engines while T\u00fcrkiye develops the domestic TF35000 engine.\n\n\u25aa\ufe0f Flight duration: 15 minutes\n\u25aa\ufe0f Altitude: about 3,000 m (10,000 feet)\n\u25aa\ufe0f Speed: 426 km/h (265 mph)\n\u25aa\ufe0f Engine: General Electric F110\n\n\ud83d\udd17 Source: Defence Blog\nhttps://defence-blog.com/kaan-1-stealth-fighter-makes-first-flight-near-ankara/\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
-   "headline": "KAAN-1 stealth fighter prototype completes first flight",
-   "category": "Fighter & Combat Jets",
+   "text": "\ud83c\udfaf *Estonia, Latvia, and Lithuania Build the Fortified Baltic Defense Line*\n\nEstonia, Latvia, and Lithuania are constructing the Baltic Defense Line along their borders with Russia and Belarus. The network incorporates concrete bunkers, anti-tank ditches, dragon's teeth obstacles, and counter-mobility supply depots. Each nation funds and builds its own section aligned with NATO forward defense plans.\n\n\u25aa\ufe0f Bunker size: about 35 square meters\n\u25aa\ufe0f Bunker capacity: 10 soldiers\n\u25aa\ufe0f Bunker module weight: up to 10 tons\n\u25aa\ufe0f Dragon's teeth weight (Latvia): 1.5 tonnes\n\n\ud83d\udd17 Source: The Defense Post\nhttps://thedefensepost.com/2026/12/25/inside-the-baltic-defense-line-natos-fortified-eastern-border/\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
+   "headline": "Estonia, Latvia, and Lithuania Build the Fortified Baltic Defense Line",
+   "category": "Other",
    "specs": [
-    "Flight duration: 15 minutes",
-    "Altitude: about 3,000 m (10,000 feet)",
-    "Speed: 426 km/h (265 mph)",
-    "Engine: General Electric F110"
+    "Bunker size: about 35 square meters",
+    "Bunker capacity: 10 soldiers",
+    "Bunker module weight: up to 10 tons",
+    "Dragon's teeth weight (Latvia): 1.5 tonnes"
    ]
   }
  },
