@@ -625,17 +625,25 @@
    "system": "baltic defense line",
    "category": "Other",
    "country": "Estonia, Latvia, Lithuania"
+  },
+  "d8514768a0e73648": {
+   "t": 1798272347.0100098,
+   "status": "skipped-uncorroborated"
+  },
+  "aa3cf62d0a3e3ac5": {
+   "t": 1798272396.6224923,
+   "status": "posted",
+   "kind": "news",
+   "source": "Defence Blog",
+   "title": "U.S. Air Force AWACS plane circles off Florida amid Cuba tension",
+   "link": "https://defence-blog.com/u-s-air-force-awacs-plane-circles-off-florida-amid-cuba-tension/",
+   "headline": "U.S. Air Force E-3 Sentry AWACS Operates Off Florida Coast",
+   "system": "e 3 sentry",
+   "category": "Other",
+   "country": "United States"
   }
  },
  "recent": [
-  {
-   "s": "jalasimha",
-   "t": 1798005953.9448874
-  },
-  {
-   "s": "dragon cart",
-   "t": 1798009549.3149428
-  },
   {
    "s": "mq 25a stingray",
    "t": 1798031151.7711813
@@ -695,6 +703,10 @@
   {
    "s": "baltic defense line",
    "t": 1798253384.3359482
+  },
+  {
+   "s": "e 3 sentry",
+   "t": 1798272396.6224923
   }
  ],
  "quizzes": [
@@ -745,17 +757,17 @@
  "whatsapp": {
   "date": "2026-12-26",
   "sent": [
-   0
+   0,
+   1
   ],
   "last": {
-   "text": "\ud83c\udfaf *Estonia, Latvia, and Lithuania Build the Fortified Baltic Defense Line*\n\nEstonia, Latvia, and Lithuania are constructing the Baltic Defense Line along their borders with Russia and Belarus. The network incorporates concrete bunkers, anti-tank ditches, dragon's teeth obstacles, and counter-mobility supply depots. Each nation funds and builds its own section aligned with NATO forward defense plans.\n\n\u25aa\ufe0f Bunker size: about 35 square meters\n\u25aa\ufe0f Bunker capacity: 10 soldiers\n\u25aa\ufe0f Bunker module weight: up to 10 tons\n\u25aa\ufe0f Dragon's teeth weight (Latvia): 1.5 tonnes\n\n\ud83d\udd17 Source: The Defense Post\nhttps://thedefensepost.com/2026/12/25/inside-the-baltic-defense-line-natos-fortified-eastern-border/\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
-   "headline": "Estonia, Latvia, and Lithuania Build the Fortified Baltic Defense Line",
+   "text": "\ud83c\udfaf *U.S. Air Force E-3 Sentry AWACS Operates Off Florida Coast*\n\nA U.S. Air Force E-3 Sentry AWACS aircraft flew off the South Florida coast alongside a KC-135 Stratotanker. The E-3 Sentry operates as a flying command post with radar capable of tracking targets more than 400 km away. The flights occurred during U.S. military training in the region.\n\n\u25aa\ufe0f Radar range: more than 400 km\n\u25aa\ufe0f E-3 altitude: about 9,100 m\n\u25aa\ufe0f KC-135 altitude: about 7,000 m\n\n\ud83d\udd17 Source: Defence Blog\nhttps://defence-blog.com/u-s-air-force-awacs-plane-circles-off-florida-amid-cuba-tension/\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
+   "headline": "U.S. Air Force E-3 Sentry AWACS Operates Off Florida Coast",
    "category": "Other",
    "specs": [
-    "Bunker size: about 35 square meters",
-    "Bunker capacity: 10 soldiers",
-    "Bunker module weight: up to 10 tons",
-    "Dragon's teeth weight (Latvia): 1.5 tonnes"
+    "Radar range: more than 400 km",
+    "E-3 altitude: about 9,100 m",
+    "KC-135 altitude: about 7,000 m"
    ]
   }
  },
