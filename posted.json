@@ -789,6 +789,16 @@
    "system": "su 30mki",
    "category": "Fighter & Combat Jets",
    "country": "India"
+  },
+  "gun-mp7-1798371277": {
+   "t": 1798371277.3293216,
+   "status": "posted",
+   "kind": "gun",
+   "title": "Heckler & Koch MP7: Personal Defense Weapon",
+   "headline": "Heckler & Koch MP7: Personal Defense Weapon",
+   "link": "https://en.wikipedia.org/wiki/Heckler_%26_Koch_MP7",
+   "category": "Small Arms",
+   "country": "Germany"
   }
  },
  "recent": [
@@ -897,7 +907,7 @@
  "last_weekly": {
   "stats": 1797960259.1615815,
   "bomb": 1798313687.6772559,
-  "gun": 1798284837.8741195,
+  "gun": 1798371277.3308923,
   "compare": 1798053353.9774935,
   "glossary": 1798093936.4868042,
   "thisday": 1798362106.8578713,
@@ -916,7 +926,8 @@
   "cart-556",
   "tavor",
   "at4",
-  "cart-762-51"
+  "cart-762-51",
+  "mp7"
  ],
  "whatsapp": {
   "date": "2026-12-27",
