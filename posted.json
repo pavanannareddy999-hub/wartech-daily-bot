@@ -777,6 +777,18 @@
    "link": "https://en.wikipedia.org/wiki/December_27",
    "category": "History",
    "country": ""
+  },
+  "6997969daca79764": {
+   "t": 1798362352.2271538,
+   "status": "posted",
+   "kind": "news",
+   "source": "idrw (India)",
+   "title": "From Reactive Repairs to Predictive Power: The IAF\u2019s AI Maintenance Revolution for Su-30MKI, Tejas and AMCA",
+   "link": "https://idrw.org/iaf-ai-predictive-maintenance-su30mki-tejas-amca/",
+   "headline": "IAF partners with IIT Bombay for AI-driven predictive maintenance on Su-30MKI",
+   "system": "su 30mki",
+   "category": "Fighter & Combat Jets",
+   "country": "India"
   }
  },
  "recent": [
@@ -851,6 +863,10 @@
   {
    "s": "akinci",
    "t": 1798358852.5894945
+  },
+  {
+   "s": "su 30mki",
+   "t": 1798362352.2271538
   }
  ],
  "quizzes": [
