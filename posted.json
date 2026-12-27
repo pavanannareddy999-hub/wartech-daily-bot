@@ -823,6 +823,16 @@
    "system": "brahmos",
    "category": "Missiles",
    "country": "India, Russia"
+  },
+  "bomb-aasm-1798400060": {
+   "t": 1798400060.3682985,
+   "status": "posted",
+   "kind": "bomb",
+   "title": "AASM Hammer: French Air-to-Surface Smart Weapon",
+   "headline": "AASM Hammer: French Air-to-Surface Smart Weapon",
+   "link": "https://en.wikipedia.org/wiki/Armement_Air-Sol_Modulaire",
+   "category": "Bombs & Munitions",
+   "country": "France"
   }
  },
  "recent": [
@@ -926,7 +936,7 @@
  ],
  "last_weekly": {
   "stats": 1797960259.1615815,
-  "bomb": 1798313687.6772559,
+  "bomb": 1798400060.3693044,
   "gun": 1798371277.3308923,
   "compare": 1798053353.9774935,
   "glossary": 1798093936.4868042,
@@ -941,7 +951,8 @@
   "apkws",
   "mk-48",
   "gbu-57",
-  "m72-law"
+  "m72-law",
+  "aasm"
  ],
  "daily_gun": [
   "cart-556",
