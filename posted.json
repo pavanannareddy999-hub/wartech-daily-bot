@@ -751,17 +751,25 @@
    "link": "https://en.wikipedia.org/wiki/Northrop_B-2_Spirit",
    "category": "Fighter & Combat Jets",
    "country": "USA"
+  },
+  "b6c67ecaf59e2097": {
+   "t": 1798358763.747718,
+   "status": "skipped-ungrounded"
+  },
+  "77e9043495caaa96": {
+   "t": 1798358852.5894945,
+   "status": "posted",
+   "kind": "news",
+   "source": "The Defense Post",
+   "title": "Turkey\u2019s Akinci Drone Hits Target in First SOM-B1 Cruise Missile Firing",
+   "link": "https://thedefensepost.com/2026/12/26/turkeys-akinci-drone-hits-target-in-first-som-b1-cruise-missile-firing/",
+   "headline": "Turkey\u2019s Akinci Drone Fires Sahin-SOM-B1 Cruise Missile in First Test",
+   "system": "akinci",
+   "category": "Drones & UAVs",
+   "country": "Turkey"
   }
  },
  "recent": [
-  {
-   "s": "v bat",
-   "t": 1798088747.0339215
-  },
-  {
-   "s": "wzt 3",
-   "t": 1798099551.9914608
-  },
   {
    "s": "k9",
    "t": 1798114095.373598
@@ -829,6 +837,10 @@
   {
    "s": "airborne missile protection system",
    "t": 1798344442.2481835
+  },
+  {
+   "s": "akinci",
+   "t": 1798358852.5894945
   }
  ],
  "quizzes": [
@@ -883,15 +895,14 @@
  "whatsapp": {
   "date": "2026-12-27",
   "sent": [
-   0
+   0,
+   1
   ],
   "last": {
-   "text": "\ud83c\udfaf *Ondas Secures $60M Contract for NATO Surveillance Aircraft*\n\nOndas subsidiary BIRD Aerosystems won an approximately $60 million contract from a European NATO member for specially configured mission aircraft. The aircraft will feature ISR sensor suites and BIRD's DIRCM-based Airborne Missile Protection System. BIRD will handle full lifecycle design, integration, certification, and support.\n\n\u25aa\ufe0f Contract value: $60 million (\u20ac55 million)\n\n\ud83d\udd17 Source: Airforce Technology\nhttps://www.airforce-technology.com/news/ondas-nato-contract-surveillance-aircraft/\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
-   "headline": "Ondas Secures $60M Contract for NATO Surveillance Aircraft",
-   "category": "Other",
-   "specs": [
-    "Contract value: $60 million (\u20ac55 million)"
-   ]
+   "text": "\ud83d\udef8 *Turkey\u2019s Akinci Drone Fires Sahin-SOM-B1 Cruise Missile in First Test*\n\nTurkey\u2019s Akinci combat drone hit its designated target during its first firing of the Sahin-SOM-B1 cruise missile, according to Baykar. The drone flew from Corlu to the Karapinar firing range in Konya before returning to base. The missile was developed by TUBITAK SAGE and Roketsan.\n\n\ud83d\udd17 Source: The Defense Post\nhttps://thedefensepost.com/2026/12/26/turkeys-akinci-drone-hits-target-in-first-som-b1-cruise-missile-firing/\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
+   "headline": "Turkey\u2019s Akinci Drone Fires Sahin-SOM-B1 Cruise Missile in First Test",
+   "category": "Drones & UAVs",
+   "specs": []
   }
  },
  "alerts": {
