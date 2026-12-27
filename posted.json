@@ -811,13 +811,21 @@
    "system": "litavr interceptor",
    "category": "Drones & UAVs",
    "country": "Ukraine"
+  },
+  "41872ef2c495d72d": {
+   "t": 1798387552.1984465,
+   "status": "posted",
+   "kind": "news",
+   "source": "idrw (India)",
+   "title": "BrahMos May Not Fit Thailand\u2019s Current Maritime Priorities : Local Media",
+   "link": "https://idrw.org/thailand-brahmos-missile-interest-coastal-defence/",
+   "headline": "Thailand Shows Limited Interest in Acquiring BrahMos Missile System",
+   "system": "brahmos",
+   "category": "Missiles",
+   "country": "India, Russia"
   }
  },
  "recent": [
-  {
-   "s": "ghatak ucav",
-   "t": 1798124751.4989614
-  },
   {
    "s": "j 10ce",
    "t": 1798171681.241697
@@ -885,6 +893,10 @@
   {
    "s": "litavr interceptor",
    "t": 1798381172.9180028
+  },
+  {
+   "s": "brahmos",
+   "t": 1798387552.1984465
   }
  ],
  "quizzes": [
