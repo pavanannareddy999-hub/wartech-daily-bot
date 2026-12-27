@@ -717,13 +717,33 @@
    "link": "https://en.wikipedia.org/wiki/M72_LAW",
    "category": "Bombs & Munitions",
    "country": "United States"
+  },
+  "1b0eec1f6564b2b6": {
+   "t": 1798344354.550959,
+   "status": "skipped-uncorroborated"
+  },
+  "0ac2bb6967713831": {
+   "t": 1798344419.8661425,
+   "status": "skipped-irrelevant"
+  },
+  "6ef225bede72d1aa": {
+   "t": 1798344432.4274426,
+   "status": "skipped-irrelevant"
+  },
+  "d3c40fec995d2e65": {
+   "t": 1798344442.2481835,
+   "status": "posted",
+   "kind": "news",
+   "source": "Airforce Technology",
+   "title": "Ondas wins $60m Nato member contract for surveillance aircraft",
+   "link": "https://www.airforce-technology.com/news/ondas-nato-contract-surveillance-aircraft/",
+   "headline": "Ondas Secures $60M Contract for NATO Surveillance Aircraft",
+   "system": "airborne missile protection system",
+   "category": "Other",
+   "country": "United States"
   }
  },
  "recent": [
-  {
-   "s": "starlink",
-   "t": 1798081673.804323
-  },
   {
    "s": "v bat",
    "t": 1798088747.0339215
@@ -795,6 +815,10 @@
   {
    "s": "augmented reality maintenance system",
    "t": 1798297608.7571948
+  },
+  {
+   "s": "airborne missile protection system",
+   "t": 1798344442.2481835
   }
  ],
  "quizzes": [
@@ -845,17 +869,17 @@
   "cart-762-51"
  ],
  "whatsapp": {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "sent": [
-   0,
-   1,
-   2
+   0
   ],
   "last": {
-   "text": "\u2693 *US Navy Uses ARMS Smart Glasses for Warship Repairs at Sea*\n\nSailors aboard the destroyer USS Frank E. Petersen Jr. used the Augmented Reality Maintenance System (ARMS) to restore critical combat systems while deployed. The technology enabled shore-based experts to view what sailors saw in real time during Operation Epic Fury.\n\n\ud83d\udd17 Source: The Defense Post\nhttps://thedefensepost.com/2026/12/26/smart-glasses-let-shore-experts-help-fix-us-warship-at-sea/\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
-   "headline": "US Navy Uses ARMS Smart Glasses for Warship Repairs at Sea",
-   "category": "Naval Systems",
-   "specs": []
+   "text": "\ud83c\udfaf *Ondas Secures $60M Contract for NATO Surveillance Aircraft*\n\nOndas subsidiary BIRD Aerosystems won an approximately $60 million contract from a European NATO member for specially configured mission aircraft. The aircraft will feature ISR sensor suites and BIRD's DIRCM-based Airborne Missile Protection System. BIRD will handle full lifecycle design, integration, certification, and support.\n\n\u25aa\ufe0f Contract value: $60 million (\u20ac55 million)\n\n\ud83d\udd17 Source: Airforce Technology\nhttps://www.airforce-technology.com/news/ondas-nato-contract-surveillance-aircraft/\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
+   "headline": "Ondas Secures $60M Contract for NATO Surveillance Aircraft",
+   "category": "Other",
+   "specs": [
+    "Contract value: $60 million (\u20ac55 million)"
+   ]
   }
  },
  "alerts": {
