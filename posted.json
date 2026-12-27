@@ -741,6 +741,16 @@
    "system": "airborne missile protection system",
    "category": "Other",
    "country": "United States"
+  },
+  "profile-b-2-1798347668": {
+   "t": 1798347668.0705793,
+   "status": "posted",
+   "kind": "profile",
+   "title": "B-2 Spirit: Stealth Strategic Heavy Bomber",
+   "headline": "B-2 Spirit: Stealth Strategic Heavy Bomber",
+   "link": "https://en.wikipedia.org/wiki/Northrop_B-2_Spirit",
+   "category": "Fighter & Combat Jets",
+   "country": "USA"
   }
  },
  "recent": [
@@ -833,7 +843,8 @@
   "typhoon",
   "m777",
   "leopard-2",
-  "iskander"
+  "iskander",
+  "b-2"
  ],
  "compares": [
   "f-16|j-20",
@@ -853,7 +864,8 @@
   "glossary": 1798093936.4868042,
   "thisday": 1798102891.5665438,
   "quiz": 1798201904.761433,
-  "digest": 1798259439.7318535
+  "digest": 1798259439.7318535,
+  "profile": 1798347668.0720391
  },
  "daily_bomb": [
   "blu-109",
