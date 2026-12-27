@@ -799,17 +799,21 @@
    "link": "https://en.wikipedia.org/wiki/Heckler_%26_Koch_MP7",
    "category": "Small Arms",
    "country": "Germany"
+  },
+  "23f3fd7c5a801e72": {
+   "t": 1798381172.9180028,
+   "status": "posted",
+   "kind": "news",
+   "source": "The Defense Post",
+   "title": "Ukrainian LITAVR Interceptor Downs Jet-Powered Geran-5 Flying at 420 Km Per Hour",
+   "link": "https://thedefensepost.com/2026/12/27/ukrainian-litavr-interceptor-downs-jet-powered-geran-5-flying-at-420-km-per-hour/",
+   "headline": "Ukrainian LITAVR Interceptor Downs Jet-Powered Geran-5",
+   "system": "litavr interceptor",
+   "category": "Drones & UAVs",
+   "country": "Ukraine"
   }
  },
  "recent": [
-  {
-   "s": "k9",
-   "t": 1798114095.373598
-  },
-  {
-   "s": "ins amini",
-   "t": 1798121263.0309546
-  },
   {
    "s": "ghatak ucav",
    "t": 1798124751.4989614
@@ -877,6 +881,10 @@
   {
    "s": "su 30mki",
    "t": 1798362352.2271538
+  },
+  {
+   "s": "litavr interceptor",
+   "t": 1798381172.9180028
   }
  ],
  "quizzes": [
@@ -933,13 +941,17 @@
   "date": "2026-12-27",
   "sent": [
    0,
-   1
+   1,
+   2
   ],
   "last": {
-   "text": "\ud83d\udef8 *Turkey\u2019s Akinci Drone Fires Sahin-SOM-B1 Cruise Missile in First Test*\n\nTurkey\u2019s Akinci combat drone hit its designated target during its first firing of the Sahin-SOM-B1 cruise missile, according to Baykar. The drone flew from Corlu to the Karapinar firing range in Konya before returning to base. The missile was developed by TUBITAK SAGE and Roketsan.\n\n\ud83d\udd17 Source: The Defense Post\nhttps://thedefensepost.com/2026/12/26/turkeys-akinci-drone-hits-target-in-first-som-b1-cruise-missile-firing/\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
-   "headline": "Turkey\u2019s Akinci Drone Fires Sahin-SOM-B1 Cruise Missile in First Test",
+   "text": "\ud83d\udef8 *Ukrainian LITAVR Interceptor Downs Jet-Powered Geran-5*\n\nA Ukrainian brigade used a LITAVR interceptor to shoot down a Russian jet-powered Geran-5 attack drone. According to the drone's maker, F-Drones, the target was flying at 420 kilometers per hour at an altitude of about 2 kilometers.\n\n\u25aa\ufe0f Speed: 420 kilometers per hour\n\u25aa\ufe0f Altitude: about 2 kilometers\n\n\ud83d\udd17 Source: The Defense Post\nhttps://thedefensepost.com/2026/12/27/ukrainian-litavr-interceptor-downs-jet-powered-geran-5-flying-at-420-km-per-hour/\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
+   "headline": "Ukrainian LITAVR Interceptor Downs Jet-Powered Geran-5",
    "category": "Drones & UAVs",
-   "specs": []
+   "specs": [
+    "Speed: 420 kilometers per hour",
+    "Altitude: about 2 kilometers"
+   ]
   }
  },
  "alerts": {
