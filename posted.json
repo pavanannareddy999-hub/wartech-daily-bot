@@ -865,13 +865,29 @@
    "system": "tejas mk2",
    "category": "Fighter & Combat Jets",
    "country": "India"
+  },
+  "44ab6c9e3150443a": {
+   "t": 1798452347.8764641,
+   "status": "skipped-irrelevant"
+  },
+  "f18e9088a85cd4b6": {
+   "t": 1798452475.4493787,
+   "status": "skipped-irrelevant"
+  },
+  "f9a8904849e78bf0": {
+   "t": 1798452484.9456375,
+   "status": "posted",
+   "kind": "news",
+   "source": "Defence Blog",
+   "title": "Turkish ship-hunting ballistic missile passes key test",
+   "link": "https://defence-blog.com/turkish-ship-hunting-ballistic-missile-passes-key-test/",
+   "headline": "Turkish Tayfun Block-2 and Block-3 Missiles Complete Acceptance Tests",
+   "system": "tayfun",
+   "category": "Missiles",
+   "country": "T\u00fcrkiye"
   }
  },
  "recent": [
-  {
-   "s": "e blanks",
-   "t": 1798192986.0254285
-  },
   {
    "s": "kaan 1",
    "t": 1798204057.436214
@@ -935,6 +951,10 @@
   {
    "s": "tejas mk2",
    "t": 1798445276.7216082
+  },
+  {
+   "s": "tayfun",
+   "t": 1798452484.9456375
   }
  ],
  "quizzes": [
