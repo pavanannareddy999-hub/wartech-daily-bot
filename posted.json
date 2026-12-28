@@ -845,17 +845,29 @@
    "system": "agm 88g aargm er",
    "category": "Electronic Warfare",
    "country": "United States, Italy, Germany, Australia"
+  },
+  "10d7c5620e020d89": {
+   "t": 1798445150.6334243,
+   "status": "skipped-irrelevant"
+  },
+  "3e8a6be28e76f01b": {
+   "t": 1798445240.8024764,
+   "status": "skipped-irrelevant"
+  },
+  "2aa4ec122e1c1bfe": {
+   "t": 1798445276.7216082,
+   "status": "posted",
+   "kind": "news",
+   "source": "idrw (India)",
+   "title": "Aero India 2027: Tata Elxsi get Contract to manufacture Tejas Mk2 Model",
+   "link": "https://idrw.org/tata-elxsi-iaf-mk2-full-scale-model-aero-india-2027/",
+   "headline": "Tata Elxsi Awarded Contract for Full-Scale Tejas Mk2 Display Model",
+   "system": "tejas mk2",
+   "category": "Fighter & Combat Jets",
+   "country": "India"
   }
  },
  "recent": [
-  {
-   "s": "sdp 1 pontoon",
-   "t": 1798175152.1272128
-  },
-  {
-   "s": "yak 130m",
-   "t": 1798185948.9123712
-  },
   {
    "s": "e blanks",
    "t": 1798192986.0254285
@@ -919,6 +931,10 @@
   {
    "s": "agm 88g aargm er",
    "t": 1798434352.0259852
+  },
+  {
+   "s": "tejas mk2",
+   "t": 1798445276.7216082
   }
  ],
  "quizzes": [
@@ -976,14 +992,16 @@
  "whatsapp": {
   "date": "2026-12-28",
   "sent": [
-   0
+   0,
+   1
   ],
   "last": {
-   "text": "\ud83d\udcf6 *Evolution of Air Force Suppression of Enemy Air Defenses (SEAD) Systems*\n\nSuppression of enemy air defenses relies on specialized aircraft, jamming pods, and anti-radiation missiles like the AGM-88G AARGM-ER. Air forces are transitioning SEAD duties from legacy platforms like Italy's Tornado ECR to stealth fighters like the F-35A. Multiple nations are acquiring advanced anti-radiation missiles and upgraded electronic warfare suites to enhance airborne suppression capabilities.\n\n\u25aa\ufe0f AGM-88G AARGM-ER range: Roughly double the range of its predecessor\n\n\ud83d\udd17 Source: The Defense Post\nhttps://thedefensepost.com/2026/12/27/how-do-air-forces-suppress-enemy-air-defenses/\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
-   "headline": "Evolution of Air Force Suppression of Enemy Air Defenses (SEAD) Systems",
-   "category": "Electronic Warfare",
+   "text": "\u2708\ufe0f *Tata Elxsi Awarded Contract for Full-Scale Tejas Mk2 Display Model*\n\nTata Elxsi has secured an ADA contract worth approximately \u20b94.79 crore to build a full-scale 1:1 display model of the Tejas Mk2 aircraft for Aero India 2027. Meanwhile, the full-scale Tejas Mk2 prototype is near completion in Bengaluru and will begin ground trials soon.\n\n\u25aa\ufe0f Model scale: 1:1\n\u25aa\ufe0f Delivery period: 60 days\n\n\ud83d\udd17 Source: idrw (India)\nhttps://idrw.org/tata-elxsi-iaf-mk2-full-scale-model-aero-india-2027/\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
+   "headline": "Tata Elxsi Awarded Contract for Full-Scale Tejas Mk2 Display Model",
+   "category": "Fighter & Combat Jets",
    "specs": [
-    "AGM-88G AARGM-ER range: Roughly double the range of its predecessor"
+    "Model scale: 1:1",
+    "Delivery period: 60 days"
    ]
   }
  },
