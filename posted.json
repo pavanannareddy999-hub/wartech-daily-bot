@@ -833,13 +833,21 @@
    "link": "https://en.wikipedia.org/wiki/Armement_Air-Sol_Modulaire",
    "category": "Bombs & Munitions",
    "country": "France"
+  },
+  "6556675025a1bb4a": {
+   "t": 1798434352.0259852,
+   "status": "posted",
+   "kind": "news",
+   "source": "The Defense Post",
+   "title": "How Do Air Forces Suppress Enemy Air Defenses?",
+   "link": "https://thedefensepost.com/2026/12/27/how-do-air-forces-suppress-enemy-air-defenses/",
+   "headline": "Evolution of Air Force Suppression of Enemy Air Defenses (SEAD) Systems",
+   "system": "agm 88g aargm er",
+   "category": "Electronic Warfare",
+   "country": "United States, Italy, Germany, Australia"
   }
  },
  "recent": [
-  {
-   "s": "j 10ce",
-   "t": 1798171681.241697
-  },
   {
    "s": "sdp 1 pontoon",
    "t": 1798175152.1272128
@@ -907,6 +915,10 @@
   {
    "s": "brahmos",
    "t": 1798387552.1984465
+  },
+  {
+   "s": "agm 88g aargm er",
+   "t": 1798434352.0259852
   }
  ],
  "quizzes": [
@@ -962,19 +974,16 @@
   "mp7"
  ],
  "whatsapp": {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "sent": [
-   0,
-   1,
-   2
+   0
   ],
   "last": {
-   "text": "\ud83d\udef8 *Ukrainian LITAVR Interceptor Downs Jet-Powered Geran-5*\n\nA Ukrainian brigade used a LITAVR interceptor to shoot down a Russian jet-powered Geran-5 attack drone. According to the drone's maker, F-Drones, the target was flying at 420 kilometers per hour at an altitude of about 2 kilometers.\n\n\u25aa\ufe0f Speed: 420 kilometers per hour\n\u25aa\ufe0f Altitude: about 2 kilometers\n\n\ud83d\udd17 Source: The Defense Post\nhttps://thedefensepost.com/2026/12/27/ukrainian-litavr-interceptor-downs-jet-powered-geran-5-flying-at-420-km-per-hour/\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
-   "headline": "Ukrainian LITAVR Interceptor Downs Jet-Powered Geran-5",
-   "category": "Drones & UAVs",
+   "text": "\ud83d\udcf6 *Evolution of Air Force Suppression of Enemy Air Defenses (SEAD) Systems*\n\nSuppression of enemy air defenses relies on specialized aircraft, jamming pods, and anti-radiation missiles like the AGM-88G AARGM-ER. Air forces are transitioning SEAD duties from legacy platforms like Italy's Tornado ECR to stealth fighters like the F-35A. Multiple nations are acquiring advanced anti-radiation missiles and upgraded electronic warfare suites to enhance airborne suppression capabilities.\n\n\u25aa\ufe0f AGM-88G AARGM-ER range: Roughly double the range of its predecessor\n\n\ud83d\udd17 Source: The Defense Post\nhttps://thedefensepost.com/2026/12/27/how-do-air-forces-suppress-enemy-air-defenses/\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
+   "headline": "Evolution of Air Force Suppression of Enemy Air Defenses (SEAD) Systems",
+   "category": "Electronic Warfare",
    "specs": [
-    "Speed: 420 kilometers per hour",
-    "Altitude: about 2 kilometers"
+    "AGM-88G AARGM-ER range: Roughly double the range of its predecessor"
    ]
   }
  },
