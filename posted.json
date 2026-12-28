@@ -919,6 +919,22 @@
    "system": "tejas mk1a",
    "category": "Fighter & Combat Jets",
    "country": "India"
+  },
+  "1bfef6fdffbe66b4": {
+   "t": 1798473491.5009084,
+   "status": "skipped-irrelevant"
+  },
+  "16c1e64ca54215ae": {
+   "t": 1798473639.1188664,
+   "status": "posted",
+   "kind": "news",
+   "source": "The Defense Post",
+   "title": "US Marines Fly Neros Archer Attack Drones From Amphibious Ship in Pacific",
+   "link": "https://thedefensepost.com/2026/12/28/us-marines-archer-drones/",
+   "headline": "US Marines Fly Neros Archer Attack Drones From Amphibious Ship",
+   "system": "neros archer",
+   "category": "Drones & UAVs",
+   "country": "United States"
   }
  },
  "recent": [
@@ -989,6 +1005,10 @@
   {
    "s": "tejas mk1a",
    "t": 1798470350.1069107
+  },
+  {
+   "s": "neros archer",
+   "t": 1798473639.1188664
   }
  ],
  "quizzes": [
