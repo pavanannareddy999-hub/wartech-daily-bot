@@ -907,17 +907,21 @@
    "system": "uss arkansas ssn 800",
    "category": "Naval Systems",
    "country": "USA"
+  },
+  "aced4e2d34210c60": {
+   "t": 1798470350.1069107,
+   "status": "posted",
+   "kind": "news",
+   "source": "idrw (India)",
+   "title": "HAL\u2019s 2026 Review: Tejas Mk1A, HTT-40 and Dhruv NG",
+   "link": "https://idrw.org/hal-major-achievements-2026-tejas-mk1a-htt40-dhruv-ng/",
+   "headline": "HAL Progresses Tejas Mk1A, HTT-40, and LCH Aircraft Deliveries",
+   "system": "tejas mk1a",
+   "category": "Fighter & Combat Jets",
+   "country": "India"
   }
  },
  "recent": [
-  {
-   "s": "kaan 1",
-   "t": 1798204057.436214
-  },
-  {
-   "s": "kaan",
-   "t": 1798211147.4851925
-  },
   {
    "s": "kh 101",
    "t": 1798218932.1168005
@@ -981,6 +985,10 @@
   {
    "s": "uss arkansas ssn 800",
    "t": 1798463150.7963343
+  },
+  {
+   "s": "tejas mk1a",
+   "t": 1798470350.1069107
   }
  ],
  "quizzes": [
