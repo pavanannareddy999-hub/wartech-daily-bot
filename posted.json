@@ -885,6 +885,16 @@
    "system": "tayfun",
    "category": "Missiles",
    "country": "T\u00fcrkiye"
+  },
+  "gun-g36-1798457697": {
+   "t": 1798457697.4316044,
+   "status": "posted",
+   "kind": "gun",
+   "title": "Heckler & Koch G36: German 5.56\u00d745mm Assault Rifle",
+   "headline": "Heckler & Koch G36: German 5.56\u00d745mm Assault Rifle",
+   "link": "https://en.wikipedia.org/wiki/Heckler_%26_Koch_G36",
+   "category": "Small Arms",
+   "country": "Germany"
   }
  },
  "recent": [
@@ -985,7 +995,7 @@
  "last_weekly": {
   "stats": 1798428657.170827,
   "bomb": 1798400060.3693044,
-  "gun": 1798371277.3308923,
+  "gun": 1798457697.4333887,
   "compare": 1798053353.9774935,
   "glossary": 1798093936.4868042,
   "thisday": 1798362106.8578713,
@@ -1007,7 +1017,8 @@
   "tavor",
   "at4",
   "cart-762-51",
-  "mp7"
+  "mp7",
+  "g36"
  ],
  "whatsapp": {
   "date": "2026-12-28",
