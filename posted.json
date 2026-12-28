@@ -895,6 +895,18 @@
    "link": "https://en.wikipedia.org/wiki/Heckler_%26_Koch_G36",
    "category": "Small Arms",
    "country": "Germany"
+  },
+  "feedbe7a32c747cb": {
+   "t": 1798463150.7963343,
+   "status": "posted",
+   "kind": "news",
+   "source": "Overt Defense",
+   "title": "U.S. Navy Accepts Delivery of Virginia-Class Attack Submarine USS Arkansas (SSN 800)",
+   "link": "https://www.overtdefense.com/2026/12/28/u-s-navy-accepts-delivery-of-virginia-class-attack-submarine-uss-arkansas-ssn-800/",
+   "headline": "U.S. Navy Accepts Delivery of Virginia-Class Submarine USS Arkansas",
+   "system": "uss arkansas ssn 800",
+   "category": "Naval Systems",
+   "country": "USA"
   }
  },
  "recent": [
@@ -965,6 +977,10 @@
   {
    "s": "tayfun",
    "t": 1798452484.9456375
+  },
+  {
+   "s": "uss arkansas ssn 800",
+   "t": 1798463150.7963343
   }
  ],
  "quizzes": [
@@ -1024,15 +1040,18 @@
   "date": "2026-12-28",
   "sent": [
    0,
-   1
+   1,
+   2
   ],
   "last": {
-   "text": "\u2708\ufe0f *Tata Elxsi Awarded Contract for Full-Scale Tejas Mk2 Display Model*\n\nTata Elxsi has secured an ADA contract worth approximately \u20b94.79 crore to build a full-scale 1:1 display model of the Tejas Mk2 aircraft for Aero India 2027. Meanwhile, the full-scale Tejas Mk2 prototype is near completion in Bengaluru and will begin ground trials soon.\n\n\u25aa\ufe0f Model scale: 1:1\n\u25aa\ufe0f Delivery period: 60 days\n\n\ud83d\udd17 Source: idrw (India)\nhttps://idrw.org/tata-elxsi-iaf-mk2-full-scale-model-aero-india-2027/\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
-   "headline": "Tata Elxsi Awarded Contract for Full-Scale Tejas Mk2 Display Model",
-   "category": "Fighter & Combat Jets",
+   "text": "\u2693 *U.S. Navy Accepts Delivery of Virginia-Class Submarine USS Arkansas*\n\nThe U.S. Navy accepted delivery of the Virginia-class fast-attack submarine USS Arkansas (SSN 800) from HII\u2019s Newport News Shipbuilding on December 18. Arkansas completed initial sea trials on December 4 and is planned for commissioning in spring 2027. The submarine features nuclear propulsion, Mk-48 torpedoes, and Tomahawk cruise missiles.\n\n\u25aa\ufe0f Length: roughly 377 feet\n\u25aa\ufe0f Displacement: about 7,800 tons underwater\n\u25aa\ufe0f Speed: above 25 knots\n\u25aa\ufe0f Crew: about 145 sailors\n\n\ud83d\udd17 Source: Overt Defense\nhttps://www.overtdefense.com/2026/12/28/u-s-navy-accepts-delivery-of-virginia-class-attack-submarine-uss-arkansas-ssn-800/\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
+   "headline": "U.S. Navy Accepts Delivery of Virginia-Class Submarine USS Arkansas",
+   "category": "Naval Systems",
    "specs": [
-    "Model scale: 1:1",
-    "Delivery period: 60 days"
+    "Length: roughly 377 feet",
+    "Displacement: about 7,800 tons underwater",
+    "Speed: above 25 knots",
+    "Crew: about 145 sailors"
    ]
   }
  },
