@@ -935,6 +935,16 @@
    "system": "neros archer",
    "category": "Drones & UAVs",
    "country": "United States"
+  },
+  "bomb-gbu-43-1798486453": {
+   "t": 1798486453.4055355,
+   "status": "posted",
+   "kind": "bomb",
+   "title": "GBU-43/B Massive Ordnance Air Blast: Large-Yield Conventional Bomb",
+   "headline": "GBU-43/B Massive Ordnance Air Blast: Large-Yield Conventional Bomb",
+   "link": "https://en.wikipedia.org/wiki/GBU-43/B_MOAB",
+   "category": "Bombs & Munitions",
+   "country": "United States"
   }
  },
  "recent": [
@@ -1038,7 +1048,7 @@
  ],
  "last_weekly": {
   "stats": 1798428657.170827,
-  "bomb": 1798400060.3693044,
+  "bomb": 1798486453.4071763,
   "gun": 1798457697.4333887,
   "compare": 1798053353.9774935,
   "glossary": 1798093936.4868042,
@@ -1054,7 +1064,8 @@
   "mk-48",
   "gbu-57",
   "m72-law",
-  "aasm"
+  "aasm",
+  "gbu-43"
  ],
  "daily_gun": [
   "cart-556",
