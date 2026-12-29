@@ -1025,17 +1025,21 @@
    "system": "zeus",
    "category": "Missiles",
    "country": "United States"
+  },
+  "f3c62a5e1ee5ff25": {
+   "t": 1798560374.4980183,
+   "status": "posted",
+   "kind": "news",
+   "source": "idrw (India)",
+   "title": "Belgium Seeks Equipment to Recover Immobilised F-35 Fighters",
+   "link": "https://idrw.org/belgium-seeks-equipment-to-recover-immobilised-f-35-fighters/",
+   "headline": "Belgium Procures Recovery Equipment for Immobilized F-35A Fighters",
+   "system": "f 35a lightning ii",
+   "category": "Fighter & Combat Jets",
+   "country": "Belgium, United States"
   }
  },
  "recent": [
-  {
-   "s": "high endurance autonomous underwater vehicle",
-   "t": 1798286951.0355492
-  },
-  {
-   "s": "augmented reality maintenance system",
-   "t": 1798297608.7571948
-  },
   {
    "s": "airborne missile protection system",
    "t": 1798344442.2481835
@@ -1099,6 +1103,10 @@
   {
    "s": "zeus",
    "t": 1798545950.7190464
+  },
+  {
+   "s": "f 35a lightning ii",
+   "t": 1798560374.4980183
   }
  ],
  "quizzes": [
@@ -1161,15 +1169,14 @@
   "date": "2026-12-29",
   "sent": [
    0,
-   1
+   1,
+   2
   ],
   "last": {
-   "text": "\ud83d\udce1 *Pituffik Space Base Role in US and NATO Missile Warning*\n\nThe article details the role of Greenland's Pituffik Space Base in US and NATO missile warning, space domain awareness, and defense. It highlights the base's Upgraded Early Warning Radar, operated by the 12th Space Warning Squadron, and notes various defense agreements and infrastructure developments.\n\n\u25aa\ufe0f Coverage: 240 degrees\n\n\ud83d\udd17 Source: The Defense Post\nhttps://thedefensepost.com/2026/12/28/inside-greenlands-role-in-us-and-nato-defense/\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
-   "headline": "Pituffik Space Base Role in US and NATO Missile Warning",
-   "category": "Air Defense",
-   "specs": [
-    "Coverage: 240 degrees"
-   ]
+   "text": "\u2708\ufe0f *Belgium Procures Recovery Equipment for Immobilized F-35A Fighters*\n\nBelgium has decided to purchase a Fighter Recovery Transporter and associated equipment to recover immobilized F-35A jets following accidents or damage. The move highlights logistics support, mirroring US Air Force initiatives that use a retired F-35A for crash recovery training.\n\n\ud83d\udd17 Source: idrw (India)\nhttps://idrw.org/belgium-seeks-equipment-to-recover-immobilised-f-35-fighters/\n\ud83d\uddde Also reported by: Breaking Defense\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
+   "headline": "Belgium Procures Recovery Equipment for Immobilized F-35A Fighters",
+   "category": "Fighter & Combat Jets",
+   "specs": []
   }
  },
  "alerts": {
