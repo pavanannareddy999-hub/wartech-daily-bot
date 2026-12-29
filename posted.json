@@ -945,17 +945,21 @@
    "link": "https://en.wikipedia.org/wiki/GBU-43/B_MOAB",
    "category": "Bombs & Munitions",
    "country": "United States"
+  },
+  "eee1e04053311dbc": {
+   "t": 1798520746.4612274,
+   "status": "posted",
+   "kind": "news",
+   "source": "idrw (India)",
+   "title": "IAF Deploys Technical Team for Indigenous Kaveri Engine Integration into Tejas",
+   "link": "https://idrw.org/iaf-gtre-kaveri-engine-tejas-flight-test-2029/",
+   "headline": "IAF Deploys Technical Team for Kaveri Engine Integration into Tejas",
+   "system": "kaveri derivate engine",
+   "category": "Fighter & Combat Jets",
+   "country": "India"
   }
  },
  "recent": [
-  {
-   "s": "kh 101",
-   "t": 1798218932.1168005
-  },
-  {
-   "s": "baltic defense line",
-   "t": 1798253384.3359482
-  },
   {
    "s": "e 3 sentry",
    "t": 1798272396.6224923
@@ -1019,6 +1023,10 @@
   {
    "s": "neros archer",
    "t": 1798473639.1188664
+  },
+  {
+   "s": "kaveri derivate engine",
+   "t": 1798520746.4612274
   }
  ],
  "quizzes": [
@@ -1076,22 +1084,15 @@
   "g36"
  ],
  "whatsapp": {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "sent": [
-   0,
-   1,
-   2
+   0
   ],
   "last": {
-   "text": "\u2693 *U.S. Navy Accepts Delivery of Virginia-Class Submarine USS Arkansas*\n\nThe U.S. Navy accepted delivery of the Virginia-class fast-attack submarine USS Arkansas (SSN 800) from HII\u2019s Newport News Shipbuilding on December 18. Arkansas completed initial sea trials on December 4 and is planned for commissioning in spring 2027. The submarine features nuclear propulsion, Mk-48 torpedoes, and Tomahawk cruise missiles.\n\n\u25aa\ufe0f Length: roughly 377 feet\n\u25aa\ufe0f Displacement: about 7,800 tons underwater\n\u25aa\ufe0f Speed: above 25 knots\n\u25aa\ufe0f Crew: about 145 sailors\n\n\ud83d\udd17 Source: Overt Defense\nhttps://www.overtdefense.com/2026/12/28/u-s-navy-accepts-delivery-of-virginia-class-attack-submarine-uss-arkansas-ssn-800/\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
-   "headline": "U.S. Navy Accepts Delivery of Virginia-Class Submarine USS Arkansas",
-   "category": "Naval Systems",
-   "specs": [
-    "Length: roughly 377 feet",
-    "Displacement: about 7,800 tons underwater",
-    "Speed: above 25 knots",
-    "Crew: about 145 sailors"
-   ]
+   "text": "\u2708\ufe0f *IAF Deploys Technical Team for Kaveri Engine Integration into Tejas*\n\nThe Indian Air Force deployed a technical team to GTRE to integrate the indigenous Kaveri Derivative Engine into a Tejas aircraft test bed. Ground testing and taxi trials are planned leading toward a potential flight-test clearance around mid-2029.\n\n\ud83d\udd17 Source: idrw (India)\nhttps://idrw.org/iaf-gtre-kaveri-engine-tejas-flight-test-2029/\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
+   "headline": "IAF Deploys Technical Team for Kaveri Engine Integration into Tejas",
+   "category": "Fighter & Combat Jets",
+   "specs": []
   }
  },
  "alerts": {
