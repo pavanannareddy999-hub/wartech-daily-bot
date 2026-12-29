@@ -1097,6 +1097,19 @@ def post_probability(state, now=None):
     return POST_PROBABILITY, f"on schedule: {n} posted, ~{expected:.1f} expected"
 
 
+MIN_POSTS_PER_DAY = 3
+
+
+def low_posts(state, now=None):
+    """Late evening (from 22:00 IST): the number of posts today if it is under MIN_POSTS_PER_DAY, else None."""
+    now = now or dt.datetime.now(IST)
+    if now.hour < 22:
+        return None
+    day0 = now.replace(hour=0, minute=0, second=0, microsecond=0).timestamp()
+    n = sum(v.get("status") == "posted" and v["t"] >= day0 for v in state["items"].values())
+    return n if n < MIN_POSTS_PER_DAY else None
+
+
 def run(force, dry):
     state = load_state()
     if not force:
@@ -1330,6 +1343,12 @@ def selftest():
     p4["4"]["imageinfo"][0]["extmetadata"]["ImageDescription"] = {"value": "aftermath of a massacre"}
     pages = dict([mk(1, "File:AK-47 at museum.jpg", "CC0"), mk(2, "File:AK-47 victims.jpg", "CC0"), mk(3, "File:AK-47 plain.jpg", "CC0")])
     pages.update(p4)
+    _ev = dt.datetime(2026, 12, 29, 22, 5, tzinfo=IST)
+    _day = {"items": {str(i): {"t": _ev.timestamp() - 3600 * i, "status": "posted"} for i in (1, 2, 30)}}
+    assert low_posts(_day, _ev) == 2 and low_posts(_day, _ev.replace(hour=21)) is None
+    _day["items"]["3"] = {"t": _ev.timestamp() - 7200, "status": "posted", "kind": "gun"}
+    assert low_posts(_day, _ev) is None
+
     def _ship(title):
         return {"query": {"pages": {"1": {"title": title, "index": 1, "imageinfo": [{
             "thumburl": "https://x/1.jpg", "mime": "image/jpeg", "width": 2000, "descriptionurl": "https://x",
@@ -1449,6 +1468,9 @@ if __name__ == "__main__":
             weekly("stats", lambda: extras.run_stats(a.dry_run), a.force, a.dry_run)
         else:
             run(a.force, a.dry_run)
+            few = None if a.dry_run else low_posts(load_state())
+            if few is not None:
+                alert("lowposts", f"Only {few} post(s) went out today (normal: 6 or more). Check the Actions log.")
     except Exception as ex:
         if not (a.selftest or a.dry_run or a.audit or a.check_systems):
             alert("crash", f"run crashed: {type(ex).__name__}: {ex}")
