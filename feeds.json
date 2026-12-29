@@ -8,8 +8,7 @@
   {"name": "Army Technology", "url": "https://www.army-technology.com/feed/"},
   {"name": "Airforce Technology", "url": "https://www.airforce-technology.com/feed/"},
   {"name": "Naval Technology", "url": "https://www.naval-technology.com/feed/"},
-  {"name": "Military Aerospace Electronics", "url": "https://www.militaryaerospace.com/rss"},
   {"name": "Overt Defense", "url": "https://www.overtdefense.com/feed/"},
   {"name": "idrw (India)", "url": "https://idrw.org/feed/"},
-  {"name": "Asia Times Defense", "url": "https://asiatimes.com/category/defense/feed/"}
+  {"name": "Asia Times Defense", "url": "https://asiatimes.com/category/military/feed/"}
 ]

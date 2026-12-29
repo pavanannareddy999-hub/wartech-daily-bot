@@ -605,6 +605,12 @@ def corroborating(c, titles):
 SAME_NEWS_DAYS = 21
 
 
+def same_system(a, b):
+    """"KAAN" and "KAAN-1" are one system; Agni-V and Agni-P, or F-35 and F-15, are not."""
+    x, y = set(a.split()), set(b.split())
+    return x <= y or y <= x
+
+
 def same_news(state, titles, system="", now=None, strict=False):
     """The headline of an earlier news post about the same event, even from another website; '' if there is none.
     strict: only the feed title is known yet (before Gemini), so ask for a closer match."""
@@ -612,7 +618,7 @@ def same_news(state, titles, system="", now=None, strict=False):
     for v in state["items"].values():
         if v.get("status") != "posted" or v.get("kind", "news") != "news" or now - v["t"] > SAME_NEWS_DAYS * 86400:
             continue
-        if system and v.get("system") and system != v["system"]:
+        if system and v.get("system") and not same_system(system, v["system"]):
             continue  # Agni-V and Agni-P tests read alike but are different news
         for old in filter(None, (v.get("title"), v.get("headline"))):
             b = title_tokens(old)
@@ -1268,6 +1274,10 @@ def selftest():
     assert not same_news(_posted(*_am, 4), ["Indian Navy Commissions Submarine INS Vagsheer"], "ins vagsheer")
     _ag = _posted("India Tests Agni-V Ballistic Missile From Odisha Coast", "India Tests Agni-V Ballistic Missile", "agni v", 3)
     assert not same_news(_ag, ["India Tests Agni-P Ballistic Missile"], "agni p")
+    _ka = _posted("KAAN-1 stealth fighter makes first flight near Ankara",
+                  "KAAN-1 stealth fighter prototype completes first flight", "kaan 1", 1)
+    assert same_news(_ka, ["Turkey Flies KAAN Stealth Fighter Prototype Built for Serial Production",
+                           "Turkey Flies New KAAN Stealth Fighter Prototype"], "kaan")
     assert not same_news(_posted("France Orders More Rafale F4 Fighter Jets For Air Force", "", "", 3),
                          ["France Orders More Rafale F5 Fighter Jets For Air Force"], strict=True)
 
