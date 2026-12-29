@@ -1003,6 +1003,16 @@
    "system": "razor crest mk 1",
    "category": "Rockets & Artillery",
    "country": "India"
+  },
+  "gun-type-56-1798543940": {
+   "t": 1798543940.6260452,
+   "status": "posted",
+   "kind": "gun",
+   "title": "Type 56: Chinese Assault Rifle",
+   "headline": "Type 56: Chinese Assault Rifle",
+   "link": "https://en.wikipedia.org/wiki/Type_56_assault_rifle",
+   "category": "Small Arms",
+   "country": "China"
   }
  },
  "recent": [
@@ -1108,7 +1118,7 @@
  "last_weekly": {
   "stats": 1798428657.170827,
   "bomb": 1798486453.4071763,
-  "gun": 1798457697.4333887,
+  "gun": 1798543940.6272657,
   "compare": 1798053353.9774935,
   "glossary": 1798525924.029562,
   "thisday": 1798362106.8578713,
@@ -1132,7 +1142,8 @@
   "at4",
   "cart-762-51",
   "mp7",
-  "g36"
+  "g36",
+  "type-56"
  ],
  "whatsapp": {
   "date": "2026-12-29",
