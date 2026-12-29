@@ -407,8 +407,12 @@ def title_matches(query, title, blob):
     return not kinds or any(k in about for k in kinds)
 
 
-def parse_commons(data, query, limit):
-    """Keep only free-licensed photos of the searched weapon or system."""
+HULL = re.compile(r"corvettes?\b|frigates?\b|destroyers?\b|cruisers?\b|submarines?\b|warships?\b|hovercraft|patrol (?:boat|vessel)s?\b", re.I)
+
+
+def parse_commons(data, query, limit, hint=""):
+    """Keep only free-licensed photos of the searched weapon or system.
+    hint: what a one-word name should be; "Bora" (missile) must not bring the Bora corvette."""
     pages = (data.get("query") or {}).get("pages") or {}
     out = []
     for p in sorted(pages.values(), key=lambda p: p.get("index", 999)):
@@ -428,7 +432,8 @@ def parse_commons(data, query, limit):
         blob = f"{title} {desc} {(meta.get('Categories') or {}).get('value', '')}"
         if SENSITIVE.search(blob):
             continue
-        if UNRELATED.search(blob) or not MILITARY.search(blob) or not title_matches(query, title, blob):
+        other_thing = hint and hint != "ship" and len(query.split()) == 1 and not model_codes(query) and HULL.search(title)
+        if other_thing or UNRELATED.search(blob) or not MILITARY.search(blob) or not title_matches(query, title, blob):
             print(f"[images] not a match for '{query}', skipped: {title}")
             continue
         artist = BeautifulSoup((meta.get("Artist") or {}).get("value", ""), "html.parser").get_text(" ", strip=True)[:40] or "Unknown"
@@ -469,7 +474,7 @@ def commons_search(queries, hint=""):
                 "gsrnamespace": 6, "gsrlimit": 12, "prop": "imageinfo",
                 "iiprop": "url|mime|size|extmetadata", "iiurlwidth": 1280, "format": "json"})
             r.raise_for_status()
-            found = parse_commons(r.json(), q, 2)
+            found = parse_commons(r.json(), q, 2, hint)
         except Exception as ex:
             print(f"[commons fail] {q}: {ex}")
             continue
@@ -498,6 +503,16 @@ def head_html(review):
     return head
 
 
+COUNTRY_TAGS = {"Türkiye": "Turkey", "Turkiye": "Turkey", "USA": "UnitedStates", "US": "UnitedStates",
+                "UnitedStatesofAmerica": "UnitedStates", "UK": "UnitedKingdom"}
+
+
+def country_tag(name):
+    """One hashtag per country ("Türkiye" and "Turkey" are the same); letters such as ü are kept."""
+    tag = re.sub(r"[\W_]", "", re.sub(r"^the ", "", (name or "").split(",")[0].strip(), flags=re.I))
+    return COUNTRY_TAGS.get(tag, tag)
+
+
 def format_post(review, c, also=None):
     cat = review.get("category") if review.get("category") in CATEGORY_EMOJI else "Other"
     esc = html.escape
@@ -507,7 +522,7 @@ def format_post(review, c, also=None):
         lines.append("")
         lines += [f"▪️ {esc(s)}" for s in review["specs"][:4]]
     tags = ["#" + re.sub(r"[^A-Za-z0-9]", "", cat)]
-    country = re.sub(r"[^A-Za-z0-9]", "", (review.get("country") or "").split(",")[0])
+    country = country_tag(review.get("country"))
     if country:
         tags.append("#" + country)
     lines.append("")
@@ -1315,6 +1330,15 @@ def selftest():
     p4["4"]["imageinfo"][0]["extmetadata"]["ImageDescription"] = {"value": "aftermath of a massacre"}
     pages = dict([mk(1, "File:AK-47 at museum.jpg", "CC0"), mk(2, "File:AK-47 victims.jpg", "CC0"), mk(3, "File:AK-47 plain.jpg", "CC0")])
     pages.update(p4)
+    def _ship(title):
+        return {"query": {"pages": {"1": {"title": title, "index": 1, "imageinfo": [{
+            "thumburl": "https://x/1.jpg", "mime": "image/jpeg", "width": 2000, "descriptionurl": "https://x",
+            "extmetadata": {"LicenseShortName": {"value": "Public domain"}, "ImageDescription": {"value": "Navy missile"}}}]}}}}
+    _bora = _ship("File:Bora missile corvette 2008 G3.jpg")
+    assert not parse_commons(_bora, "Bora", 2, "missile") and parse_commons(_bora, "Bora", 2, "ship")
+    assert parse_commons(_ship("File:Bora missile launcher parade.jpg"), "Bora", 2, "missile")
+    assert country_tag("Türkiye") == country_tag("Turkey") == "Turkey" and country_tag("USA, India") == "UnitedStates"
+    assert country_tag("Côte d'Ivoire") == "CôtedIvoire" and country_tag("") == ""
     got2 = parse_commons({"query": {"pages": pages}}, "AK-47", 5)
     assert [g["url"][-5:] for g in got2] == ["1.jpg", "3.jpg"], got2
 
