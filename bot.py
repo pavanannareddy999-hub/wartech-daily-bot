@@ -810,7 +810,7 @@ def format_profile(p, s, url):
     if p.get("history"):
         lines += ["", "📜 " + esc(p["history"].strip())]
     tags = ["#WeaponProfile", "#" + re.sub(r"[^A-Za-z0-9]", "", s["category"])]
-    country = re.sub(r"[^A-Za-z0-9]", "", (s.get("country") or p.get("country") or "").split(",")[0].split("/")[0])
+    country = country_tag((s.get("country") or p.get("country") or "").split("/")[0])
     if country:
         tags.append("#" + country)
     lines += ["", " ".join(tags), f'🔗 <a href="{esc(url, quote=True)}">Source: Wikipedia (CC BY-SA 4.0)</a>', DISCLAIMER]
@@ -911,7 +911,7 @@ def format_daily(p, s, url, kind):
     if p.get("specs"):
         lines += [""] + [f"▪️ {esc(x)}" for x in p["specs"][:6]]
     tags = [tag, "#" + re.sub(r"[^A-Za-z0-9]", "", s["category"])]
-    country = re.sub(r"[^A-Za-z0-9]", "", (s.get("country") or p.get("country") or "").split(",")[0].split("/")[0])
+    country = country_tag((s.get("country") or p.get("country") or "").split("/")[0])
     if country:
         tags.append("#" + country)
     lines += ["", " ".join(tags), f'🔗 <a href="{esc(url, quote=True)}">Source: Wikipedia (CC BY-SA 4.0)</a>', DISCLAIMER]
