@@ -991,17 +991,21 @@
    "system": "upgraded early warning radar",
    "category": "Air Defense",
    "country": "United States"
+  },
+  "05ef34d9f257777e": {
+   "t": 1798537933.9522185,
+   "status": "posted",
+   "kind": "news",
+   "source": "idrw (India)",
+   "title": "Andhra Pradesh Unveils Pegasus Rocket Testing Facility",
+   "link": "https://idrw.org/andhra-pradesh-unveils-pegasus-rocket-testing-facility/",
+   "headline": "Andhra Pradesh Unveils Pegasus Rocket Testing Facility",
+   "system": "razor crest mk 1",
+   "category": "Rockets & Artillery",
+   "country": "India"
   }
  },
  "recent": [
-  {
-   "s": "e 3 sentry",
-   "t": 1798272396.6224923
-  },
-  {
-   "s": "type 10",
-   "t": 1798275951.3032906
-  },
   {
    "s": "maws",
    "t": 1798283149.799491
@@ -1069,6 +1073,10 @@
   {
    "s": "upgraded early warning radar",
    "t": 1798531578.5785453
+  },
+  {
+   "s": "razor crest mk 1",
+   "t": 1798537933.9522185
   }
  ],
  "quizzes": [
