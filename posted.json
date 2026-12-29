@@ -979,6 +979,18 @@
    "system": "vx 3",
    "category": "Drones & UAVs",
    "country": "India"
+  },
+  "58e6e7cdc46b4334": {
+   "t": 1798531578.5785453,
+   "status": "posted",
+   "kind": "news",
+   "source": "The Defense Post",
+   "title": "Inside Greenland\u2019s Role in US and NATO Defense",
+   "link": "https://thedefensepost.com/2026/12/28/inside-greenlands-role-in-us-and-nato-defense/",
+   "headline": "Pituffik Space Base Role in US and NATO Missile Warning",
+   "system": "upgraded early warning radar",
+   "category": "Air Defense",
+   "country": "United States"
   }
  },
  "recent": [
@@ -1053,6 +1065,10 @@
   {
    "s": "vx 3",
    "t": 1798527950.5285368
+  },
+  {
+   "s": "upgraded early warning radar",
+   "t": 1798531578.5785453
   }
  ],
  "quizzes": [
@@ -1113,13 +1129,16 @@
  "whatsapp": {
   "date": "2026-12-29",
   "sent": [
-   0
+   0,
+   1
   ],
   "last": {
-   "text": "\u2708\ufe0f *IAF Deploys Technical Team for Kaveri Engine Integration into Tejas*\n\nThe Indian Air Force deployed a technical team to GTRE to integrate the indigenous Kaveri Derivative Engine into a Tejas aircraft test bed. Ground testing and taxi trials are planned leading toward a potential flight-test clearance around mid-2029.\n\n\ud83d\udd17 Source: idrw (India)\nhttps://idrw.org/iaf-gtre-kaveri-engine-tejas-flight-test-2029/\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
-   "headline": "IAF Deploys Technical Team for Kaveri Engine Integration into Tejas",
-   "category": "Fighter & Combat Jets",
-   "specs": []
+   "text": "\ud83d\udce1 *Pituffik Space Base Role in US and NATO Missile Warning*\n\nThe article details the role of Greenland's Pituffik Space Base in US and NATO missile warning, space domain awareness, and defense. It highlights the base's Upgraded Early Warning Radar, operated by the 12th Space Warning Squadron, and notes various defense agreements and infrastructure developments.\n\n\u25aa\ufe0f Coverage: 240 degrees\n\n\ud83d\udd17 Source: The Defense Post\nhttps://thedefensepost.com/2026/12/28/inside-greenlands-role-in-us-and-nato-defense/\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
+   "headline": "Pituffik Space Base Role in US and NATO Missile Warning",
+   "category": "Air Defense",
+   "specs": [
+    "Coverage: 240 degrees"
+   ]
   }
  },
  "alerts": {
