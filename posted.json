@@ -967,6 +967,18 @@
    "link": "https://en.wikipedia.org/wiki/Ramjet",
    "category": "Tech Term",
    "country": ""
+  },
+  "3975e546321b95fc": {
+   "t": 1798527950.5285368,
+   "status": "posted",
+   "kind": "news",
+   "source": "idrw (India)",
+   "title": "Indian Startup Nakshatra Aerospace Prepares VX-3 Hypersonic Engine Test",
+   "link": "https://idrw.org/nakshatra-aerospace-plans-january-1-engine-test-for-vx-3/",
+   "headline": "Indian Startup Nakshatra Aerospace Prepares VX-3 Engine Test",
+   "system": "vx 3",
+   "category": "Drones & UAVs",
+   "country": "India"
   }
  },
  "recent": [
@@ -1037,6 +1049,10 @@
   {
    "s": "kaveri derivate engine",
    "t": 1798520746.4612274
+  },
+  {
+   "s": "vx 3",
+   "t": 1798527950.5285368
   }
  ],
  "quizzes": [
