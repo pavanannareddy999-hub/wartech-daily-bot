@@ -1013,13 +1013,21 @@
    "link": "https://en.wikipedia.org/wiki/Type_56_assault_rifle",
    "category": "Small Arms",
    "country": "China"
+  },
+  "133237308999fa76": {
+   "t": 1798545950.7190464,
+   "status": "posted",
+   "kind": "news",
+   "source": "Defence Blog",
+   "title": "Aeon says its Zeus missile was fired from an uncrewed boat",
+   "link": "https://defence-blog.com/aeon-says-its-zeus-missile-was-fired-from-an-uncrewed-boat/",
+   "headline": "Aeon Zeus missile fired from uncrewed boat",
+   "system": "zeus",
+   "category": "Missiles",
+   "country": "United States"
   }
  },
  "recent": [
-  {
-   "s": "maws",
-   "t": 1798283149.799491
-  },
   {
    "s": "high endurance autonomous underwater vehicle",
    "t": 1798286951.0355492
@@ -1087,6 +1095,10 @@
   {
    "s": "razor crest mk 1",
    "t": 1798537933.9522185
+  },
+  {
+   "s": "zeus",
+   "t": 1798545950.7190464
   }
  ],
  "quizzes": [
