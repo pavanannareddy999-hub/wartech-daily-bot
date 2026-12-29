@@ -1037,6 +1037,16 @@
    "system": "f 35a lightning ii",
    "category": "Fighter & Combat Jets",
    "country": "Belgium, United States"
+  },
+  "bomb-gbu-28-1798572892": {
+   "t": 1798572892.124531,
+   "status": "posted",
+   "kind": "bomb",
+   "title": "GBU-28: Laser-Guided Bunker Buster Bomb",
+   "headline": "GBU-28: Laser-Guided Bunker Buster Bomb",
+   "link": "https://en.wikipedia.org/wiki/GBU-28",
+   "category": "Bombs & Munitions",
+   "country": "United States"
   }
  },
  "recent": [
@@ -1137,7 +1147,7 @@
  ],
  "last_weekly": {
   "stats": 1798428657.170827,
-  "bomb": 1798486453.4071763,
+  "bomb": 1798572892.1266127,
   "gun": 1798543940.6272657,
   "compare": 1798053353.9774935,
   "glossary": 1798525924.029562,
@@ -1154,7 +1164,8 @@
   "gbu-57",
   "m72-law",
   "aasm",
-  "gbu-43"
+  "gbu-43",
+  "gbu-28"
  ],
  "daily_gun": [
   "cart-556",
