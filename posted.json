@@ -1151,13 +1151,21 @@
    "link": "https://en.wikipedia.org/wiki/Heckler_%26_Koch_MP5",
    "category": "Small Arms",
    "country": ""
+  },
+  "64599cc80e3c00e5": {
+   "t": 1798643157.8552017,
+   "status": "posted",
+   "kind": "news",
+   "source": "idrw (India)",
+   "title": "DRDO\u2019s 2026 Breakthroughs: Kusha, Pralay and RudraM-II",
+   "link": "https://idrw.org/drdo-major-missile-achievements-2026-kusha-pralay-rudram/",
+   "headline": "DRDO Advances Kusha, Pralay, and RudraM-II Missile Programs",
+   "system": "kusha",
+   "category": "Missiles",
+   "country": "India"
   }
  },
  "recent": [
-  {
-   "s": "litavr interceptor",
-   "t": 1798381172.9180028
-  },
   {
    "s": "brahmos",
    "t": 1798387552.1984465
@@ -1229,6 +1237,10 @@
   {
    "s": "k1e2",
    "t": 1798630795.4861026
+  },
+  {
+   "s": "kusha",
+   "t": 1798643157.8552017
   }
  ],
  "quizzes": [
@@ -1294,15 +1306,15 @@
   "date": "2026-12-30",
   "sent": [
    0,
-   1
+   1,
+   2
   ],
   "last": {
-   "text": "\ud83d\ude81 *Bangladesh Signs Deal for Six Turkish T129 ATAK Helicopters*\n\nBangladesh has signed a contract for six Turkish T129 ATAK attack helicopters, becoming the third export customer for the type after Nigeria and the Philippines. The helicopters will feature Turkish-made weapon systems, with deliveries planned to begin next year.\n\n\u25aa\ufe0f First flight: 2011\n\u25aa\ufe0f First delivery: 2014\n\n\ud83d\udd17 Source: The Defense Post\nhttps://thedefensepost.com/2026/12/30/bangladesh-signs-deal-for-six-turkish-t129-atak-attack-helicopters/\n\ud83d\uddde Also reported by: Defence Blog, idrw (India)\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
-   "headline": "Bangladesh Signs Deal for Six Turkish T129 ATAK Helicopters",
-   "category": "Helicopters",
+   "text": "\ud83d\ude80 *DRDO Advances Kusha, Pralay, and RudraM-II Missile Programs*\n\nIndia's Defence Research and Development Organisation (DRDO) conducted tests of multiple missile systems in 2026. Key developments included flight tests of the Kusha surface-to-air missile, RudraM-II air-to-ground missile, LRLACM, VSHORADS, and the Pralay quasi-ballistic missile. DRDO also extended ground testing of its active cooled scramjet engine to over 1,200 seconds.\n\n\u25aa\ufe0f Scramjet ground test duration: over 1,200 seconds\n\n\ud83d\udd17 Source: idrw (India)\nhttps://idrw.org/drdo-major-missile-achievements-2026-kusha-pralay-rudram/\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
+   "headline": "DRDO Advances Kusha, Pralay, and RudraM-II Missile Programs",
+   "category": "Missiles",
    "specs": [
-    "First flight: 2011",
-    "First delivery: 2014"
+    "Scramjet ground test duration: over 1,200 seconds"
    ]
   }
  },
