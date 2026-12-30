@@ -1119,6 +1119,16 @@
    "system": "roks jeonnam",
    "category": "Naval Systems",
    "country": "South Korea"
+  },
+  "gun-mk19-1798630549": {
+   "t": 1798630549.5544372,
+   "status": "posted",
+   "kind": "gun",
+   "title": "Mk 19: American 40 mm Automatic Grenade Launcher",
+   "headline": "Mk 19: American 40 mm Automatic Grenade Launcher",
+   "link": "https://en.wikipedia.org/wiki/Mk_19_grenade_launcher",
+   "category": "Small Arms",
+   "country": "United States"
   }
  },
  "recent": [
@@ -1224,7 +1234,7 @@
  "last_weekly": {
   "stats": 1798428657.170827,
   "bomb": 1798572892.1266127,
-  "gun": 1798543940.6272657,
+  "gun": 1798630549.556052,
   "compare": 1798053353.9774935,
   "glossary": 1798525924.029562,
   "thisday": 1798362106.8578713,
@@ -1250,7 +1260,8 @@
   "cart-762-51",
   "mp7",
   "g36",
-  "type-56"
+  "type-56",
+  "mk19"
  ],
  "whatsapp": {
   "date": "2026-12-30",
