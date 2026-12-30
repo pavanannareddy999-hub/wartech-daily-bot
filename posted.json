@@ -1047,6 +1047,26 @@
    "link": "https://en.wikipedia.org/wiki/GBU-28",
    "category": "Bombs & Munitions",
    "country": "United States"
+  },
+  "824a776231d253a2": {
+   "t": 1798599951.8802977,
+   "status": "skipped-irrelevant"
+  },
+  "e8a06ac5c944fab4": {
+   "t": 1798600047.2791982,
+   "status": "skipped-irrelevant"
+  },
+  "0d08aeecf6899772": {
+   "t": 1798600067.5183985,
+   "status": "posted",
+   "kind": "news",
+   "source": "idrw (India)",
+   "title": "Pinaka LRGR Meets Indian Army\u2019s Provisional Requirements after latest trial",
+   "link": "https://idrw.org/pinaka-lrgr-meets-indian-armys-provisional-requirements-after-latest-trial/",
+   "headline": "DRDO Flight-Tests Advanced Pinaka Long Range Guided Rocket",
+   "system": "pinaka lrgr",
+   "category": "Rockets & Artillery",
+   "country": "India"
   }
  },
  "recent": [
@@ -1117,6 +1137,10 @@
   {
    "s": "f 35a lightning ii",
    "t": 1798560374.4980183
+  },
+  {
+   "s": "pinaka lrgr",
+   "t": 1798600067.5183985
   }
  ],
  "quizzes": [
@@ -1177,16 +1201,14 @@
   "type-56"
  ],
  "whatsapp": {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "sent": [
-   0,
-   1,
-   2
+   0
   ],
   "last": {
-   "text": "\u2708\ufe0f *Belgium Procures Recovery Equipment for Immobilized F-35A Fighters*\n\nBelgium has decided to purchase a Fighter Recovery Transporter and associated equipment to recover immobilized F-35A jets following accidents or damage. The move highlights logistics support, mirroring US Air Force initiatives that use a retired F-35A for crash recovery training.\n\n\ud83d\udd17 Source: idrw (India)\nhttps://idrw.org/belgium-seeks-equipment-to-recover-immobilised-f-35-fighters/\n\ud83d\uddde Also reported by: Breaking Defense\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
-   "headline": "Belgium Procures Recovery Equipment for Immobilized F-35A Fighters",
-   "category": "Fighter & Combat Jets",
+   "text": "\ud83d\udca5 *DRDO Flight-Tests Advanced Pinaka Long Range Guided Rocket*\n\nDRDO successfully flight-tested an advanced version of the Pinaka Long Range Guided Rocket from Chandipur, Odisha. Launched from an in-service launcher, the rocket met the Indian Army's provisional requirements. It incorporated niche guidance and control technologies, impacting the target following its predicted trajectory.\n\n\ud83d\udd17 Source: idrw (India)\nhttps://idrw.org/pinaka-lrgr-meets-indian-armys-provisional-requirements-after-latest-trial/\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
+   "headline": "DRDO Flight-Tests Advanced Pinaka Long Range Guided Rocket",
+   "category": "Rockets & Artillery",
    "specs": []
   }
  },
