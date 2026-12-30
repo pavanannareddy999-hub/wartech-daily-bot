@@ -1141,6 +1141,16 @@
    "system": "k1e2",
    "category": "Armored Vehicles",
    "country": "South Korea"
+  },
+  "compare-mp5-mp7-1798633959": {
+   "t": 1798633959.814534,
+   "status": "posted",
+   "kind": "compare",
+   "title": "Heckler & Koch MP5 vs Heckler & Koch MP7",
+   "headline": "Heckler & Koch MP5 vs Heckler & Koch MP7",
+   "link": "https://en.wikipedia.org/wiki/Heckler_%26_Koch_MP5",
+   "category": "Small Arms",
+   "country": ""
   }
  },
  "recent": [
@@ -1240,7 +1250,8 @@
   "f-16|j-20",
   "ak-47|mp5",
   "barrett-m82|insas",
-  "ak-47|steyr-aug"
+  "ak-47|steyr-aug",
+  "mp5|mp7"
  ],
  "terms": [
   "afterburner",
@@ -1251,7 +1262,7 @@
   "stats": 1798428657.170827,
   "bomb": 1798572892.1266127,
   "gun": 1798630549.556052,
-  "compare": 1798053353.9774935,
+  "compare": 1798633959.8160853,
   "glossary": 1798525924.029562,
   "thisday": 1798362106.8578713,
   "quiz": 1798201904.761433,
