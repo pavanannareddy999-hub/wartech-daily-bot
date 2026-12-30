@@ -1067,13 +1067,25 @@
    "system": "pinaka lrgr",
    "category": "Rockets & Artillery",
    "country": "India"
+  },
+  "7e42ff01cf2a2ce3": {
+   "t": 1798603550.420625,
+   "status": "skipped-uncorroborated"
+  },
+  "85e4fe4ea73fcc7f": {
+   "t": 1798603655.4430637,
+   "status": "posted",
+   "kind": "news",
+   "source": "The War Zone",
+   "title": "This Is The New M1E3 Abrams Next-Gen Tank Prototype Just Delivered To The Army",
+   "link": "https://www.twz.com/land/this-is-the-new-m1e3-abrams-next-gen-tank-prototype-just-delivered-to-the-army",
+   "headline": "U.S. Army Receives First Early M1E3 Abrams Tank Prototype From GDLS",
+   "system": "m1e3 abrams",
+   "category": "Armored Vehicles",
+   "country": "United States"
   }
  },
  "recent": [
-  {
-   "s": "airborne missile protection system",
-   "t": 1798344442.2481835
-  },
   {
    "s": "akinci",
    "t": 1798358852.5894945
@@ -1141,6 +1153,10 @@
   {
    "s": "pinaka lrgr",
    "t": 1798600067.5183985
+  },
+  {
+   "s": "m1e3 abrams",
+   "t": 1798603655.4430637
   }
  ],
  "quizzes": [
