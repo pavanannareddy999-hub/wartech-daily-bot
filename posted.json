@@ -1103,17 +1103,25 @@
    "system": "t129 atak",
    "category": "Helicopters",
    "country": "Turkey, Bangladesh"
+  },
+  "334155cc80f6e6d6": {
+   "t": 1798621559.586747,
+   "status": "skipped-irrelevant"
+  },
+  "9d2d594996163a88": {
+   "t": 1798621605.758962,
+   "status": "posted",
+   "kind": "news",
+   "source": "The Defense Post",
+   "title": "South Korea Delivers New Frigate to Navy, First-Ever Vessel to Marine Corps",
+   "link": "https://thedefensepost.com/2026/12/30/south-korea-delivers-new-frigate-to-navy-first-ever-vessel-to-marine-corps/",
+   "headline": "South Korea Delivers Third Ulsan-Class Batch-III Frigate ROKS Jeonnam",
+   "system": "roks jeonnam",
+   "category": "Naval Systems",
+   "country": "South Korea"
   }
  },
  "recent": [
-  {
-   "s": "akinci",
-   "t": 1798358852.5894945
-  },
-  {
-   "s": "su 30mki",
-   "t": 1798362352.2271538
-  },
   {
    "s": "litavr interceptor",
    "t": 1798381172.9180028
@@ -1181,6 +1189,10 @@
   {
    "s": "t129 atak",
    "t": 1798618008.1859326
+  },
+  {
+   "s": "roks jeonnam",
+   "t": 1798621605.758962
   }
  ],
  "quizzes": [
