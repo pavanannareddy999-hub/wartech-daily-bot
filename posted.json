@@ -1129,6 +1129,18 @@
    "link": "https://en.wikipedia.org/wiki/Mk_19_grenade_launcher",
    "category": "Small Arms",
    "country": "United States"
+  },
+  "42e4b14fcc05c9d9": {
+   "t": 1798630795.4861026,
+   "status": "posted",
+   "kind": "news",
+   "source": "The Defense Post",
+   "title": "Hanwha Systems Wins $112M Order for South Korean K1E2 Tank Sights",
+   "link": "https://thedefensepost.com/2026/12/30/hanwha-systems-k1e2-tank-sights/",
+   "headline": "Hanwha Systems Wins $112M Contract for South Korean K1E2 Tank Sights",
+   "system": "k1e2",
+   "category": "Armored Vehicles",
+   "country": "South Korea"
   }
  },
  "recent": [
@@ -1203,6 +1215,10 @@
   {
    "s": "roks jeonnam",
    "t": 1798621605.758962
+  },
+  {
+   "s": "k1e2",
+   "t": 1798630795.4861026
   }
  ],
  "quizzes": [
