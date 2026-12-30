@@ -1083,6 +1083,26 @@
    "system": "m1e3 abrams",
    "category": "Armored Vehicles",
    "country": "United States"
+  },
+  "43710edb6204dcc5": {
+   "t": 1798617949.5441191,
+   "status": "skipped-irrelevant"
+  },
+  "462ae0af20715305": {
+   "t": 1798617987.2194357,
+   "status": "skipped-uncorroborated"
+  },
+  "9390ad3902c60168": {
+   "t": 1798618008.1859326,
+   "status": "posted",
+   "kind": "news",
+   "source": "The Defense Post",
+   "title": "Bangladesh Signs Deal for Six Turkish T129 ATAK Attack Helicopters",
+   "link": "https://thedefensepost.com/2026/12/30/bangladesh-signs-deal-for-six-turkish-t129-atak-attack-helicopters/",
+   "headline": "Bangladesh Signs Deal for Six Turkish T129 ATAK Helicopters",
+   "system": "t129 atak",
+   "category": "Helicopters",
+   "country": "Turkey, Bangladesh"
   }
  },
  "recent": [
@@ -1157,6 +1177,10 @@
   {
    "s": "m1e3 abrams",
    "t": 1798603655.4430637
+  },
+  {
+   "s": "t129 atak",
+   "t": 1798618008.1859326
   }
  ],
  "quizzes": [
@@ -1219,13 +1243,17 @@
  "whatsapp": {
   "date": "2026-12-30",
   "sent": [
-   0
+   0,
+   1
   ],
   "last": {
-   "text": "\ud83d\udca5 *DRDO Flight-Tests Advanced Pinaka Long Range Guided Rocket*\n\nDRDO successfully flight-tested an advanced version of the Pinaka Long Range Guided Rocket from Chandipur, Odisha. Launched from an in-service launcher, the rocket met the Indian Army's provisional requirements. It incorporated niche guidance and control technologies, impacting the target following its predicted trajectory.\n\n\ud83d\udd17 Source: idrw (India)\nhttps://idrw.org/pinaka-lrgr-meets-indian-armys-provisional-requirements-after-latest-trial/\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
-   "headline": "DRDO Flight-Tests Advanced Pinaka Long Range Guided Rocket",
-   "category": "Rockets & Artillery",
-   "specs": []
+   "text": "\ud83d\ude81 *Bangladesh Signs Deal for Six Turkish T129 ATAK Helicopters*\n\nBangladesh has signed a contract for six Turkish T129 ATAK attack helicopters, becoming the third export customer for the type after Nigeria and the Philippines. The helicopters will feature Turkish-made weapon systems, with deliveries planned to begin next year.\n\n\u25aa\ufe0f First flight: 2011\n\u25aa\ufe0f First delivery: 2014\n\n\ud83d\udd17 Source: The Defense Post\nhttps://thedefensepost.com/2026/12/30/bangladesh-signs-deal-for-six-turkish-t129-atak-attack-helicopters/\n\ud83d\uddde Also reported by: Defence Blog, idrw (India)\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
+   "headline": "Bangladesh Signs Deal for Six Turkish T129 ATAK Helicopters",
+   "category": "Helicopters",
+   "specs": [
+    "First flight: 2011",
+    "First delivery: 2014"
+   ]
   }
  },
  "alerts": {
