@@ -1163,6 +1163,16 @@
    "system": "kusha",
    "category": "Missiles",
    "country": "India"
+  },
+  "bomb-jdam-1798659243": {
+   "t": 1798659243.988532,
+   "status": "posted",
+   "kind": "bomb",
+   "title": "Joint Direct Attack Munition: Precision Bomb Guidance Kit",
+   "headline": "Joint Direct Attack Munition: Precision Bomb Guidance Kit",
+   "link": "https://en.wikipedia.org/wiki/Joint_Direct_Attack_Munition",
+   "category": "Bombs & Munitions",
+   "country": "United States"
   }
  },
  "recent": [
@@ -1272,7 +1282,7 @@
  ],
  "last_weekly": {
   "stats": 1798428657.170827,
-  "bomb": 1798572892.1266127,
+  "bomb": 1798659243.9902558,
   "gun": 1798630549.556052,
   "compare": 1798633959.8160853,
   "glossary": 1798525924.029562,
@@ -1290,7 +1300,8 @@
   "m72-law",
   "aasm",
   "gbu-43",
-  "gbu-28"
+  "gbu-28",
+  "jdam"
  ],
  "daily_gun": [
   "cart-556",
