@@ -1231,13 +1231,33 @@
    "system": "76 62 super rapid gun mount upgraded",
    "category": "Naval Systems",
    "country": "India"
+  },
+  "9ebe61441ae6cf89": {
+   "t": 1798704344.3196025,
+   "status": "skipped-uncorroborated"
+  },
+  "e6dc2f6e88d01a54": {
+   "t": 1798704408.8892102,
+   "status": "skipped-uncorroborated"
+  },
+  "641b0ec9dc7f52fc": {
+   "t": 1798704497.965792,
+   "status": "skipped-uncorroborated"
+  },
+  "3d9c5ed95c747a75": {
+   "t": 1798704527.3943353,
+   "status": "posted",
+   "kind": "news",
+   "source": "idrw (India)",
+   "title": "Goodbye Soviet-Era R-73: India\u2019s MiG-29UPG Gets a Lethal British Missile Upgrade",
+   "link": "https://idrw.org/iaf-mig29-asraam-integration-blue-hat-solutions-2028/",
+   "headline": "India to Integrate British ASRAAM Missiles on MiG-29UPG Fleet",
+   "system": "asraam",
+   "category": "Missiles",
+   "country": "India, United Kingdom"
   }
  },
  "recent": [
-  {
-   "s": "tejas mk2",
-   "t": 1798445276.7216082
-  },
   {
    "s": "tayfun",
    "t": 1798452484.9456375
@@ -1313,6 +1333,10 @@
   {
    "s": "76 62 super rapid gun mount upgraded",
    "t": 1798700924.6316025
+  },
+  {
+   "s": "asraam",
+   "t": 1798704527.3943353
   }
  ],
  "quizzes": [
@@ -1379,13 +1403,19 @@
  "whatsapp": {
   "date": "2026-12-31",
   "sent": [
-   0
+   0,
+   1
   ],
   "last": {
-   "text": "\ud83d\udce1 *Turkey's G\u00d6KSUR Air Defense System Conducts Night Vertical Launch*\n\nTurkey's G\u00d6KSUR close-in air defense system has carried out a vertical launch at night in Sinop on the Black Sea coast. Industry and Technology Minister Mehmet Fatih Kac\u0131r stated that a critical threshold was crossed in the system's vertical launch capability.\n\n\ud83d\udd17 Source: The Defense Post\nhttps://thedefensepost.com/2026/12/30/turkeys-goksur-air-defense-missile-fires-straight-up-in-the-dark-for-night-test/\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
-   "headline": "Turkey's G\u00d6KSUR Air Defense System Conducts Night Vertical Launch",
-   "category": "Air Defense",
-   "specs": []
+   "text": "\ud83d\ude80 *India to Integrate British ASRAAM Missiles on MiG-29UPG Fleet*\n\nThe Indian Air Force plans to integrate the British-developed ASRAAM close combat air-to-air missile onto 56 MiG-29UPG aircraft. Bengaluru-based Blue Hat Solutions was the lowest bidder for the integration and certification work. The project requires 98 launchers and aims to replace Russian R-73 missiles.\n\n\u25aa\ufe0f Target Fleet: 56 MiG-29UPG aircraft\n\u25aa\ufe0f Launchers Required: 98 (2 prototype and 96 production)\n\u25aa\ufe0f Program Duration: 730 days\n\u25aa\ufe0f Guidance Sensor: Imaging infra-red sensor\n\n\ud83d\udd17 Source: idrw (India)\nhttps://idrw.org/iaf-mig29-asraam-integration-blue-hat-solutions-2028/\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
+   "headline": "India to Integrate British ASRAAM Missiles on MiG-29UPG Fleet",
+   "category": "Missiles",
+   "specs": [
+    "Target Fleet: 56 MiG-29UPG aircraft",
+    "Launchers Required: 98 (2 prototype and 96 production)",
+    "Program Duration: 730 days",
+    "Guidance Sensor: Imaging infra-red sensor"
+   ]
   }
  },
  "alerts": {
