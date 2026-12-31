@@ -1287,6 +1287,16 @@
    "system": "skyranger 35 tm",
    "category": "Air Defense",
    "country": "Germany, Switzerland"
+  },
+  "bomb-mk-83-1798745597": {
+   "t": 1798745597.426986,
+   "status": "posted",
+   "kind": "bomb",
+   "title": "Mark 83: Low-Drag General-Purpose Bomb",
+   "headline": "Mark 83: Low-Drag General-Purpose Bomb",
+   "link": "https://en.wikipedia.org/wiki/Mark_83_bomb",
+   "category": "Bombs & Munitions",
+   "country": "United States"
   }
  },
  "recent": [
@@ -1389,7 +1399,7 @@
  ],
  "last_weekly": {
   "stats": 1798428657.170827,
-  "bomb": 1798659243.9902558,
+  "bomb": 1798745597.4293158,
   "gun": 1798716762.3157744,
   "compare": 1798633959.8160853,
   "glossary": 1798698696.8202834,
@@ -1408,7 +1418,8 @@
   "aasm",
   "gbu-43",
   "gbu-28",
-  "jdam"
+  "jdam",
+  "mk-83"
  ],
  "daily_gun": [
   "cart-556",
