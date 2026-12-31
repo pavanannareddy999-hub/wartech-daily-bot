@@ -1275,25 +1275,21 @@
    "link": "https://en.wikipedia.org/wiki/Beretta_ARX160",
    "category": "Small Arms",
    "country": "Italy"
+  },
+  "409dbddb916efccf": {
+   "t": 1798736752.3683794,
+   "status": "posted",
+   "kind": "news",
+   "source": "Overt Defense",
+   "title": "Switzerland Signs Contract with Rheinmetall for 32 Skyranger 35 TM Anti-Drone Systems",
+   "link": "https://www.overtdefense.com/2026/12/31/switzerland-signs-contract-with-rheinmetall-for-32-skyranger-35-tm-anti-drone-systems/",
+   "headline": "Switzerland Orders 32 Skyranger 35 TM Air Defense Systems",
+   "system": "skyranger 35 tm",
+   "category": "Air Defense",
+   "country": "Germany, Switzerland"
   }
  },
  "recent": [
-  {
-   "s": "tayfun",
-   "t": 1798452484.9456375
-  },
-  {
-   "s": "uss arkansas ssn 800",
-   "t": 1798463150.7963343
-  },
-  {
-   "s": "tejas mk1a",
-   "t": 1798470350.1069107
-  },
-  {
-   "s": "neros archer",
-   "t": 1798473639.1188664
-  },
   {
    "s": "kaveri derivate engine",
    "t": 1798520746.4612274
@@ -1357,6 +1353,10 @@
   {
    "s": "asraam",
    "t": 1798704527.3943353
+  },
+  {
+   "s": "skyranger 35 tm",
+   "t": 1798736752.3683794
   }
  ],
  "quizzes": [
@@ -1425,17 +1425,18 @@
   "date": "2026-12-31",
   "sent": [
    0,
-   1
+   1,
+   2
   ],
   "last": {
-   "text": "\ud83d\ude80 *India to Integrate British ASRAAM Missiles on MiG-29UPG Fleet*\n\nThe Indian Air Force plans to integrate the British-developed ASRAAM close combat air-to-air missile onto 56 MiG-29UPG aircraft. Bengaluru-based Blue Hat Solutions was the lowest bidder for the integration and certification work. The project requires 98 launchers and aims to replace Russian R-73 missiles.\n\n\u25aa\ufe0f Target Fleet: 56 MiG-29UPG aircraft\n\u25aa\ufe0f Launchers Required: 98 (2 prototype and 96 production)\n\u25aa\ufe0f Program Duration: 730 days\n\u25aa\ufe0f Guidance Sensor: Imaging infra-red sensor\n\n\ud83d\udd17 Source: idrw (India)\nhttps://idrw.org/iaf-mig29-asraam-integration-blue-hat-solutions-2028/\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
-   "headline": "India to Integrate British ASRAAM Missiles on MiG-29UPG Fleet",
-   "category": "Missiles",
+   "text": "\ud83d\udce1 *Switzerland Orders 32 Skyranger 35 TM Air Defense Systems*\n\nArmasuisse has contracted Rheinmetall Air Defence for 32 Skyranger 35 TM air defense systems across eight truck-mounted firing units. The short-range system utilizes 35mm Oerlikon revolver cannons and programmable AHEAD airburst ammunition to counter low-flying drones and missiles. Deliveries are scheduled between Q4 2028 and early 2030.\n\n\u25aa\ufe0f Engagement range: up to about 4 km\n\u25aa\ufe0f Surveillance: 360-degree\n\u25aa\ufe0f Armament: 35mm Oerlikon revolver cannon\n\u25aa\ufe0f Ammunition: Programmable AHEAD 35mm airburst\n\n\ud83d\udd17 Source: Overt Defense\nhttps://www.overtdefense.com/2026/12/31/switzerland-signs-contract-with-rheinmetall-for-32-skyranger-35-tm-anti-drone-systems/\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
+   "headline": "Switzerland Orders 32 Skyranger 35 TM Air Defense Systems",
+   "category": "Air Defense",
    "specs": [
-    "Target Fleet: 56 MiG-29UPG aircraft",
-    "Launchers Required: 98 (2 prototype and 96 production)",
-    "Program Duration: 730 days",
-    "Guidance Sensor: Imaging infra-red sensor"
+    "Engagement range: up to about 4 km",
+    "Surveillance: 360-degree",
+    "Armament: 35mm Oerlikon revolver cannon",
+    "Ammunition: Programmable AHEAD 35mm airburst"
    ]
   }
  },
