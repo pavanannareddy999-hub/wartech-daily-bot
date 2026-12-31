@@ -1173,13 +1173,21 @@
    "link": "https://en.wikipedia.org/wiki/Joint_Direct_Attack_Munition",
    "category": "Bombs & Munitions",
    "country": "United States"
+  },
+  "0d74abf996a89580": {
+   "t": 1798682751.3884957,
+   "status": "posted",
+   "kind": "news",
+   "source": "The Defense Post",
+   "title": "Turkey\u2019s G\u00d6KSUR Air Defense Missile Fires Straight Up in the Dark for Night Test",
+   "link": "https://thedefensepost.com/2026/12/30/turkeys-goksur-air-defense-missile-fires-straight-up-in-the-dark-for-night-test/",
+   "headline": "Turkey's G\u00d6KSUR Air Defense System Conducts Night Vertical Launch",
+   "system": "g ksur",
+   "category": "Air Defense",
+   "country": "Turkey"
   }
  },
  "recent": [
-  {
-   "s": "brahmos",
-   "t": 1798387552.1984465
-  },
   {
    "s": "agm 88g aargm er",
    "t": 1798434352.0259852
@@ -1251,6 +1259,10 @@
   {
    "s": "kusha",
    "t": 1798643157.8552017
+  },
+  {
+   "s": "g ksur",
+   "t": 1798682751.3884957
   }
  ],
  "quizzes": [
@@ -1314,19 +1326,15 @@
   "mk19"
  ],
  "whatsapp": {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "sent": [
-   0,
-   1,
-   2
+   0
   ],
   "last": {
-   "text": "\ud83d\ude80 *DRDO Advances Kusha, Pralay, and RudraM-II Missile Programs*\n\nIndia's Defence Research and Development Organisation (DRDO) conducted tests of multiple missile systems in 2026. Key developments included flight tests of the Kusha surface-to-air missile, RudraM-II air-to-ground missile, LRLACM, VSHORADS, and the Pralay quasi-ballistic missile. DRDO also extended ground testing of its active cooled scramjet engine to over 1,200 seconds.\n\n\u25aa\ufe0f Scramjet ground test duration: over 1,200 seconds\n\n\ud83d\udd17 Source: idrw (India)\nhttps://idrw.org/drdo-major-missile-achievements-2026-kusha-pralay-rudram/\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
-   "headline": "DRDO Advances Kusha, Pralay, and RudraM-II Missile Programs",
-   "category": "Missiles",
-   "specs": [
-    "Scramjet ground test duration: over 1,200 seconds"
-   ]
+   "text": "\ud83d\udce1 *Turkey's G\u00d6KSUR Air Defense System Conducts Night Vertical Launch*\n\nTurkey's G\u00d6KSUR close-in air defense system has carried out a vertical launch at night in Sinop on the Black Sea coast. Industry and Technology Minister Mehmet Fatih Kac\u0131r stated that a critical threshold was crossed in the system's vertical launch capability.\n\n\ud83d\udd17 Source: The Defense Post\nhttps://thedefensepost.com/2026/12/30/turkeys-goksur-air-defense-missile-fires-straight-up-in-the-dark-for-night-test/\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
+   "headline": "Turkey's G\u00d6KSUR Air Defense System Conducts Night Vertical Launch",
+   "category": "Air Defense",
+   "specs": []
   }
  },
  "alerts": {
