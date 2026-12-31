@@ -1185,6 +1185,26 @@
    "system": "g ksur",
    "category": "Air Defense",
    "country": "Turkey"
+  },
+  "f151de0ca353d67f": {
+   "t": 1798686372.8409407,
+   "status": "skipped-irrelevant"
+  },
+  "106134a56e7314b1": {
+   "t": 1798686476.5588584,
+   "status": "skipped-irrelevant"
+  },
+  "58480f930c903471": {
+   "t": 1798686478.00157,
+   "status": "posted",
+   "kind": "news",
+   "source": "The Defense Post",
+   "title": "Japan Plans 80 Wingman Drones in Place of About 30 More Crewed Fighters",
+   "link": "https://thedefensepost.com/2026/12/30/japan-plans-80-wingman-drones-in-place-of-about-30-more-crewed-fighters/",
+   "headline": "Japan Plans 80 Wingman Drones Under Defense Buildup Plan",
+   "system": "collaborative combat aircraft",
+   "category": "Drones & UAVs",
+   "country": "Japan"
   }
  },
  "recent": [
@@ -1263,6 +1283,10 @@
   {
    "s": "g ksur",
    "t": 1798682751.3884957
+  },
+  {
+   "s": "collaborative combat aircraft",
+   "t": 1798686478.00157
   }
  ],
  "quizzes": [
