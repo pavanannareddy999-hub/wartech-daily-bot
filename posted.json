@@ -1215,13 +1215,25 @@
    "link": "https://en.wikipedia.org/wiki/Ballistic_missile",
    "category": "Tech Term",
    "country": ""
+  },
+  "91e4f4b64047bb83": {
+   "t": 1798700750.8269527,
+   "status": "skipped-uncorroborated"
+  },
+  "60737f2fb1c579db": {
+   "t": 1798700924.6316025,
+   "status": "posted",
+   "kind": "news",
+   "source": "idrw (India)",
+   "title": "Big Boost for the Indian Navy: BHEL Sets All-Time Record in Upgraded SRGM Naval Gun Deliveries",
+   "link": "https://idrw.org/big-boost-for-the-indian-navy-bhel-sets-all-time-record-in-upgraded-srgm-naval-gun-deliveries/",
+   "headline": "BHEL sets record in upgraded SRGM naval gun deliveries for Indian Navy",
+   "system": "76 62 super rapid gun mount upgraded",
+   "category": "Naval Systems",
+   "country": "India"
   }
  },
  "recent": [
-  {
-   "s": "agm 88g aargm er",
-   "t": 1798434352.0259852
-  },
   {
    "s": "tejas mk2",
    "t": 1798445276.7216082
@@ -1297,6 +1309,10 @@
   {
    "s": "collaborative combat aircraft",
    "t": 1798686478.00157
+  },
+  {
+   "s": "76 62 super rapid gun mount upgraded",
+   "t": 1798700924.6316025
   }
  ],
  "quizzes": [
