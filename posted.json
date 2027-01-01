@@ -1375,6 +1375,16 @@
    "system": "man portable anti tank guided missile",
    "category": "Missiles",
    "country": "India"
+  },
+  "bomb-spearfish-1798831902": {
+   "t": 1798831902.8009343,
+   "status": "posted",
+   "kind": "bomb",
+   "title": "Spearfish Torpedo: Heavyweight Dual-Purpose Submarine Weapon",
+   "headline": "Spearfish Torpedo: Heavyweight Dual-Purpose Submarine Weapon",
+   "link": "https://en.wikipedia.org/wiki/Spearfish_torpedo",
+   "category": "Bombs & Munitions",
+   "country": "United Kingdom"
   }
  },
  "recent": [
@@ -1474,7 +1484,7 @@
  ],
  "last_weekly": {
   "stats": 1798428657.170827,
-  "bomb": 1798745597.4293158,
+  "bomb": 1798831902.8027802,
   "gun": 1798803233.4882126,
   "compare": 1798633959.8160853,
   "glossary": 1798698696.8202834,
@@ -1494,7 +1504,8 @@
   "gbu-43",
   "gbu-28",
   "jdam",
-  "mk-83"
+  "mk-83",
+  "spearfish"
  ],
  "daily_gun": [
   "cart-556",
