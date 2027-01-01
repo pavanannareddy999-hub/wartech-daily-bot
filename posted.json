@@ -1343,13 +1343,29 @@
    "link": "https://en.wikipedia.org/wiki/Uzi",
    "category": "Small Arms",
    "country": "Israel"
+  },
+  "51b62f777d46bd4a": {
+   "t": 1798808742.362117,
+   "status": "skipped-uncorroborated"
+  },
+  "410284ab65d1c189": {
+   "t": 1798808906.0443168,
+   "status": "skipped-uncorroborated"
+  },
+  "f09399e04f424bfc": {
+   "t": 1798809027.3382618,
+   "status": "posted",
+   "kind": "news",
+   "source": "The Defense Post",
+   "title": "Israel Puts Upgraded Iron Dome Through Drone, Cruise Missile Test",
+   "link": "https://thedefensepost.com/2027/01/01/israel-puts-upgraded-iron-dome-through-drone-cruise-missile-test/",
+   "headline": "Israel tests upgraded Iron Dome against drones, cruise missiles, and rockets",
+   "system": "iron dome",
+   "category": "Air Defense",
+   "country": "Israel"
   }
  },
  "recent": [
-  {
-   "s": "zeus",
-   "t": 1798545950.7190464
-  },
   {
    "s": "f 35a lightning ii",
    "t": 1798560374.4980183
@@ -1409,6 +1425,10 @@
   {
    "s": "fp 7",
    "t": 1798801542.6288128
+  },
+  {
+   "s": "iron dome",
+   "t": 1798809027.3382618
   }
  ],
  "quizzes": [
@@ -1480,18 +1500,14 @@
   "date": "2027-01-01",
   "sent": [
    0,
-   1
+   1,
+   2
   ],
   "last": {
-   "text": "\ud83d\ude80 *Ukraine extends FP-7 ballistic missile range to 400 km*\n\nUkrainian company Fire Point has extended the range of its FP-7 ballistic missile to 400 km and is testing the new version. The company is also preparing its larger FP-9 ballistic missile for future combat deployment. Ukraine plans to begin regular operational use of its ballistic missiles in 2027.\n\n\u25aa\ufe0f Extended range: 400 km (250 miles)\n\u25aa\ufe0f Previous range: up to 250 km (155 miles)\n\u25aa\ufe0f Warhead: 200 kg (440-pound)\n\u25aa\ufe0f FP-9 range: about 800 km (500 miles)\n\n\ud83d\udd17 Source: Defence Blog\nhttps://defence-blog.com/ukraine-extends-fp-7-ballistic-missile-range-to-400-km/\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
-   "headline": "Ukraine extends FP-7 ballistic missile range to 400 km",
-   "category": "Missiles",
-   "specs": [
-    "Extended range: 400 km (250 miles)",
-    "Previous range: up to 250 km (155 miles)",
-    "Warhead: 200 kg (440-pound)",
-    "FP-9 range: about 800 km (500 miles)"
-   ]
+   "text": "\ud83d\udce1 *Israel tests upgraded Iron Dome against drones, cruise missiles, and rockets*\n\nIsrael\u2019s Defense Ministry and Rafael Advanced Defense Systems tested an upgraded Iron Dome against simulated drones, cruise missiles, and rockets. The test evaluated new technologies to improve operational effectiveness against existing and future threats.\n\n\ud83d\udd17 Source: The Defense Post\nhttps://thedefensepost.com/2027/01/01/israel-puts-upgraded-iron-dome-through-drone-cruise-missile-test/\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
+   "headline": "Israel tests upgraded Iron Dome against drones, cruise missiles, and rockets",
+   "category": "Air Defense",
+   "specs": []
   }
  },
  "alerts": {
