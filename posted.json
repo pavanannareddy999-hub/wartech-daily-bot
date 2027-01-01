@@ -1363,13 +1363,21 @@
    "system": "iron dome",
    "category": "Air Defense",
    "country": "Israel"
+  },
+  "1fa9168242e3daaf": {
+   "t": 1798823143.8740077,
+   "status": "posted",
+   "kind": "news",
+   "source": "idrw (India)",
+   "title": "DRDO\u2019s MPATGM Clears High-Altitude User Trial in Ladakh",
+   "link": "https://idrw.org/drdo-mpatgm-high-altitude-user-trial-ladakh/",
+   "headline": "DRDO\u2019s MPATGM Clears High-Altitude User Trial in Ladakh",
+   "system": "man portable anti tank guided missile",
+   "category": "Missiles",
+   "country": "India"
   }
  },
  "recent": [
-  {
-   "s": "f 35a lightning ii",
-   "t": 1798560374.4980183
-  },
   {
    "s": "pinaka lrgr",
    "t": 1798600067.5183985
@@ -1429,6 +1437,10 @@
   {
    "s": "iron dome",
    "t": 1798809027.3382618
+  },
+  {
+   "s": "man portable anti tank guided missile",
+   "t": 1798823143.8740077
   }
  ],
  "quizzes": [
