@@ -1297,6 +1297,18 @@
    "link": "https://en.wikipedia.org/wiki/Mark_83_bomb",
    "category": "Bombs & Munitions",
    "country": "United States"
+  },
+  "d77246cdd0939940": {
+   "t": 1798772744.2661016,
+   "status": "posted",
+   "kind": "news",
+   "source": "idrw (India)",
+   "title": "TEDBF May Miss 2027 CCS Clearance Target",
+   "link": "https://idrw.org/tedbf-first-flight-2032-induction-2038-ccs-approval-delay/",
+   "headline": "India's TEDBF fighter programme may face schedule delays",
+   "system": "twin engine deck based fighter tedbf",
+   "category": "Fighter & Combat Jets",
+   "country": "India"
   }
  },
  "recent": [
@@ -1367,6 +1379,10 @@
   {
    "s": "skyranger 35 tm",
    "t": 1798736752.3683794
+  },
+  {
+   "s": "twin engine deck based fighter tedbf",
+   "t": 1798772744.2661016
   }
  ],
  "quizzes": [
@@ -1433,21 +1449,17 @@
   "arx160"
  ],
  "whatsapp": {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "sent": [
-   0,
-   1,
-   2
+   0
   ],
   "last": {
-   "text": "\ud83d\udce1 *Switzerland Orders 32 Skyranger 35 TM Air Defense Systems*\n\nArmasuisse has contracted Rheinmetall Air Defence for 32 Skyranger 35 TM air defense systems across eight truck-mounted firing units. The short-range system utilizes 35mm Oerlikon revolver cannons and programmable AHEAD airburst ammunition to counter low-flying drones and missiles. Deliveries are scheduled between Q4 2028 and early 2030.\n\n\u25aa\ufe0f Engagement range: up to about 4 km\n\u25aa\ufe0f Surveillance: 360-degree\n\u25aa\ufe0f Armament: 35mm Oerlikon revolver cannon\n\u25aa\ufe0f Ammunition: Programmable AHEAD 35mm airburst\n\n\ud83d\udd17 Source: Overt Defense\nhttps://www.overtdefense.com/2026/12/31/switzerland-signs-contract-with-rheinmetall-for-32-skyranger-35-tm-anti-drone-systems/\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
-   "headline": "Switzerland Orders 32 Skyranger 35 TM Air Defense Systems",
-   "category": "Air Defense",
+   "text": "\u2708\ufe0f *India's TEDBF fighter programme may face schedule delays*\n\nIndia's Twin Engine Deck Based Fighter (TEDBF) programme faces potential delays in its first flight and operational deployment due to pending Cabinet Committee on Security clearance. The fighter is intended for the Indian Navy to replace older MiG-29K aircraft.\n\n\u25aa\ufe0f Engine class: 120kN\n\u25aa\ufe0f Committed quantity: around 80 TEDBFs\n\n\ud83d\udd17 Source: idrw (India)\nhttps://idrw.org/tedbf-first-flight-2032-induction-2038-ccs-approval-delay/\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
+   "headline": "India's TEDBF fighter programme may face schedule delays",
+   "category": "Fighter & Combat Jets",
    "specs": [
-    "Engagement range: up to about 4 km",
-    "Surveillance: 360-degree",
-    "Armament: 35mm Oerlikon revolver cannon",
-    "Ammunition: Programmable AHEAD 35mm airburst"
+    "Engine class: 120kN",
+    "Committed quantity: around 80 TEDBFs"
    ]
   }
  },
