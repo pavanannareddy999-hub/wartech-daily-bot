@@ -1309,13 +1309,21 @@
    "system": "twin engine deck based fighter tedbf",
    "category": "Fighter & Combat Jets",
    "country": "India"
+  },
+  "f80f4ef41da4ac1e": {
+   "t": 1798787146.576162,
+   "status": "posted",
+   "kind": "news",
+   "source": "idrw (India)",
+   "title": "Indian Navy Seeks Indigenous Submarine Exhaust System",
+   "link": "https://idrw.org/indian-navy-indigenous-submarine-diesel-exhaust-system/",
+   "headline": "Indian Navy Seeks Indigenous Submarine Exhaust System",
+   "system": "diesel engine generator exhaust system for submarine",
+   "category": "Naval Systems",
+   "country": "India"
   }
  },
  "recent": [
-  {
-   "s": "kaveri derivate engine",
-   "t": 1798520746.4612274
-  },
   {
    "s": "vx 3",
    "t": 1798527950.5285368
@@ -1383,6 +1391,10 @@
   {
    "s": "twin engine deck based fighter tedbf",
    "t": 1798772744.2661016
+  },
+  {
+   "s": "diesel engine generator exhaust system for submarine",
+   "t": 1798787146.576162
   }
  ],
  "quizzes": [
