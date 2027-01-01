@@ -1321,21 +1321,21 @@
    "system": "diesel engine generator exhaust system for submarine",
    "category": "Naval Systems",
    "country": "India"
+  },
+  "0552b3977bcce24c": {
+   "t": 1798801542.6288128,
+   "status": "posted",
+   "kind": "news",
+   "source": "Defence Blog",
+   "title": "Ukraine extends FP-7 ballistic missile range to 400 km",
+   "link": "https://defence-blog.com/ukraine-extends-fp-7-ballistic-missile-range-to-400-km/",
+   "headline": "Ukraine extends FP-7 ballistic missile range to 400 km",
+   "system": "fp 7",
+   "category": "Missiles",
+   "country": "Ukraine"
   }
  },
  "recent": [
-  {
-   "s": "vx 3",
-   "t": 1798527950.5285368
-  },
-  {
-   "s": "upgraded early warning radar",
-   "t": 1798531578.5785453
-  },
-  {
-   "s": "razor crest mk 1",
-   "t": 1798537933.9522185
-  },
   {
    "s": "zeus",
    "t": 1798545950.7190464
@@ -1395,6 +1395,10 @@
   {
    "s": "diesel engine generator exhaust system for submarine",
    "t": 1798787146.576162
+  },
+  {
+   "s": "fp 7",
+   "t": 1798801542.6288128
   }
  ],
  "quizzes": [
@@ -1463,15 +1467,18 @@
  "whatsapp": {
   "date": "2027-01-01",
   "sent": [
-   0
+   0,
+   1
   ],
   "last": {
-   "text": "\u2708\ufe0f *India's TEDBF fighter programme may face schedule delays*\n\nIndia's Twin Engine Deck Based Fighter (TEDBF) programme faces potential delays in its first flight and operational deployment due to pending Cabinet Committee on Security clearance. The fighter is intended for the Indian Navy to replace older MiG-29K aircraft.\n\n\u25aa\ufe0f Engine class: 120kN\n\u25aa\ufe0f Committed quantity: around 80 TEDBFs\n\n\ud83d\udd17 Source: idrw (India)\nhttps://idrw.org/tedbf-first-flight-2032-induction-2038-ccs-approval-delay/\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
-   "headline": "India's TEDBF fighter programme may face schedule delays",
-   "category": "Fighter & Combat Jets",
+   "text": "\ud83d\ude80 *Ukraine extends FP-7 ballistic missile range to 400 km*\n\nUkrainian company Fire Point has extended the range of its FP-7 ballistic missile to 400 km and is testing the new version. The company is also preparing its larger FP-9 ballistic missile for future combat deployment. Ukraine plans to begin regular operational use of its ballistic missiles in 2027.\n\n\u25aa\ufe0f Extended range: 400 km (250 miles)\n\u25aa\ufe0f Previous range: up to 250 km (155 miles)\n\u25aa\ufe0f Warhead: 200 kg (440-pound)\n\u25aa\ufe0f FP-9 range: about 800 km (500 miles)\n\n\ud83d\udd17 Source: Defence Blog\nhttps://defence-blog.com/ukraine-extends-fp-7-ballistic-missile-range-to-400-km/\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
+   "headline": "Ukraine extends FP-7 ballistic missile range to 400 km",
+   "category": "Missiles",
    "specs": [
-    "Engine class: 120kN",
-    "Committed quantity: around 80 TEDBFs"
+    "Extended range: 400 km (250 miles)",
+    "Previous range: up to 250 km (155 miles)",
+    "Warhead: 200 kg (440-pound)",
+    "FP-9 range: about 800 km (500 miles)"
    ]
   }
  },
