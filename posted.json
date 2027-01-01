@@ -1333,6 +1333,16 @@
    "system": "fp 7",
    "category": "Missiles",
    "country": "Ukraine"
+  },
+  "gun-uzi-1798803233": {
+   "t": 1798803233.486031,
+   "status": "posted",
+   "kind": "gun",
+   "title": "Uzi: Israeli Open-Bolt Submachine Gun Family",
+   "headline": "Uzi: Israeli Open-Bolt Submachine Gun Family",
+   "link": "https://en.wikipedia.org/wiki/Uzi",
+   "category": "Small Arms",
+   "country": "Israel"
   }
  },
  "recent": [
@@ -1432,7 +1442,7 @@
  "last_weekly": {
   "stats": 1798428657.170827,
   "bomb": 1798745597.4293158,
-  "gun": 1798716762.3157744,
+  "gun": 1798803233.4882126,
   "compare": 1798633959.8160853,
   "glossary": 1798698696.8202834,
   "thisday": 1798707693.0071988,
@@ -1462,7 +1472,8 @@
   "g36",
   "type-56",
   "mk19",
-  "arx160"
+  "arx160",
+  "uzi"
  ],
  "whatsapp": {
   "date": "2027-01-01",
