@@ -1385,6 +1385,18 @@
    "link": "https://en.wikipedia.org/wiki/Spearfish_torpedo",
    "category": "Bombs & Munitions",
    "country": "United Kingdom"
+  },
+  "ca3905089ace7f1b": {
+   "t": 1798859145.4741898,
+   "status": "posted",
+   "kind": "news",
+   "source": "The Defense Post",
+   "title": "Taiwan Shows First Interceptor Drones Meant to Guard Bases Out to 50 Kilometers",
+   "link": "https://thedefensepost.com/2027/01/01/taiwan-shows-first-interceptor-drones-meant-to-guard-bases-out-to-50-kilometers/",
+   "headline": "Taiwan Displays New Interceptor Drones for Counter-Drone Defense",
+   "system": "interceptor drone",
+   "category": "Drones & UAVs",
+   "country": "Taiwan"
   }
  },
  "recent": [
@@ -1451,6 +1463,10 @@
   {
    "s": "man portable anti tank guided missile",
    "t": 1798823143.8740077
+  },
+  {
+   "s": "interceptor drone",
+   "t": 1798859145.4741898
   }
  ],
  "quizzes": [
@@ -1520,17 +1536,18 @@
   "uzi"
  ],
  "whatsapp": {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "sent": [
-   0,
-   1,
-   2
+   0
   ],
   "last": {
-   "text": "\ud83d\udce1 *Israel tests upgraded Iron Dome against drones, cruise missiles, and rockets*\n\nIsrael\u2019s Defense Ministry and Rafael Advanced Defense Systems tested an upgraded Iron Dome against simulated drones, cruise missiles, and rockets. The test evaluated new technologies to improve operational effectiveness against existing and future threats.\n\n\ud83d\udd17 Source: The Defense Post\nhttps://thedefensepost.com/2027/01/01/israel-puts-upgraded-iron-dome-through-drone-cruise-missile-test/\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
-   "headline": "Israel tests upgraded Iron Dome against drones, cruise missiles, and rockets",
-   "category": "Air Defense",
-   "specs": []
+   "text": "\ud83d\udef8 *Taiwan Displays New Interceptor Drones for Counter-Drone Defense*\n\nTaiwan has publicly displayed two interceptor drones designed to ram hostile drones. Developed by the National Chung-Shan Institute of Science and Technology, the drones extend counter-drone defense coverage from a 5-kilometer radius to between 20 and 50 kilometers from protected bases.\n\n\u25aa\ufe0f Extended radius: between 20 and 50 kilometers (12 and 31 miles)\n\u25aa\ufe0f Original radius: 5-kilometer (3-mile)\n\n\ud83d\udd17 Source: The Defense Post\nhttps://thedefensepost.com/2027/01/01/taiwan-shows-first-interceptor-drones-meant-to-guard-bases-out-to-50-kilometers/\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
+   "headline": "Taiwan Displays New Interceptor Drones for Counter-Drone Defense",
+   "category": "Drones & UAVs",
+   "specs": [
+    "Extended radius: between 20 and 50 kilometers (12 and 31 miles)",
+    "Original radius: 5-kilometer (3-mile)"
+   ]
   }
  },
  "alerts": {
