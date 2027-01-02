@@ -1397,17 +1397,21 @@
    "system": "interceptor drone",
    "category": "Drones & UAVs",
    "country": "Taiwan"
+  },
+  "cc0eda3aaf11a268": {
+   "t": 1798873560.6652637,
+   "status": "posted",
+   "kind": "news",
+   "source": "idrw (India)",
+   "title": "LCA Mk1A to Get Specialised Jammer Pod Cooling Equipment from Indian firm",
+   "link": "https://idrw.org/laversab-ground-support-systems-lca-mk1a/",
+   "headline": "LCA Mk1A Ground Support Systems Developed by Laversab",
+   "system": "lca mk1a",
+   "category": "Fighter & Combat Jets",
+   "country": "India"
   }
  },
  "recent": [
-  {
-   "s": "pinaka lrgr",
-   "t": 1798600067.5183985
-  },
-  {
-   "s": "m1e3 abrams",
-   "t": 1798603655.4430637
-  },
   {
    "s": "t129 atak",
    "t": 1798618008.1859326
@@ -1467,6 +1471,10 @@
   {
    "s": "interceptor drone",
    "t": 1798859145.4741898
+  },
+  {
+   "s": "lca mk1a",
+   "t": 1798873560.6652637
   }
  ],
  "quizzes": [
