@@ -1421,13 +1421,29 @@
    "system": "hale uav",
    "category": "Drones & UAVs",
    "country": "India"
+  },
+  "bae173c9e3e4c6a9": {
+   "t": 1798887944.6374207,
+   "status": "skipped-irrelevant"
+  },
+  "156c6d6dcdfa1063": {
+   "t": 1798888101.528935,
+   "status": "skipped-irrelevant"
+  },
+  "94c327886dacc15c": {
+   "t": 1798888134.9683242,
+   "status": "posted",
+   "kind": "news",
+   "source": "Naval News",
+   "title": "Surge Marine Reveals Whiplash Loitering UUV Concept",
+   "link": "https://www.navalnews.com/naval-news/2027/01/surge-marine-whiplash-unmanned-underwater-vehicle/",
+   "headline": "Surge Marine Unveils Whiplash Modular Loitering UUV",
+   "system": "whiplash",
+   "category": "Naval Systems",
+   "country": "Netherlands"
   }
  },
  "recent": [
-  {
-   "s": "roks jeonnam",
-   "t": 1798621605.758962
-  },
   {
    "s": "k1e2",
    "t": 1798630795.4861026
@@ -1487,6 +1503,10 @@
   {
    "s": "hale uav",
    "t": 1798880112.7567677
+  },
+  {
+   "s": "whiplash",
+   "t": 1798888134.9683242
   }
  ],
  "quizzes": [
