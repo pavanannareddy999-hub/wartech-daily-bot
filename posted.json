@@ -1451,13 +1451,25 @@
    "link": "https://en.wikipedia.org/wiki/Glock",
    "category": "Small Arms",
    "country": "Austria"
+  },
+  "0caeee9e08c7dc74": {
+   "t": 1798898742.5362096,
+   "status": "skipped-irrelevant"
+  },
+  "69957c4b8db5953a": {
+   "t": 1798898774.7881823,
+   "status": "posted",
+   "kind": "news",
+   "source": "The Defense Post",
+   "title": "China Reveals Latest 64-Cell Guided Missile Destroyer After Yellow Sea Drills",
+   "link": "https://thedefensepost.com/2027/01/02/china-reveals-latest-64-cell-guided-missile-destroyer-after-yellow-sea-drills/",
+   "headline": "China Reveals New Type 052D Destroyer Jiujiang",
+   "system": "type 052d",
+   "category": "Naval Systems",
+   "country": "China"
   }
  },
  "recent": [
-  {
-   "s": "k1e2",
-   "t": 1798630795.4861026
-  },
   {
    "s": "kusha",
    "t": 1798643157.8552017
@@ -1517,6 +1529,10 @@
   {
    "s": "whiplash",
    "t": 1798888134.9683242
+  },
+  {
+   "s": "type 052d",
+   "t": 1798898774.7881823
   }
  ],
  "quizzes": [
@@ -1590,17 +1606,16 @@
   "date": "2027-01-02",
   "sent": [
    0,
-   1
+   1,
+   2
   ],
   "last": {
-   "text": "\ud83d\udef8 *DRDO to Showcase Final HALE UAV Design at Aero India 2027*\n\nIndia's Aeronautical Development Establishment plans to showcase the final design configuration of its indigenous HALE UAV at Aero India 2027. The platform is designed for persistent ISTAR missions, featuring a single pusher turboprop engine. Development will start with an ISR configuration before introducing an armed variant in a later phase.\n\n\u25aa\ufe0f Weight category: 6\u20138 tonne\n\u25aa\ufe0f Wingspan: approximately 25-metre\n\u25aa\ufe0f Engine: single turboprop engine\n\u25aa\ufe0f Configuration: pusher configuration\n\n\ud83d\udd17 Source: idrw (India)\nhttps://idrw.org/drdo-ade-hale-uav-final-design-aero-india-2027/\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
-   "headline": "DRDO to Showcase Final HALE UAV Design at Aero India 2027",
-   "category": "Drones & UAVs",
+   "text": "\u2693 *China Reveals New Type 052D Destroyer Jiujiang*\n\nChina has revealed a new Type 052D destroyer, the Jiujiang, bearing hull number 111. The warship recently completed drills in the Yellow Sea practicing with its guns, decoys, and air and missile defense. Type 052D vessels feature a 64-cell vertical launch system capable of deploying YJ-20 hypersonic anti-ship missiles.\n\n\u25aa\ufe0f Vertical launch system: 64-cell\n\u25aa\ufe0f Hull number: 111\n\n\ud83d\udd17 Source: The Defense Post\nhttps://thedefensepost.com/2027/01/02/china-reveals-latest-64-cell-guided-missile-destroyer-after-yellow-sea-drills/\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
+   "headline": "China Reveals New Type 052D Destroyer Jiujiang",
+   "category": "Naval Systems",
    "specs": [
-    "Weight category: 6\u20138 tonne",
-    "Wingspan: approximately 25-metre",
-    "Engine: single turboprop engine",
-    "Configuration: pusher configuration"
+    "Vertical launch system: 64-cell",
+    "Hull number: 111"
    ]
   }
  },
