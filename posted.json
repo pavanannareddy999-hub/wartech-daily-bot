@@ -1467,13 +1467,25 @@
    "system": "type 052d",
    "category": "Naval Systems",
    "country": "China"
+  },
+  "d554b9723fbcff9b": {
+   "t": 1798905808.2803264,
+   "status": "skipped-uncorroborated"
+  },
+  "479467906f2ff234": {
+   "t": 1798905909.2253318,
+   "status": "posted",
+   "kind": "news",
+   "source": "The Defense Post",
+   "title": "US Marines Send Hawaii Radar Data to California in Test of AI Command Project",
+   "link": "https://thedefensepost.com/2027/01/02/us-marines-send-hawaii-radar-data-to-california-in-test-of-ai-command-project/",
+   "headline": "US Marines Test AI Command Project with Transpacific Radar Data Transfer",
+   "system": "ai command project",
+   "category": "Other",
+   "country": "United States"
   }
  },
  "recent": [
-  {
-   "s": "kusha",
-   "t": 1798643157.8552017
-  },
   {
    "s": "g ksur",
    "t": 1798682751.3884957
@@ -1533,6 +1545,10 @@
   {
    "s": "type 052d",
    "t": 1798898774.7881823
+  },
+  {
+   "s": "ai command project",
+   "t": 1798905909.2253318
   }
  ],
  "quizzes": [
