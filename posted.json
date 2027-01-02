@@ -1409,13 +1409,21 @@
    "system": "lca mk1a",
    "category": "Fighter & Combat Jets",
    "country": "India"
+  },
+  "671a5050a5d39a36": {
+   "t": 1798880112.7567677,
+   "status": "posted",
+   "kind": "news",
+   "source": "idrw (India)",
+   "title": "DRDO to Showcase Final HALE UAV Design at Aero India 2027",
+   "link": "https://idrw.org/drdo-ade-hale-uav-final-design-aero-india-2027/",
+   "headline": "DRDO to Showcase Final HALE UAV Design at Aero India 2027",
+   "system": "hale uav",
+   "category": "Drones & UAVs",
+   "country": "India"
   }
  },
  "recent": [
-  {
-   "s": "t129 atak",
-   "t": 1798618008.1859326
-  },
   {
    "s": "roks jeonnam",
    "t": 1798621605.758962
@@ -1475,6 +1483,10 @@
   {
    "s": "lca mk1a",
    "t": 1798873560.6652637
+  },
+  {
+   "s": "hale uav",
+   "t": 1798880112.7567677
   }
  ],
  "quizzes": [
@@ -1546,15 +1558,18 @@
  "whatsapp": {
   "date": "2027-01-02",
   "sent": [
-   0
+   0,
+   1
   ],
   "last": {
-   "text": "\ud83d\udef8 *Taiwan Displays New Interceptor Drones for Counter-Drone Defense*\n\nTaiwan has publicly displayed two interceptor drones designed to ram hostile drones. Developed by the National Chung-Shan Institute of Science and Technology, the drones extend counter-drone defense coverage from a 5-kilometer radius to between 20 and 50 kilometers from protected bases.\n\n\u25aa\ufe0f Extended radius: between 20 and 50 kilometers (12 and 31 miles)\n\u25aa\ufe0f Original radius: 5-kilometer (3-mile)\n\n\ud83d\udd17 Source: The Defense Post\nhttps://thedefensepost.com/2027/01/01/taiwan-shows-first-interceptor-drones-meant-to-guard-bases-out-to-50-kilometers/\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
-   "headline": "Taiwan Displays New Interceptor Drones for Counter-Drone Defense",
+   "text": "\ud83d\udef8 *DRDO to Showcase Final HALE UAV Design at Aero India 2027*\n\nIndia's Aeronautical Development Establishment plans to showcase the final design configuration of its indigenous HALE UAV at Aero India 2027. The platform is designed for persistent ISTAR missions, featuring a single pusher turboprop engine. Development will start with an ISR configuration before introducing an armed variant in a later phase.\n\n\u25aa\ufe0f Weight category: 6\u20138 tonne\n\u25aa\ufe0f Wingspan: approximately 25-metre\n\u25aa\ufe0f Engine: single turboprop engine\n\u25aa\ufe0f Configuration: pusher configuration\n\n\ud83d\udd17 Source: idrw (India)\nhttps://idrw.org/drdo-ade-hale-uav-final-design-aero-india-2027/\n\u2139\ufe0f _Educational purposes only_\n\n\ud83d\udce2 More on Telegram: https://t.me/wartechdaily",
+   "headline": "DRDO to Showcase Final HALE UAV Design at Aero India 2027",
    "category": "Drones & UAVs",
    "specs": [
-    "Extended radius: between 20 and 50 kilometers (12 and 31 miles)",
-    "Original radius: 5-kilometer (3-mile)"
+    "Weight category: 6\u20138 tonne",
+    "Wingspan: approximately 25-metre",
+    "Engine: single turboprop engine",
+    "Configuration: pusher configuration"
    ]
   }
  },
